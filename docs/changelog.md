@@ -42,3 +42,7 @@
 - 运行方式：`python3 tools/dev_summary.py`；结构化输出 `python3 tools/dev_summary.py --json`；调整记录条数 `python3 tools/dev_summary.py --limit 5`。
 - 提交说明：仅使用 Python 标准库，只读文件与变更记录，不修改源码、不删除文件、不发起网络请求、不写入密钥或凭证。
 - 文档同步：补充工具 README、首页入口、路线图勾选和本轮变更记录。
+- 本轮思考：日期差、日期偏移和年龄计算是日程安排与生日记录中的基础需求；路线图中的文件清理需人工确认，不适合自动删除，因此先补充一个离线、标准库实现的日期小工具。
+- 改动：新增 `tools/date_calculator.py`，支持 `diff`、`add`、`age` 三个子命令；补充工具 README、首页入口、路线图记录和本轮变更记录。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；日期偏移示例 `python3 tools/date_calculator.py add 2026-12-10 14`；年龄示例 `python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，校验 ISO 日期格式；不引入第三方依赖，不发起网络请求，不写入密钥或凭证。

@@ -74,3 +74,11 @@
 - 报告内容：统计 `tools/` 与 `web/` 下的脚本和页面文件，并展示 `docs/changelog.md` 中最近几条变更记录。
 - 可选参数：`--limit 5` 调整记录条数；`--json` 输出结构化结果；`--root` 指定其他仓库根目录。
 - 边界说明：只读取文件和变更记录，不修改文档、不删除文件；仅使用 Python 标准库。
+
+## 日期计算命令行工具
+
+- 文件：`date_calculator.py`
+- 计算日期差：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`
+- 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
+- 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
