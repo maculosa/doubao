@@ -59,7 +59,7 @@
 - 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的风格。
-- 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充工具 README、首页入口、路线图记录和变更记录。
+- 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充工具 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`；文件示例 `python3 tools/word_frequency.py --file tools/README.md --min-length 4`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：Base64 编解码适合本地占位数据、接口示例和离线核对；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
@@ -80,8 +80,12 @@
 - 本轮思考：JSON 格式化、压缩和校验是接口示例与本地配置整理中的基础需求；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/json_formatter.py`，支持 `format`、`minify`、`validate` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`；压缩示例 `python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`；校验示例 `python3 tools/json_formatter.py validate --file config.json`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：重复行清理适合清单、日志和本地文本整理；独立 CLI 保留首次出现顺序，并提供忽略大小写、忽略首尾空白等最小选项，继续保持标准库、单文件、示例清晰的风格。
 - 改动：新增 `tools/line_dedupe.py`，支持直接文本或本地 UTF-8 文件去重；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`；文件示例 `python3 tools/line_dedupe.py --file tools/README.md --ignore-case`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：日志、接口示例和排错时常需要在 Unix 时间戳与日期时间之间互转；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/timestamp_converter.py`，支持 `from-time` 与 `to-time` 两个子命令，并提供秒/毫秒时间戳单位选项；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；日期时间转时间戳 `python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；毫秒示例 `python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`。
+- 提交说明：仅使用 Python 标准库 `argparse` 和 `datetime`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。

@@ -155,3 +155,11 @@
 - 去重本地文件：`python3 tools/line_dedupe.py --file tools/README.md --ignore-case`
 - 选项：`--ignore-case` 比较时忽略大小写，`--trim` 去除行首尾空白，`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## Unix 时间戳转换命令行工具
+
+- 文件：`timestamp_converter.py`
+- 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
+- 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
+- 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
+- 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
