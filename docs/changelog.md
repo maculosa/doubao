@@ -46,3 +46,7 @@
 - 改动：新增 `tools/date_calculator.py`，支持 `diff`、`add`、`age` 三个子命令；补充工具 README、首页入口、路线图记录和本轮变更记录。
 - 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；日期偏移示例 `python3 tools/date_calculator.py add 2026-12-10 14`；年龄示例 `python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，校验 ISO 日期格式；不引入第三方依赖，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：随机选择适合点餐、任务抽签和分组示例；独立 CLI 可离线运行，可选固定种子让结果可复现，便于测试和文档示例保持一致。
+- 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充工具 README 示例、首页入口、路线图记录和本轮变更记录。
+- 运行方式：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；抽样示例 `python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；打乱示例 `python3 tools/choice_picker.py shuffle --file choices.txt`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。

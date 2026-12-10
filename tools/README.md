@@ -82,3 +82,11 @@
 - 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
 - 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
+
+## 随机选择命令行工具
+
+- 文件：`choice_picker.py`
+- 随机选择一项：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`
+- 抽取不重复多项：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`
+- 打乱顺序：`python3 tools/choice_picker.py shuffle --file choices.txt`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
