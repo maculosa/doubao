@@ -59,3 +59,10 @@
 - 运行方式：`python3 tools/check_tools.py`
 - 检查内容：README 引用文件是否存在、Python 脚本是否包含 shebang、Python 源码是否可解析。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`ast`、`re` 和 `pathlib`，不执行脚本业务逻辑。
+
+## 清理报告命令行工具
+
+- 文件：`cleanup_report.py`
+- 运行方式：`python3 tools/cleanup_report.py`
+- 报告内容：检查页面与文档引用的本地链接是否存在，并列出 `tools/`、`web/` 中未被入口文档引用的候选文件。
+- 边界说明：脚本只输出报告，不删除文件；仅使用 Python 标准库，不发起网络请求。

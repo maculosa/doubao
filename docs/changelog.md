@@ -33,3 +33,7 @@
 - 改动：新增 `tools/check_tools.py` 与 `docs/usage-boundaries.md`；同步工具 README、首页入口、路线图勾选和根 README 目录说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；使用边界见 `docs/usage-boundaries.md`。
 - 提交说明：检查器只解析源码和文档，不执行脚本业务逻辑；仅使用标准库，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：路线图中的“清理未使用文件”涉及删除风险；先提供只读报告，把失效链接和未引用候选列出来，由人工确认后再处理，避免脚本自动删除。
+- 改动：新增 `tools/cleanup_report.py`；扫描 `tools/` 与 `web/` 候选文件，检查 HTML `href`/`src` 与 Markdown 文档引用；补充工具 README、首页入口和路线图记录。
+- 运行方式：在仓库根目录执行 `python3 tools/cleanup_report.py`；存在失效链接时返回非零退出码，未引用文件仅作为警告候选列出。
+- 提交说明：仅使用 Python 标准库，不执行文件删除、不发起网络请求、不写入密钥或凭证。
