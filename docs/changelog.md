@@ -34,7 +34,7 @@
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；使用边界见 `docs/usage-boundaries.md`。
 - 提交说明：检查器只解析源码和文档，不执行脚本业务逻辑；仅使用标准库，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：路线图中的“清理未使用文件”涉及删除风险；先提供只读报告，把失效链接和未引用候选列出来，由人工确认后再处理，避免脚本自动删除。
-- 改动：新增 `tools/cleanup_report.py`；扫描 `tools/` 与 `web/` 候选文件，检查 HTML `href`/`src` 与 Markdown 文档引用；补充工具 README、首页入口和路线图记录。
+- 改动：新增 `tools/cleanup_report.py`；扫描 `tools/` 与 `web/` 候选文件，检查 HTML `href`/`src` 与 Markdown 文档引用；补充工具 README、首页入口、路线图记录。
 - 运行方式：在仓库根目录执行 `python3 tools/cleanup_report.py`；存在失效链接时返回非零退出码，未引用文件仅作为警告候选列出。
 - 提交说明：仅使用 Python 标准库，不执行文件删除、不发起网络请求、不写入密钥或凭证。
 - 本轮思考：路线图剩余项包含整理代码注释与开发记录；先提供一个只读汇总脚本，让工具清单和最近变更可离线快速回顾，避免只写说明而缺少可执行入口。
@@ -59,7 +59,7 @@
 - 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的风格。
-- 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充工具 README 示例、首页入口、路线图记录和变更记录。
+- 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`；文件示例 `python3 tools/word_frequency.py --file tools/README.md --min-length 4`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：Base64 编解码适合本地占位数据、接口示例和离线核对；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
@@ -89,3 +89,7 @@
 - 改动：新增 `tools/timestamp_converter.py`，支持 `from-time` 与 `to-time` 两个子命令，并提供秒/毫秒时间戳单位选项；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；日期时间转时间戳 `python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；毫秒示例 `python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `datetime`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本排序适合清单、日志和配置项整理；独立 CLI 与现有去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/line_sort.py`，支持普通排序、数字排序、逆序、忽略大小写、去重和空行选项；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_sort.py --text "banana\napple\ncherry" --ignore-case`；数值示例 `python3 tools/line_sort.py --text "10\n2\n1" --numeric`；去重逆序示例 `python3 tools/line_sort.py --file items.txt --unique --reverse`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
