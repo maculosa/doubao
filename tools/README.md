@@ -180,3 +180,12 @@
 - 去重逆序：`python3 tools/line_sort.py --file items.txt --unique --reverse`
 - 选项：`--reverse` 逆序，`--ignore-case` 忽略大小写，`--numeric` 按数值排序，`--unique` 排序前去重，`--trim` 去除首尾空白，`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本行换行命令行工具
+
+- 文件：`line_wrap.py`
+- 按宽度换行：`python3 tools/line_wrap.py --text "long text here" --width 30`
+- 缩进输出：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`
+- 文件输入：`python3 tools/line_wrap.py --file tools/README.md --width 80`
+- 选项：`--keep-empty` 保留空行；默认跳过空行。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
