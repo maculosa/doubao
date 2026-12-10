@@ -12,3 +12,6 @@
 - 运行方式：用浏览器打开 `tools/unit-converter.html`，无需安装依赖或构建。
 - 本轮新增离线秒表：支持开始、暂停、继续、重置和计圈；首页补充秒表入口，工具 README 更新使用方式。
 - 秒表运行方式：用浏览器打开 `tools/stopwatch.html`，计时状态保存在当前页面本地。
+- 补充账单分摊命令行工具说明，保持工具文档与仓库文件一致。
+- 本轮新增进制转换命令行工具：支持二进制、八进制、十进制、十六进制互转；补充标准库用法说明和示例命令。
+- 命令行运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`。

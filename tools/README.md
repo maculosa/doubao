@@ -13,3 +13,18 @@
 - 运行方式：用浏览器直接打开 `tools/stopwatch.html`。
 - 功能：开始、暂停、继续、重置和计圈记录。
 - 离线说明：计时逻辑在浏览器本地完成，不依赖外部接口。
+
+## 账单分摊命令行工具
+
+- 文件：`amount-splitter.py`
+- 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
+- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员。
+- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+
+## 进制转换命令行工具
+
+- 文件：`number_base_converter.py`
+- 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
+- 支持基数：二进制、八进制、十进制、十六进制。
+- 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
+- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
