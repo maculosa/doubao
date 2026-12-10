@@ -129,3 +129,13 @@
 - RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
 - HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不发起网络请求。
+
+## 文本大小写转换命令行工具
+
+- 文件：`text_case.py`
+- 转大写：`python3 tools/text_case.py upper --text "Hello Doubao"`
+- 转小写：`python3 tools/text_case.py lower --text "Hello Doubao"`
+- 标题格式：`python3 tools/text_case.py title --text "hello doubao"`
+- 句首大写：`python3 tools/text_case.py capitalize --text "HELLO doubao"`
+- 大小写互换：`python3 tools/text_case.py swap --text "Hello Doubao"`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；支持本地 UTF-8 文件输入，不发起网络请求。

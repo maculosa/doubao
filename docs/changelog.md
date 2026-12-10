@@ -29,7 +29,7 @@
 - 改动：新增 `tools/number_inspector.py`，支持 `inspect`、`gcd`、`lcm` 三个子命令；补充 README 示例、首页入口和变更记录。
 - 运行方式：`python3 tools/number_inspector.py inspect 24`；`python3 tools/number_inspector.py gcd 12 18`；`python3 tools/number_inspector.py lcm 12 18`。
 - 提交说明：仅使用 `argparse` 与 `math` 标准库，校验正整数输入；不引入第三方依赖，不写入密钥或凭证。
-- 本轮思考：路线图剩余质量项中，先做最小安全的文档一致性检查；配套可运行脚本扫描工具说明引用、文件存在性、Python shebang 和源码语法，避免纯文档改动脱离代码。
+- 本轮思考：路线图剩余质量项中，先做最小安全的文档一致性检查；配套可运行脚本扫描工具说明引用、文件存在性、shebang 和源码语法，避免纯文档改动脱离代码。
 - 改动：新增 `tools/check_tools.py` 与 `docs/usage-boundaries.md`；同步工具 README、首页入口、路线图勾选和根 README 目录说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；使用边界见 `docs/usage-boundaries.md`。
 - 提交说明：检查器只解析源码和文档，不执行脚本业务逻辑；仅使用标准库，不发起网络请求，不删除文件，不写入密钥或凭证。
@@ -70,3 +70,10 @@
 - 改动：新增 `tools/color_converter.py`，支持 `hex`、`rgb`、`hsl` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/color_converter.py hex "#7c3aed"`；RGB 示例 `python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`；HSL 示例 `python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+
+## 2026-12-11
+
+- 本轮思考：文本大小写转换是命名、标题和日志整理中的基础需求；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/text_case.py`，支持 `upper`、`lower`、`title`、`capitalize` 和 `swap`；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/text_case.py upper --text "Hello Doubao"`；小写示例 `python3 tools/text_case.py lower --text "Hello Doubao"`；文件示例 `python3 tools/text_case.py title --file tools/README.md`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
