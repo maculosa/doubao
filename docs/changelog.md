@@ -50,3 +50,7 @@
 - 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充工具 README 示例、首页入口、路线图记录和本轮变更记录。
 - 运行方式：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；抽样示例 `python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；打乱示例 `python3 tools/choice_picker.py shuffle --file choices.txt`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本和文件摘要适合离线核对文件是否被改动；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/hash_digest.py`，支持 `text` 与 `file` 子命令，可选 `sha256`、`sha1`、`md5`；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；文件示例 `python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；分块读取本地文件，不发起网络请求，不删除文件，不写入密钥或凭证。

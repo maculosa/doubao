@@ -90,3 +90,11 @@
 - 抽取不重复多项：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`
 - 打乱顺序：`python3 tools/choice_picker.py shuffle --file choices.txt`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
+
+## 摘要计算命令行工具
+
+- 文件：`hash_digest.py`
+- 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
+- 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
+- 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
