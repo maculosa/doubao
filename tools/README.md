@@ -139,3 +139,11 @@
 - 句首大写：`python3 tools/text_case.py capitalize --text "HELLO doubao"`
 - 大小写互换：`python3 tools/text_case.py swap --text "Hello Doubao"`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；支持本地 UTF-8 文件输入，不发起网络请求。
+
+## JSON 格式化命令行工具
+
+- 文件：`json_formatter.py`
+- 格式化输出：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`
+- 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
+- 校验合法性：`python3 tools/json_formatter.py validate --file config.json`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
