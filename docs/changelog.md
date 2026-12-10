@@ -54,3 +54,7 @@
 - 改动：新增 `tools/hash_digest.py`，支持 `text` 与 `file` 子命令，可选 `sha256`、`sha1`、`md5`；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；文件示例 `python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；分块读取本地文件，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：UUID 适合本地演示、工单占位和临时标识；独立 CLI 可离线生成，支持数量、大小写和分隔符选项，保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和本轮变更记录。
+- 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
+- 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。

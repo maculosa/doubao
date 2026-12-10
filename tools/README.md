@@ -98,3 +98,10 @@
 - 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
 - 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
+
+## UUID 生成命令行工具
+
+- 文件：`uuid_generator.py`
+- 生成普通 UUID：`python3 tools/uuid_generator.py --count 3`
+- 大写并去掉连字符：`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`
+- 依赖说明：仅使用 Python 标准库 `argparse` 和 `uuid`；随机标识在本地生成，不发起网络请求。
