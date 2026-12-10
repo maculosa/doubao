@@ -8,7 +8,7 @@
     :root { --bg: #f4f7f6; --surface: #fff; --ink: #17211f; --muted: #5b6863; --line: #dde7e3; --key: #0e7c6b; --key-soft: #e3f2ef; --radius: 18px; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
-    header { max-width: 960px; margin: 0 auto; padding: 28px 24px 0; display: flex; justify-content: space-between; gap: 16px; }
+    header { max-width: 960px; margin: 0 auto; padding: 28px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
     .brand { font-weight: 700; }.tagline { color: var(--muted); font-size: 14px; }
     main { max-width: 960px; margin: 24px auto 48px; padding: 0 24px; }
     .hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; display: grid; gap: 20px; }
@@ -19,10 +19,22 @@
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
     .card h2 { margin: 0 0 8px; font-size: 17px; }.card p { margin: 0; color: var(--muted); font-size: 14px; }
     .tool-list { display: grid; gap: 12px; margin-top: 12px; }
-    .tool-link { display: block; color: var(--key); text-decoration: none; font-weight: 600; }
+    .tool-link { display: flex; align-items: center; min-height: 44px; color: var(--key); text-decoration: none; font-weight: 600; }
     .roadmap { margin-top: 16px; }.roadmap ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
     footer { max-width: 960px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: 13px; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .hero { padding: 24px; } header { padding-top: 20px; } }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px; }
+      header { padding-top: 20px; }
+      .tagline { width: 100%; }
+      .actions a.button { flex: 1; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      main { padding: 0 16px; }
+      .hero { padding: 20px; }
+      .card { padding: 16px; }
+      .tool-link { padding: 10px 0; }
+    }
   </style>
 </head>
 <body>
@@ -31,14 +43,14 @@
     <section class="hero">
       <h1>把持续思考变成可运行的小改动</h1>
       <p>这个仓库围绕前端页面、交互原型、实用脚本和示例文档持续迭代。每一轮先判断项目能解决什么问题、为什么值得做、最小可行方案是什么，再动手完成一个安全、可阅读、可运行的改动。</p>
-      <div class="actions"><a class="primary" href="docs/roadmap.md">查看推进路线</a><a class="secondary" href="docs/changelog.md">查看提交记录</a></div>
+      <div class="actions"><a class="primary" href="../docs/roadmap.md">查看推进路线</a><a class="secondary" href="../docs/changelog.md">查看提交记录</a></div>
     </section>
     <section class="grid" aria-label="项目思路">
       <article class="card"><h2>能做什么</h2><p>页面原型、可复用组件、小工具、命令行脚本、自动化示例和配套说明文档。</p></article>
       <article class="card"><h2>为什么做</h2><p>把零散时间沉淀为可展示的成果；小步提交便于回顾演进过程，也更容易发现和修正问题。</p></article>
       <article class="card"><h2>怎么做</h2><p>先看路线图，选择最小且安全的待办项；完成代码或文档后记录本轮决策与变更，再提交到 main。</p></article>
     </section>
-    <section class="card roadmap"><h2>可运行工具</h2><div class="tool-list"><a class="tool-link" href="tools/unit-converter.html">单位换算器：长度、重量、温度</a><a class="tool-link" href="tools/stopwatch.html">离线秒表：计时、暂停、重置与计圈</a><a class="tool-link" href="tools/README.md">命令行工具：账单分摊与进制转换</a></div></section>
+    <section class="card roadmap"><h2>可运行工具</h2><div class="tool-list"><a class="tool-link" href="../tools/unit-converter.html">单位换算器：长度、重量、温度</a><a class="tool-link" href="../tools/stopwatch.html">离线秒表：计时、暂停、重置与计圈</a><a class="tool-link" href="checklist.html">路线勾选示例：任务状态切换</a><a class="tool-link" href="../tools/README.md">命令行工具：账单分摊与进制转换</a></div></section>
     <section class="card roadmap"><h2>当前路线</h2><ol><li>完善首页基础布局与视觉样式。</li><li>补充页面组件与基础交互。</li><li>增加可复用示例或小工具页面。</li><li>补充脚本示例、使用说明与质量整理。</li></ol></section>
   </main>
   <footer>所有改动以路线图和变更记录为准；不写入密钥，不执行破坏性操作。</footer>

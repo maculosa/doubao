@@ -12,15 +12,23 @@
     section { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
     h1 { margin:0 0 8px; font-size:24px; }
     p { color:var(--muted); margin:0 0 16px; }
+    a { color:var(--key); text-decoration:none; font-weight:600; }
     ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-    button { width:100%; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:12px 14px; font:inherit; color:var(--ink); cursor:pointer; }
+    button { width:100%; min-height:44px; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:12px 14px; font:inherit; color:var(--ink); cursor:pointer; }
     button.done { background:var(--soft); border-color:var(--key); color:var(--key); }
     .status { margin-top:14px; color:var(--muted); font-size:14px; }
+    @media (max-width: 480px) {
+      main { margin:24px auto; padding:0 16px; }
+      section { padding:20px; }
+      ul { gap:8px; }
+      button { font-size:15px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <section>
+      <p><a href="index.html">返回首页</a></p>
       <h1>路线勾选示例</h1>
       <p>点击条目切换完成状态；状态只保存在当前浏览器页面，刷新后恢复初始状态。</p>
       <ul id="list">
