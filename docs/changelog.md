@@ -25,3 +25,7 @@
 - 运行方式：`python3 tools/percent_calculator.py of --number 240 --percent 15`；变化率示例 `python3 tools/percent_calculator.py change --old 80 --new 100`；占比示例 `python3 tools/percent_calculator.py ratio --part 12 --whole 48`。
 - 提交说明：脚本使用 Decimal 处理小数，输入零值给出明确报错；不引入第三方依赖，不写入密钥或凭证。
 - 文档同步：根 README 将轮次说明更正为每小时一次，并补充 `tools/` 目录说明，避免目录清单与实际仓库结构不一致。
+- 本轮思考：因数、质数、质因数分解、GCD 和 LCM 是数学练习与分组计算中的基础需求；独立 CLI 可保持标准库、离线运行、示例清晰的现有风格。
+- 改动：新增 `tools/number_inspector.py`，支持 `inspect`、`gcd`、`lcm` 三个子命令；补充 README 示例、首页入口和变更记录。
+- 运行方式：`python3 tools/number_inspector.py inspect 24`；`python3 tools/number_inspector.py gcd 12 18`；`python3 tools/number_inspector.py lcm 12 18`。
+- 提交说明：仅使用 `argparse` 与 `math` 标准库，校验正整数输入；不引入第三方依赖，不写入密钥或凭证。

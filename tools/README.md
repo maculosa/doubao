@@ -44,3 +44,11 @@
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
 - 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
+
+## 整数分析命令行工具
+
+- 文件：`number_inspector.py`
+- 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
+- 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
+- 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
+- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
