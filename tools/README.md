@@ -113,3 +113,11 @@
 - 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
 - 选项：`--top` 控制展示数量，`--min-length` 过滤短片段，`--keep-case` 保留大小写，`--sort alpha` 按名称排序。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
+
+## Base64 编解码命令行工具
+
+- 文件：`base64_codec.py`
+- 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
+- 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
+- 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
