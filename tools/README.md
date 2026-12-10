@@ -121,3 +121,11 @@
 - 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
 - 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 颜色转换命令行工具
+
+- 文件：`color_converter.py`
+- HEX 转 RGB/HSL：`python3 tools/color_converter.py hex "#7c3aed"`
+- RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
+- HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不发起网络请求。

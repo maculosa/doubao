@@ -55,7 +55,7 @@
 - 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；文件示例 `python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；分块读取本地文件，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：UUID 适合本地演示、工单占位和临时标识；独立 CLI 可离线生成，支持数量、大小写和分隔符选项，保持标准库、单文件、示例清晰的现有风格。
-- 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和本轮变更记录。
+- 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的风格。
@@ -66,3 +66,7 @@
 - 改动：新增 `tools/base64_codec.py`，支持文本与本地文件编码、Base64 解码校验；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/base64_codec.py encode "Hello doubao"`；解码示例 `python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`；文件示例 `python3 tools/base64_codec.py encode --file tools/README.md`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：颜色格式转换适合前端样式与设计稿核对；独立 CLI 可离线完成 HEX、RGB、HSL 互转，保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/color_converter.py`，支持 `hex`、`rgb`、`hsl` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/color_converter.py hex "#7c3aed"`；RGB 示例 `python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`；HSL 示例 `python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
