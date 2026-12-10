@@ -15,3 +15,4 @@
 - `tools/`：可离线运行的浏览器小工具与 Python 命令行脚本。
 - `docs/roadmap.md`：自主推进路线与待办顺序。
 - `docs/changelog.md`：每轮提交记录。
+- `docs/usage-boundaries.md`：工具离线范围、数据边界和扩展约束。

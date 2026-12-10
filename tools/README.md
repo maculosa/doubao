@@ -52,3 +52,10 @@
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
 - 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
+
+## 工具一致性检查命令行工具
+
+- 文件：`check_tools.py`
+- 运行方式：`python3 tools/check_tools.py`
+- 检查内容：README 引用文件是否存在、Python 脚本是否包含 shebang、Python 源码是否可解析。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`ast`、`re` 和 `pathlib`，不执行脚本业务逻辑。
