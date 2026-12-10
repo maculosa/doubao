@@ -58,3 +58,7 @@
 - 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和本轮变更记录。
 - 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充工具 README、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`；文件示例 `python3 tools/word_frequency.py --file tools/README.md --min-length 4`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。

@@ -105,3 +105,11 @@
 - 生成普通 UUID：`python3 tools/uuid_generator.py --count 3`
 - 大写并去掉连字符：`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `uuid`；随机标识在本地生成，不发起网络请求。
+
+## 词频统计命令行工具
+
+- 文件：`word_frequency.py`
+- 统计直接输入文本：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`
+- 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
+- 选项：`--top` 控制展示数量，`--min-length` 过滤短片段，`--keep-case` 保留大小写，`--sort alpha` 按名称排序。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
