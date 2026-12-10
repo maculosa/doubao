@@ -163,3 +163,11 @@
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
+
+## URL 百分号编解码命令行工具
+
+- 文件：`url_codec.py`
+- 编码文本：`python3 tools/url_codec.py encode "中文 空格"`
+- 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%E7%A9%BA%E6%A0%BC"`
+- 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
