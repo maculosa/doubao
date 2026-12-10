@@ -147,3 +147,11 @@
 - 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
 - 校验合法性：`python3 tools/json_formatter.py validate --file config.json`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本行去重命令行工具
+
+- 文件：`line_dedupe.py`
+- 去重直接输入文本：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`
+- 去重本地文件：`python3 tools/line_dedupe.py --file tools/README.md --ignore-case`
+- 选项：`--ignore-case` 比较时忽略大小写，`--trim` 去除行首尾空白，`--keep-empty` 保留空行。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。

@@ -80,4 +80,8 @@
 - 本轮思考：JSON 格式化、压缩和校验是接口示例与本地配置整理中的基础需求；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/json_formatter.py`，支持 `format`、`minify`、`validate` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`；压缩示例 `python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`；校验示例 `python3 tools/json_formatter.py validate --file config.json`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：重复行清理适合清单、日志和本地文本整理；独立 CLI 保留首次出现顺序，并提供忽略大小写、忽略首尾空白等最小选项，继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/line_dedupe.py`，支持直接文本或本地 UTF-8 文件去重；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`；文件示例 `python3 tools/line_dedupe.py --file tools/README.md --ignore-case`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
