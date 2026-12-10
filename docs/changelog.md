@@ -37,3 +37,8 @@
 - 改动：新增 `tools/cleanup_report.py`；扫描 `tools/` 与 `web/` 候选文件，检查 HTML `href`/`src` 与 Markdown 文档引用；补充工具 README、首页入口和路线图记录。
 - 运行方式：在仓库根目录执行 `python3 tools/cleanup_report.py`；存在失效链接时返回非零退出码，未引用文件仅作为警告候选列出。
 - 提交说明：仅使用 Python 标准库，不执行文件删除、不发起网络请求、不写入密钥或凭证。
+- 本轮思考：路线图剩余项包含整理代码注释与开发记录；先提供一个只读汇总脚本，让工具清单和最近变更可离线快速回顾，避免只写说明而缺少可执行入口。
+- 改动：新增 `tools/dev_summary.py`，扫描 `tools/` 与 `web/` 文件，按后缀统计数量，并读取 `docs/changelog.md` 最近条目；支持 `--limit`、`--json` 和 `--root` 参数。
+- 运行方式：`python3 tools/dev_summary.py`；结构化输出 `python3 tools/dev_summary.py --json`；调整记录条数 `python3 tools/dev_summary.py --limit 5`。
+- 提交说明：仅使用 Python 标准库，只读文件与变更记录，不修改源码、不删除文件、不发起网络请求、不写入密钥或凭证。
+- 文档同步：补充工具 README、首页入口、路线图勾选和本轮变更记录。
