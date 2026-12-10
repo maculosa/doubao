@@ -20,3 +20,8 @@
 - 本轮新增文本统计命令行工具：统计行数、单词数、字符数、非空白字符数和 UTF-8 字节数；支持直接输入文本或读取 UTF-8 文件。
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`；文件模式：`python3 tools/text_stats.py --file tools/README.md`。
 - 补充工具 README 示例、首页入口和本轮变更记录；脚本仅使用 Python 标准库，可离线运行。
+- 本轮思考：百分比计算是账单、折扣和增长率场景中的高频小需求；独立 CLI 便于离线调用，也能保持现有工具“标准库、可直接运行、附示例”的风格。
+- 改动：新增 `tools/percent_calculator.py`，支持求某数值的百分比、新旧数值变化率、部分占整体的百分比；补充 README 示例、首页入口和变更记录。
+- 运行方式：`python3 tools/percent_calculator.py of --number 240 --percent 15`；变化率示例 `python3 tools/percent_calculator.py change --old 80 --new 100`；占比示例 `python3 tools/percent_calculator.py ratio --part 12 --whole 48`。
+- 提交说明：脚本使用 Decimal 处理小数，输入零值给出明确报错；不引入第三方依赖，不写入密钥或凭证。
+- 文档同步：根 README 将轮次说明更正为每小时一次，并补充 `tools/` 目录说明，避免目录清单与实际仓库结构不一致。

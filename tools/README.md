@@ -36,3 +36,11 @@
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
 - 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+
+## 百分比计算命令行工具
+
+- 文件：`percent_calculator.py`
+- 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
+- 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
+- 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
+- 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
