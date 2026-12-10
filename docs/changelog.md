@@ -45,9 +45,9 @@
 - 本轮思考：日期差、日期偏移和年龄计算是日程安排与生日记录中的基础需求；路线图中的文件清理需人工确认，不适合自动删除，因此先补充一个离线、标准库实现的日期小工具。
 - 改动：新增 `tools/date_calculator.py`，支持 `diff`、`add`、`age` 三个子命令；补充工具 README、首页入口、路线图记录和本轮变更记录。
 - 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；日期偏移示例 `python3 tools/date_calculator.py add 2026-12-10 14`；年龄示例 `python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，校验 ISO 日期格式；不引入第三方依赖，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，校验 ISO 日期格式；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：随机选择适合点餐、任务抽签和分组示例；独立 CLI 可离线运行，可选固定种子让结果可复现，便于测试和文档示例保持一致。
-- 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充工具 README 示例、首页入口、路线图记录和本轮变更记录。
+- 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充工具 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；抽样示例 `python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；打乱示例 `python3 tools/choice_picker.py shuffle --file choices.txt`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：文本和文件摘要适合离线核对文件是否被改动；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
@@ -89,7 +89,11 @@
 - 改动：新增 `tools/timestamp_converter.py`，支持 `from-time` 与 `to-time` 两个子命令，并提供秒/毫秒时间戳单位选项；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；日期时间转时间戳 `python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；毫秒示例 `python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `datetime`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：文本排序适合清单、日志和配置项整理；独立 CLI 与现有去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 本轮思考：文本排序适合清单、日志和配置项整理；独立 CLI 与现有去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_sort.py`，支持普通排序、数字排序、逆序、忽略大小写、去重和空行选项；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_sort.py --text "banana\napple\ncherry" --ignore-case`；数值示例 `python3 tools/line_sort.py --text "10\n2\n1" --numeric`；去重逆序示例 `python3 tools/line_sort.py --file items.txt --unique --reverse`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
