@@ -28,3 +28,11 @@
 - 支持基数：二进制、八进制、十进制、十六进制。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+
+## 文本统计命令行工具
+
+- 文件：`text_stats.py`
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`
+- 文件模式：`python3 tools/text_stats.py --file tools/README.md`
+- 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
+- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。

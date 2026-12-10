@@ -17,3 +17,6 @@
 - 命令行运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`。
 - 本轮改进移动端展示：首页头部在窄屏换行，按钮与工具链接采用适合触控的高度；清单页补充窄屏间距和返回首页入口。
 - 同时修正首页相对路径，使 `tools/`、`docs/` 和清单页面链接从 `web/index.html` 可正确打开。
+- 本轮新增文本统计命令行工具：统计行数、单词数、字符数、非空白字符数和 UTF-8 字节数；支持直接输入文本或读取 UTF-8 文件。
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`；文件模式：`python3 tools/text_stats.py --file tools/README.md`。
+- 补充工具 README 示例、首页入口和本轮变更记录；脚本仅使用 Python 标准库，可离线运行。
