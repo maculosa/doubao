@@ -1,0 +1,75 @@
+{
+  "name": "豆包工具箱",
+  "id": "com.banmao.doubao.tools",
+  "version": "1.0.0",
+  "build": 1,
+  "appearance": "system",
+  "theme": {
+    "cssVars": {
+      "light": {
+        "background": "#f4f7f6",
+        "foreground": "#17211f",
+        "card": "#ffffff",
+        "card-foreground": "#17211f",
+        "popover": "#ffffff",
+        "popover-foreground": "#17211f",
+        "sidebar": "#edf3f0",
+        "sidebar-foreground": "#34433e",
+        "sidebar-accent": "#dfebe6",
+        "sidebar-accent-foreground": "#10251f",
+        "sidebar-border": "#d7e3de",
+        "primary": "#0e7c6b",
+        "primary-foreground": "#ffffff",
+        "secondary": "#e3f2ef",
+        "secondary-foreground": "#0a5f52",
+        "muted": "#e8eeeb",
+        "muted-foreground": "#5b6863",
+        "accent": "#e3efeb",
+        "accent-foreground": "#173c32",
+        "destructive": "#b42318",
+        "border": "#dde7e3",
+        "input": "#cfdcd6",
+        "ring": "#0e7c6b",
+        "success": "#18794e",
+        "warning": "#a15c07",
+        "radius": "0.75rem"
+      },
+      "dark": {
+        "background": "#101715",
+        "foreground": "#e7efeb",
+        "card": "#17211e",
+        "card-foreground": "#e7efeb",
+        "popover": "#1b2723",
+        "popover-foreground": "#e7efeb",
+        "sidebar": "#131d1a",
+        "sidebar-foreground": "#b6c5bf",
+        "sidebar-accent": "#23352f",
+        "sidebar-accent-foreground": "#edf7f2",
+        "sidebar-border": "#263731",
+        "primary": "#4cc7ae",
+        "primary-foreground": "#08251e",
+        "secondary": "#20362f",
+        "secondary-foreground": "#a8e6d7",
+        "muted": "#22302b",
+        "muted-foreground": "#9aaba4",
+        "accent": "#263a33",
+        "accent-foreground": "#e2f3ed",
+        "destructive": "#f97066",
+        "border": "#2a3b34",
+        "input": "#3a4e46",
+        "ring": "#4cc7ae",
+        "success": "#6ad49b",
+        "warning": "#f5b95f",
+        "radius": "0.75rem"
+      }
+    }
+  },
+  "capabilities": {
+    "statusBar": true,
+    "clipboard": true,
+    "picker": true,
+    "process": {
+      "execute": ["python3"]
+    }
+  }
+}
