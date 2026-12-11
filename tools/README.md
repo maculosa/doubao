@@ -233,3 +233,12 @@
 - 管道分隔输入：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --columns name`
 - 选项：`--header` 将首行作为表头，`--tsv` 输出制表符分隔，`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 数值汇总命令行工具
+
+- 文件：`number_stats.py`
+- 统计逗号分隔数值：`python3 tools/number_stats.py --text "1,2,3,4,5"`
+- 分号分隔并输出 JSON：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`
+- 文件输入：`python3 tools/number_stats.py --file scores.txt --skip-invalid`
+- 统计内容：数量、总和、平均值、中位数、最小值和最大值。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
