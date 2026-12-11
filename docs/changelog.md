@@ -121,3 +121,7 @@
 - 改动：新增 `tools/number_stats.py`，支持命令行文本或本地 UTF-8 文件输入，兼容逗号、换行、空格、分号和制表符分隔；可输出数量、总和、平均值、中位数、最小值和最大值，并提供 JSON 模式与跳过无效项选项。
 - 运行方式：`python3 tools/number_stats.py --text "1,2,3,4,5"`；JSON 示例 `python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；文件示例 `python3 tools/number_stats.py --file scores.txt --skip-invalid`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；数值使用 `Decimal` 避免普通浮点展示误差，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：CSV、TSV 和管道分隔清单常需要按某一列保留符合条件的行；独立离线 CLI 与现有表格列提取工具互补，可继续保持标准库、单文件和示例清晰的仓库风格。
+- 改动：新增 `tools/table_row_filter.py`，支持表头列名或 1 开始的列号、文本包含/前缀/后缀/相等匹配，以及大于、大于等于、小于、小于等于数值比较；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/table_row_filter.py --file sample.csv --header --column age --operator gte --value 25`；管道示例 `python3 tools/table_row_filter.py --text "name|age\nAlice|30" --delimiter pipe --column 1 --operator contains --value ob`；反向排除示例追加 `--invert`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；数值比较使用 `Decimal`，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
