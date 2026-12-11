@@ -1,1 +1,182 @@
-/home/user/.doubao/agent_mode/workspace/.sessions/38456287929292290/agents/m_0cwGpDNpEKB/doubao-verify/docs/changelog.md
+# 提交记录
+
+## 2026-12-09
+
+- 初始化 README、路线图、变更记录和首页基础文件。
+
+## 2026-12-10
+
+- 本轮思考：项目可承载页面原型、小工具、脚本和文档；价值是把持续时间沉淀为可回顾的小成果；执行方式是从路线图选择最小安全改动，完成后记录决策并提交。
+- 交付标准：后续每轮优先产出可直接运行的前端页面或可执行脚本；纯文档说明必须配套可运行代码。
+- 改动：新增离线单位换算器，支持长度、重量、温度；首页加入工具入口；补充工具使用说明。
+- 运行方式：用浏览器打开 `tools/unit-converter.html`，无需安装依赖或构建。
+- 本轮新增离线秒表：支持开始、暂停、继续、重置和计圈；首页补充秒表入口，工具 README 更新使用方式。
+- 秒表运行方式：用浏览器打开 `tools/stopwatch.html`，计时状态保存在当前页面本地。
+- 补充账单分摊命令行工具说明，保持工具文档与仓库文件一致。
+- 本轮新增进制转换命令行工具：支持二进制、八进制、十进制、十六进制互转；补充标准库用法说明和示例命令。
+- 命令行运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`。
+- 本轮改进移动端展示：首页头部在窄屏换行，按钮与工具链接采用适合触控的高度；清单页补充窄屏间距和返回首页入口。
+- 同时修正首页相对路径，使 `tools/`、`docs/` 和清单页面链接从 `web/index.html` 可正确打开。
+- 本轮新增文本统计命令行工具：统计行数、单词数、字符数、非空白字符数和 UTF-8 字节数；支持直接输入文本或读取 UTF-8 文件。
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`；文件模式：`python3 tools/text_stats.py --file tools/README.md`。
+- 补充工具 README 示例、首页入口和本轮变更记录；脚本仅使用 Python 标准库，可离线运行。
+- 本轮思考：百分比计算是账单、折扣和增长率场景中的高频小需求；独立 CLI 便于离线调用，也能保持现有工具“标准库、可直接运行、附示例”的风格。
+- 改动：新增 `tools/percent_calculator.py`，支持求某数值的百分比、新旧数值变化率、部分占整体的百分比；补充 README 示例、首页入口和变更记录。
+- 运行方式：`python3 tools/percent_calculator.py of --number 240 --percent 15`；变化率示例 `python3 tools/percent_calculator.py change --old 80 --new 100`；占比示例 `python3 tools/percent_calculator.py ratio --part 12 --whole 48`。
+- 提交说明：脚本使用 Decimal 处理小数，输入零值给出明确报错；不引入第三方依赖，不写入密钥或凭证。
+- 文档同步：根 README 将轮次说明更正为每小时一次，并补充 `tools/` 目录说明，避免目录清单与实际仓库结构不一致。
+- 本轮思考：因数、质数、质因数分解、GCD 和 LCM 是数学练习与分组计算中的基础需求；独立 CLI 可保持标准库、离线运行、示例清晰的现有风格。
+- 改动：新增 `tools/number_inspector.py`，支持 `inspect`、`gcd`、`lcm` 三个子命令；补充 README 示例、首页入口和变更记录。
+- 运行方式：`python3 tools/number_inspector.py inspect 24`；`python3 tools/number_inspector.py gcd 12 18`；`python3 tools/number_inspector.py lcm 12 18`。
+- 提交说明：仅使用 `argparse` 与 `math` 标准库，校验正整数输入；不引入第三方依赖，不写入密钥或凭证。
+- 本轮思考：路线图剩余质量项中，先做最小安全的文档一致性检查；配套可运行脚本扫描工具说明引用、文件存在性、shebang 和源码语法，避免纯文档改动脱离代码。
+- 改动：新增 `tools/check_tools.py` 与 `docs/usage-boundaries.md`；同步工具 README、首页入口、路线图勾选和根 README 目录说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；使用边界见 `docs/usage-boundaries.md`。
+- 提交说明：检查器只解析源码和文档，不执行脚本业务逻辑；仅使用标准库，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：路线图中的“清理未使用文件”涉及删除风险；先提供只读报告，把失效链接和未引用候选列出来，由人工确认后再处理，避免脚本自动删除。
+- 改动：新增 `tools/cleanup_report.py`；扫描 `tools/` 与 `web/` 候选文件，检查 HTML `href`/`src` 与 Markdown 文档引用；补充工具 README、首页入口、路线图记录。
+- 运行方式：在仓库根目录执行 `python3 tools/cleanup_report.py`；存在失效链接时返回非零退出码，未引用文件仅作为警告候选列出。
+- 提交说明：仅使用 Python 标准库，不执行文件删除、不发起网络请求、不写入密钥或凭证。
+- 本轮思考：路线图剩余项包含整理代码注释与开发记录；先提供一个只读汇总脚本，让工具清单和最近变更可离线快速回顾，避免只写说明而缺少可执行入口。
+- 改动：新增 `tools/dev_summary.py`，扫描 `tools/` 与 `web/` 文件，按后缀统计数量，并读取 `docs/changelog.md` 最近条目；支持 `--limit`、`--json` 和 `--root` 参数。
+- 运行方式：`python3 tools/dev_summary.py`；结构化输出 `python3 tools/dev_summary.py --json`；调整记录条数 `python3 tools/dev_summary.py --limit 5`。
+- 提交说明：仅使用 Python 标准库，只读文件与变更记录，不修改源码、不删除文件、不发起网络请求、不写入密钥或凭证。
+- 文档同步：补充工具 README、首页入口、路线图勾选和本轮变更记录。
+- 本轮思考：日期差、日期偏移和年龄计算是日程安排与生日记录中的基础需求；路线图中的文件清理需人工确认，不适合自动删除，因此先补充一个离线、标准库实现的日期小工具。
+- 改动：新增 `tools/date_calculator.py`，支持 `diff`、`add`、`age` 三个子命令；补充工具 README、首页入口、路线图记录和本轮变更记录。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；日期偏移示例 `python3 tools/date_calculator.py add 2026-12-10 14`；年龄示例 `python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，校验 ISO 日期格式；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：随机选择适合点餐、任务抽签和分组示例；独立 CLI 可离线运行，可选固定种子让结果可复现，便于测试和文档示例保持一致。
+- 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充工具 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；抽样示例 `python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；打乱示例 `python3 tools/choice_picker.py shuffle --file choices.txt`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本和文件摘要适合离线核对文件是否被改动；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/hash_digest.py`，支持 `text` 与 `file` 子命令，可选 `sha256`、`sha1`、`md5`；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；文件示例 `python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；分块读取本地文件，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：UUID 适合本地演示、工单占位和临时标识；独立 CLI 可离线生成，支持数量、大小写和分隔符选项，保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
+- 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`；文件示例 `python3 tools/word_frequency.py --file tools/README.md --min-length 4`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：Base64 编解码适合本地占位数据、接口示例和离线核对；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/base64_codec.py`，支持文本与本地文件编码、Base64 解码校验；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/base64_codec.py encode "Hello doubao"`；解码示例 `python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`；文件示例 `python3 tools/base64_codec.py encode --file tools/README.md`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：颜色格式转换适合前端样式与设计稿核对；独立 CLI 可离线完成 HEX、RGB、HSL 互转，保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/color_converter.py`，支持 `hex`、`rgb`、`hsl` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/color_converter.py hex "#7c3aed"`；RGB 示例 `python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`；HSL 示例 `python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+
+## 2026-12-11
+
+- 本轮思考：文本大小写转换是命名、标题和日志整理中的基础需求；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/text_case.py`，支持 `upper`、`lower`、`title`、`capitalize` 和 `swap`；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/text_case.py upper --text "Hello Doubao"`；小写示例 `python3 tools/text_case.py lower --text "Hello Doubao"`；文件示例 `python3 tools/text_case.py title --file tools/README.md`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：JSON 格式化、压缩和校验是接口示例与本地配置整理中的基础需求；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/json_formatter.py`，支持 `format`、`minify`、`validate` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`；压缩示例 `python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`；校验示例 `python3 tools/json_formatter.py validate --file config.json`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：重复行清理适合清单、日志和本地文本整理；独立 CLI 保留首次出现顺序，并提供忽略大小写、忽略首尾空白等最小选项，继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/line_dedupe.py`，支持直接文本或本地 UTF-8 文件去重；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`；文件示例 `python3 tools/line_dedupe.py --file tools/README.md --ignore-case`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：日志、接口示例和排错时常需要在 Unix 时间戳与日期时间之间互转；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/timestamp_converter.py`，支持 `from-time` 与 `to-time` 两个子命令，并提供秒/毫秒时间戳单位选项；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；日期时间转时间戳 `python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；毫秒示例 `python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`。
+- 提交说明：仅使用 Python 标准库 `argparse` 和 `datetime`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本排序适合清单、日志和配置项整理；独立 CLI 与现有去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/line_sort.py`，支持普通排序、数字排序、逆序、忽略大小写、去重和空行选项；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_sort.py --text "banana\napple\ncherry" --ignore-case`；数值示例 `python3 tools/line_sort.py --text "10\n2\n1" --numeric`；去重逆序示例 `python3 tools/line_sort.py --file items.txt --unique --reverse`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本查找替换适合本地配置、日志和示例文案整理；独立 CLI 只按字面量查找，避免把用户输入中的特殊字符解释为正则语法。
+- 改动：新增 `tools/text_replace.py`，支持直接文本或本地 UTF-8 文件、忽略大小写和最大替换次数；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；文件示例 `python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`；限制次数示例 `python3 tools/text_replace.py --text "a b a" --find a --replace x --max 1`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；查找内容转义为字面量，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本行过滤适合日志、清单和配置项筛选；独立 CLI 与现有排序、去重、替换工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
+- 改动：新增 `tools/line_filter.py`，支持包含匹配、行首前缀、行尾后缀、反向排除、忽略大小写、匹配前去首尾空白和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_filter.py --file items.txt --find error`；反向排除示例 `python3 tools/line_filter.py --file items.txt --find debug --invert`；前缀示例 `python3 tools/line_filter.py --file items.txt --find log --starts-with`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；查找内容按字面量处理，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：日志、清单和配置项中的多余空格、制表符与空行常会影响后续比较；独立 CLI 可离线完成空白规范化，与现有过滤、去重、排序工具互补。
+- 改动：新增 `tools/text_normalize.py`，支持去除行首尾空白、压缩连续空白为单个空格、保留或跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/text_normalize.py --text "  hello\tworld  " --trim --collapse-spaces`；文件示例 `python3 tools/text_normalize.py --file tools/README.md --keep-empty`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：本地 CSV、TSV 和管道分隔清单常需要只保留少数列；独立 CLI 可离线完成列提取，与现有文本过滤、排序和去重工具互补。
+- 改动：新增 `tools/table_columns.py`，支持按表头名称或 1 开始的列号提取列，兼容逗号、制表符和管道分隔输入；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/table_columns.py --file sample.csv --header --columns name,city`；列号示例 `python3 tools/table_columns.py --file sample.csv --columns 1,3 --tsv`；管道示例 `python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --columns name`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：成绩、账单和样本数值常需要快速查看数量、总和、平均值与中位数；独立离线 CLI 可与现有百分比、整数分析工具互补，保持标准库、单文件和示例清晰的仓库风格。
+- 改动：新增 `tools/number_stats.py`，支持命令行文本或本地 UTF-8 文件输入，兼容逗号、换行、空格、分号和制表符分隔；可输出数量、总和、平均值、中位数、最小值和最大值，并提供 JSON 模式与跳过无效项选项。
+- 运行方式：`python3 tools/number_stats.py --text "1,2,3,4,5"`；JSON 示例 `python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；文件示例 `python3 tools/number_stats.py --file scores.txt --skip-invalid`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；数值使用 `Decimal` 避免普通浮点展示误差，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：CSV、TSV 和管道分隔清单常需要按某一列保留符合条件的行；独立离线 CLI 与现有表格列提取工具互补，可继续保持标准库、单文件和示例清晰的仓库风格。
+- 改动：新增 `tools/table_row_filter.py`，支持表头列名或 1 开始的列号、文本包含/前缀/后缀/相等匹配，以及大于、大于等于、小于、小于等于数值比较；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/table_row_filter.py --file sample.csv --header --column age --operator gte --value 25`；管道示例 `python3 tools/table_row_filter.py --text "name|age\nAlice|30" --delimiter pipe --column 1 --operator contains --value ob`；反向排除示例追加 `--invert`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；数值比较使用 `Decimal`，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：首页已有独立勾选示例页面，但 `web/app.js` 未被首页引用；先把现有勾选交互接到首页，复用已有脚本和初始状态，避免新增未使用代码。
+- 改动：首页补充勾选清单与状态计数，引入 `web/app.js`；勾选状态仅保存在当前浏览器页面，刷新后恢复初始状态。
+- 运行方式：用浏览器打开 `web/index.html`，点击首页勾选条目查看完成状态切换；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML/CSS/JS 引用，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：首页勾选按钮和工具链接已有点击交互，但键盘导航缺少清晰的焦点位置提示；补充 `:focus-visible` 轮廓，可在不改变鼠标点击样式的前提下提升可访问性。
+- 改动：为首页勾选按钮、工具链接和操作按钮补充键盘焦点轮廓；原有勾选状态、链接目标和页面布局保持不变。
+- 运行方式：用浏览器打开 `web/index.html`，使用 Tab 键移动焦点查看高亮；无需安装依赖或构建。
+- 提交说明：仅调整静态 CSS 焦点样式，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：首页已补充键盘焦点轮廓，勾选示例页面仍缺少同等可见的焦点提示；两个静态页面也缺少搜索摘要描述，先补齐最小可访问性与元信息。
+- 改动：`web/checklist.html` 为返回链接和勾选按钮补充 `:focus-visible` 焦点轮廓；首页与勾选页面补充 `meta description`；原有勾选状态、链接目标和布局保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，使用 Tab 键查看焦点高亮；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 元信息与 CSS 焦点样式，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：勾选计数会随点击更新，但状态文本未声明实时播报；补充 `aria-live` 是不改变视觉样式和点击行为的最小可访问性改进。
+- 改动：首页与勾选示例页面的状态计数补充 `aria-live="polite"`；原有勾选状态、链接目标、脚本逻辑和页面布局保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，点击勾选条目查看计数；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 状态属性，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：键盘用户进入页面后通常需要先跳过重复导航；补充跳转主要内容链接，可在不改变鼠标视觉布局的情况下缩短操作路径。
+- 改动：首页与勾选示例页面增加“跳到主要内容”链接和 `main-content` 锚点；链接默认隐藏，获得焦点时显示。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，按 Tab 查看跳转链接，回车后焦点进入主要内容；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 锚点与 CSS 显示规则，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：跳转链接已指向主要内容，但目标 `<main>` 不可聚焦；补充 `tabindex="-1"` 后，键盘激活跳转链接时焦点可以进入主要内容区域。
+- 改动：首页与勾选示例页面的 `main-content` 锚点补充负 tabindex，并移除目标聚焦时的默认轮廓；原有布局、勾选状态和链接目标保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，按 Tab 聚焦“跳到主要内容”链接并回车，焦点应进入主要内容；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 焦点属性与 CSS 聚焦规则，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：首页工具入口目前是一组平铺链接，辅助技术缺少列表条目结构；改为 `ul`/`li` 可在不改变视觉布局、链接目标和点击行为的前提下补充语义。
+- 改动：首页工具链接改为语义化列表，并为列表补充 `aria-label`；CSS 重置列表默认标记和内边距，保持现有网格间距与触控高度。
+- 运行方式：用浏览器打开 `web/index.html`，通过辅助技术或 Tab 键查看工具入口；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 语义结构与 CSS 列表样式，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：勾选页面仍内联一份与 `web/app.js` 相同的状态切换逻辑；复用共享脚本可减少重复代码，并让首页与勾选页面的行为保持一致。
+- 改动：`web/checklist.html` 的按钮和状态计数接入 `web/app.js`，移除内联勾选脚本；按钮保留原有 `aria-pressed`、初始完成状态、链接目标和页面布局。
+- 运行方式：用浏览器打开 `web/checklist.html`，点击勾选条目查看完成状态切换；无需安装依赖或构建。
+- 提交说明：只复用现有本地脚本，不删除文件，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-12
+
+- 本轮思考：`web/app.js` 被首页和勾选页面复用；若后续页面只保留勾选按钮而不显示完成计数，当前脚本会在读取状态文本节点时中断。先补充空值保护，避免共享脚本因缺少计数元素报错。
+- 改动：`web/app.js` 的状态刷新函数在 `checkStatus` 元素不存在时直接返回；勾选按钮的初始状态、点击切换、`aria-pressed` 和计数展示保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，点击勾选条目查看完成状态切换；无需安装依赖或构建。
+- 提交说明：仅调整静态共享脚本的防御性判断，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：两个静态页面使用浅色背景与白色卡片，但未声明配色方案；浏览器可能在深色模式下对原生控件、滚动条采用默认深色样式。补充浅色配色声明，可保持本地离线页面的界面表现一致。
+- 改动：首页与勾选示例页面补充 `color-scheme` 元信息，并在 CSS 根节点声明 `light` 配色；原有布局、勾选状态、链接目标和离线行为保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，查看页面原生控件与滚动条配色；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 元信息与 CSS 配色声明，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：共享勾选脚本已为状态计数元素补充空值保护；若后续页面复用脚本但暂时没有勾选按钮，事件绑定和计数初始化也应跳过，避免空列表场景下执行无意义逻辑。
+- 改动：`web/app.js` 在未查询到 `.check-item` 按钮时跳过事件绑定与初始计数；现有首页和勾选页面的按钮状态、点击切换、`aria-pressed` 和计数展示保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，点击勾选条目查看完成状态切换；无需安装依赖或构建。
+- 提交说明：仅调整静态共享脚本的防御性分支，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：两个静态页面已声明浅色配色方案；浏览器工具栏或系统界面仍可能使用默认主题色。补充与页面背景一致的 `theme-color`，可让离线页面在支持该元信息的浏览器中保持界面配色一致。
+- 改动：首页与勾选示例页面补充 `theme-color` 元信息；原有布局、勾选状态、链接目标和离线行为保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，查看浏览器主题色表现；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 元信息，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：两个离线浏览器工具已有表单和按钮，但键盘焦点缺少与静态页面一致的可见轮廓；换算结果更新也需要辅助技术播报。
+- 改动：单位换算器结果区域补充 `aria-live`；两个浏览器工具为输入框、下拉框、按钮和返回链接补充 `:focus-visible` 焦点轮廓；原有计算、计时、计圈和离线行为保持不变。
+- 运行方式：用浏览器打开 `tools/unit-converter.html` 或 `tools/stopwatch.html`，使用 Tab 查看焦点，点击换算查看结果播报；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 属性与 CSS 焦点样式，不删除文件，不发起网络请求，不写入密钥或凭证。
