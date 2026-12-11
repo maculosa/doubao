@@ -113,3 +113,7 @@
 - 改动：新增 `tools/text_normalize.py`，支持去除行首尾空白、压缩连续空白为单个空格、保留或跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_normalize.py --text "  hello\tworld  " --trim --collapse-spaces`；文件示例 `python3 tools/text_normalize.py --file tools/README.md --keep-empty`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：本地 CSV、TSV 和管道分隔清单常需要只保留少数列；独立 CLI 可离线完成列提取，与现有文本过滤、排序和去重工具互补。
+- 改动：新增 `tools/table_columns.py`，支持按表头名称或 1 开始的列号提取列，兼容逗号、制表符和管道分隔输入；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/table_columns.py --file sample.csv --header --columns name,city`；列号示例 `python3 tools/table_columns.py --file sample.csv --columns 1,3 --tsv`；管道示例 `python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --columns name`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
