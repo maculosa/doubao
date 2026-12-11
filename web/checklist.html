@@ -9,6 +9,8 @@
     :root { --bg:#f4f7f6; --surface:#fff; --ink:#17211f; --muted:#5b6863; --line:#dde7e3; --key:#0e7c6b; --soft:#e3f2ef; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; line-height:1.7; }
+    .skip-link { position:absolute; left:-9999px; top:12px; z-index:10; border-radius:12px; background:var(--key); color:#fff; padding:10px 14px; font-weight:600; text-decoration:none; }
+    .skip-link:focus { left:12px; }
     main { max-width:680px; margin:40px auto; padding:0 20px; }
     section { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
     h1 { margin:0 0 8px; font-size:24px; }
@@ -28,7 +30,8 @@
   </style>
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <main id="main-content">
     <section>
       <p><a href="index.html">返回首页</a></p>
       <h1>路线勾选示例</h1>
