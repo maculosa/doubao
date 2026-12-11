@@ -117,3 +117,7 @@
 - 改动：新增 `tools/table_columns.py`，支持按表头名称或 1 开始的列号提取列，兼容逗号、制表符和管道分隔输入；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/table_columns.py --file sample.csv --header --columns name,city`；列号示例 `python3 tools/table_columns.py --file sample.csv --columns 1,3 --tsv`；管道示例 `python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --columns name`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：成绩、账单和样本数值常需要快速查看数量、总和、平均值与中位数；独立离线 CLI 可与现有百分比、整数分析工具互补，保持标准库、单文件和示例清晰的仓库风格。
+- 改动：新增 `tools/number_stats.py`，支持命令行文本或本地 UTF-8 文件输入，兼容逗号、换行、空格、分号和制表符分隔；可输出数量、总和、平均值、中位数、最小值和最大值，并提供 JSON 模式与跳过无效项选项。
+- 运行方式：`python3 tools/number_stats.py --text "1,2,3,4,5"`；JSON 示例 `python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；文件示例 `python3 tools/number_stats.py --file scores.txt --skip-invalid`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；数值使用 `Decimal` 避免普通浮点展示误差，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
