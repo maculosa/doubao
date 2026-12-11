@@ -234,6 +234,14 @@
 - 选项：`--header` 将首行作为表头，`--tsv` 输出制表符分隔，`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
+## 表格行筛选命令行工具
+
+- 文件：`table_row_filter.py`
+- 按表头筛选行：`python3 tools/table_row_filter.py --file sample.csv --header --column age --operator gte --value 25`
+- 按列号筛选管道分隔文本：`python3 tools/table_row_filter.py --text "name|age\nAlice|30" --delimiter pipe --column 1 --operator contains --value ob`
+- 选项：`--ignore-case` 忽略大小写，`--invert` 反向排除满足条件的行，`--keep-empty` 保留空行；数值比较使用 `gt`、`gte`、`lt`、`lte`。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
 ## 数值汇总命令行工具
 
 - 文件：`number_stats.py`
