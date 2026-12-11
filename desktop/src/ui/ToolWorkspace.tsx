@@ -101,37 +101,40 @@ export function ToolWorkspace(props: { tool: ToolDefinition }) {
 
   return (
     <View class="min-h-0 flex-1 flex-row">
-      <View class="w-[420px] shrink-0 border-r border-border">
-      <Scroll class="flex-1" contentClass="gap-5 p-6">
-        <View class="gap-2">
-          <Text role="header" class="text-xl font-semibold text-foreground">{props.tool.name}</Text>
-          <Text class="text-sm leading-6 text-muted-foreground">{props.tool.description}</Text>
+      <View class="min-h-0 w-[420px] shrink-0 border-r border-border">
+        {/* 标题与执行操作保持固定，只有字段随表单滚动。 */}
+        <View class="shrink-0 gap-4 px-6 pb-5 pt-6">
+          <View class="gap-2">
+            <Text role="header" class="text-xl font-semibold text-foreground">{props.tool.name}</Text>
+            <Text class="text-sm leading-6 text-muted-foreground">{props.tool.description}</Text>
+          </View>
+
+          <View class="flex-row items-center gap-2">
+            <Button variant="primary" onPress={() => void run()} disabled={runState().running} testID="run-tool">
+              <Icon name="play" size="sm" class="tint-primary-foreground" />
+              <Text class="text-sm font-medium text-primary-foreground">{runState().running ? "处理中" : "运行"}</Text>
+            </Button>
+            <Button variant="ghost" onPress={loadExample}>
+              <Icon name="reset" size="sm" class="tint-muted-foreground" />
+              <Text class="text-xs text-muted-foreground">填入示例</Text>
+            </Button>
+          </View>
         </View>
 
-        <Each of={fields()} key={(field) => field.key}>
-          {(field) => (
-            <Field
-              field={field()}
-              value={values()[field().key] ?? field().defaultValue ?? ""}
-              error={fieldErrors()[field().key]}
-              onChange={(next) => updateField(field().key, next)}
-              onPickFile={() => void pickFile(field().key)}
-              fileName={attachments()[field().key]?.name}
-            />
-          )}
-        </Each>
-
-        <View class="flex-row items-center gap-2 pt-1">
-          <Button variant="primary" onPress={() => void run()} disabled={runState().running} testID="run-tool">
-            <Icon name="play" size="sm" class="tint-primary-foreground" />
-            <Text class="text-sm font-medium text-primary-foreground">{runState().running ? "处理中" : "运行"}</Text>
-          </Button>
-          <Button variant="ghost" onPress={loadExample}>
-            <Icon name="reset" size="sm" class="tint-muted-foreground" />
-            <Text class="text-xs text-muted-foreground">填入示例</Text>
-          </Button>
-        </View>
-      </Scroll>
+        <Scroll class="min-h-0 flex-1" contentClass="gap-5 px-6 pb-6">
+          <Each of={fields()} key={(field) => field.key}>
+            {(field) => (
+              <Field
+                field={field()}
+                value={values()[field().key] ?? field().defaultValue ?? ""}
+                error={fieldErrors()[field().key]}
+                onChange={(next) => updateField(field().key, next)}
+                onPickFile={() => void pickFile(field().key)}
+                fileName={attachments()[field().key]?.name}
+              />
+            )}
+          </Each>
+        </Scroll>
       </View>
 
       <View class="min-w-0 flex-1 bg-background p-6">

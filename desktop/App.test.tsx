@@ -56,6 +56,17 @@ test("选择 UTF-8 文件后可直接统计", async () => {
   await app.waitUntil(() => app.texts().some((text) => text.includes("行数: 1") && text.includes("字符数: 9")));
 });
 
+test("矮窗口长表单仍可直接运行", async () => {
+  const app = await open("./App.tsx", { width: 1100, height: 600 });
+  await app.type("text:搜索工具", "表格行筛选");
+  await app.press("role:button[表格行筛选] >> nth=0");
+  await app.waitFor("id:field-target");
+
+  await app.press("id:run-tool");
+  await app.waitFor("复制");
+  expect(app.texts().some((text) => text.includes("Alice|30"))).toBe(true);
+});
+
 test("秒表开始、暂停和重置", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.press("role:button[离线秒表]");
