@@ -7,15 +7,17 @@ function refreshStatus() {
   status.textContent = `已完成 ${done} / ${items.length}`;
 }
 
-items.forEach((item) => {
-  if (item.getAttribute('aria-pressed') === 'true') {
-    item.classList.add('done');
-  }
-  item.addEventListener('click', () => {
-    const completed = item.classList.toggle('done');
-    item.setAttribute('aria-pressed', String(completed));
-    refreshStatus();
+if (items.length) {
+  items.forEach((item) => {
+    if (item.getAttribute('aria-pressed') === 'true') {
+      item.classList.add('done');
+    }
+    item.addEventListener('click', () => {
+      const completed = item.classList.toggle('done');
+      item.setAttribute('aria-pressed', String(completed));
+      refreshStatus();
+    });
   });
-});
 
-refreshStatus();
+  refreshStatus();
+}
