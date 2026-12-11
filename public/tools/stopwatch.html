@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>离线秒表</title>
+  <style>
+    :root { --bg: #f4f7f6; --surface: #fff; --ink: #17211f; --muted: #5b6863; --line: #dde7e3; --key: #0e7c6b; --key-soft: #e3f2ef; --radius: 16px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
+    main { max-width: 560px; margin: 32px auto; padding: 0 20px; }
+    a.back { display: inline-block; margin-bottom: 16px; color: var(--key); text-decoration: none; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .hint { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+    .time { font-size: clamp(32px, 8vw, 44px); font-weight: 700; text-align: center; padding: 24px 0; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    button { border: 1px solid var(--line); background: #fff; border-radius: 12px; height: 44px; padding: 0 18px; cursor: pointer; font: inherit; }
+    button.primary { background: var(--key); color: #fff; border-color: var(--key); font-weight: 600; }
+    .laps { margin-top: 20px; }
+    .laps h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); }
+    .lap-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .empty { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../web/index.html">返回首页</a>
+    <section class="card">
+      <h1>离线秒表</h1>
+      <p class="hint">支持开始、暂停、继续、重置和计圈；页面离线运行，无需安装依赖。</p>
+      <div class="time" id="time">00:00.00</div>
+      <div class="actions">
+        <button class="primary" id="toggle" type="button">开始</button>
+        <button id="lap" type="button">计圈</button>
+        <button id="reset" type="button">重置</button>
+      </div>
+      <div class="laps"><h2>计圈记录</h2><div id="laps"><div class="empty">暂无计圈记录</div></div></div>
+    </section>
+  </main>
+<script>
+const timeEl=document.getElementById("time"),toggleEl=document.getElementById("toggle"),lapEl=document.getElementById("lap"),resetEl=document.getElementById("reset"),lapsEl=document.getElementById("laps");
+let elapsed=0,startedAt=0,timer=null,running=false,lapIndex=0,lastLap=0;
+function format(ms){const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),c=Math.floor(ms%1000/10);return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(c).padStart(2,"0")}`;}
+function render(){timeEl.textContent=format(elapsed);}
+function tick(){elapsed=Date.now()-startedAt;render();}
+function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;toggleEl.textContent="暂停";}
+function pause(){clearInterval(timer);running=false;toggleEl.textContent="继续";}
+toggleEl.addEventListener("click",()=>{running?pause():start();});
+lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const row=document.createElement("div");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
+resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapsEl.innerHTML="<div class=\"empty\">暂无计圈记录</div>";toggleEl.textContent="开始";render();});
+render();
+</script>
+</body>
+</html>
