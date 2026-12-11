@@ -224,3 +224,12 @@
 - 文件输入：`python3 tools/text_normalize.py --file tools/README.md --trim --keep-empty`
 - 选项：`--trim` 去除行首尾空白，`--collapse-spaces` 将连续空白压缩为单个空格，`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 表格列提取命令行工具
+
+- 文件：`table_columns.py`
+- 按表头提取列：`python3 tools/table_columns.py --file sample.csv --header --columns name,city`
+- 按列号提取列：`python3 tools/table_columns.py --file sample.csv --columns 1,3 --tsv`
+- 管道分隔输入：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --columns name`
+- 选项：`--header` 将首行作为表头，`--tsv` 输出制表符分隔，`--keep-empty` 保留空行。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
