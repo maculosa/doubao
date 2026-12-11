@@ -97,7 +97,7 @@
 - 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
@@ -105,7 +105,7 @@
 - 改动：新增 `tools/text_replace.py`，支持直接文本或本地 UTF-8 文件、忽略大小写和最大替换次数；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；文件示例 `python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`；限制次数示例 `python3 tools/text_replace.py --text "a b a" --find a --replace x --max 1`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；查找内容转义为字面量，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：文本行过滤适合日志、清单和配置项筛选；独立 CLI 与现有排序、去重、替换工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 本轮思考：文本行过滤适合日志、清单和配置项筛选；独立 CLI 与现有排序、去重、替换工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_filter.py`，支持包含匹配、行首前缀、行尾后缀、反向排除、忽略大小写、匹配前去首尾空白和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_filter.py --file items.txt --find error`；反向排除示例 `python3 tools/line_filter.py --file items.txt --find debug --invert`；前缀示例 `python3 tools/line_filter.py --file items.txt --find log --starts-with`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；查找内容按字面量处理，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
@@ -137,3 +137,7 @@
 - 改动：`web/checklist.html` 为返回链接和勾选按钮补充 `:focus-visible` 焦点轮廓；首页与勾选页面补充 `meta description`；原有勾选状态、链接目标和布局保持不变。
 - 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，使用 Tab 键查看焦点高亮；无需安装依赖或构建。
 - 提交说明：仅调整静态 HTML 元信息与 CSS 焦点样式，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：勾选计数会随点击更新，但状态文本未声明实时播报；补充 `aria-live` 是不改变视觉样式和点击行为的最小可访问性改进。
+- 改动：首页与勾选示例页面的状态计数补充 `aria-live="polite"`；原有勾选状态、链接目标、脚本逻辑和页面布局保持不变。
+- 运行方式：用浏览器打开 `web/index.html` 或 `web/checklist.html`，点击勾选条目查看计数；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 状态属性，不删除文件，不发起网络请求，不写入密钥或凭证。
