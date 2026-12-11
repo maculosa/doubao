@@ -215,3 +215,12 @@
 - 前缀匹配：`python3 tools/line_filter.py --file items.txt --find log --starts-with`；后缀匹配使用 `--ends-with`。
 - 选项：`--ignore-case`、`--trim`、`--keep-empty`；查找内容按字面量处理。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本空白规范化命令行工具
+
+- 文件：`text_normalize.py`
+- 去除行首尾空白：`python3 tools/text_normalize.py --text "  apple  " --trim`
+- 压缩连续空白：`python3 tools/text_normalize.py --text "apple   banana" --trim --collapse-spaces`
+- 文件输入：`python3 tools/text_normalize.py --file tools/README.md --trim --keep-empty`
+- 选项：`--trim` 去除行首尾空白，`--collapse-spaces` 将连续空白压缩为单个空格，`--keep-empty` 保留空行。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
