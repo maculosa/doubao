@@ -12,6 +12,7 @@
     .skip-link { position:absolute; left:-9999px; top:12px; z-index:10; border-radius:12px; background:var(--key); color:#fff; padding:10px 14px; font-weight:600; text-decoration:none; }
     .skip-link:focus { left:12px; }
     main { max-width:680px; margin:40px auto; padding:0 20px; }
+    main:focus { outline:none; }
     section { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
     h1 { margin:0 0 8px; font-size:24px; }
     p { color:var(--muted); margin:0 0 16px; }
@@ -31,7 +32,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section>
       <p><a href="index.html">返回首页</a></p>
       <h1>路线勾选示例</h1>
