@@ -125,3 +125,7 @@
 - 改动：新增 `tools/table_row_filter.py`，支持表头列名或 1 开始的列号、文本包含/前缀/后缀/相等匹配，以及大于、大于等于、小于、小于等于数值比较；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/table_row_filter.py --file sample.csv --header --column age --operator gte --value 25`；管道示例 `python3 tools/table_row_filter.py --text "name|age\nAlice|30" --delimiter pipe --column 1 --operator contains --value ob`；反向排除示例追加 `--invert`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；数值比较使用 `Decimal`，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：首页已有独立勾选示例页面，但 `web/app.js` 未被首页引用；先把现有勾选交互接到首页，复用已有脚本和初始状态，避免新增未使用代码。
+- 改动：首页补充勾选清单与状态计数，引入 `web/app.js`；勾选状态仅保存在当前浏览器页面，刷新后恢复初始状态。
+- 运行方式：用浏览器打开 `web/index.html`，点击首页勾选条目查看完成状态切换；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML/CSS/JS 引用，不删除文件，不发起网络请求，不写入密钥或凭证。
