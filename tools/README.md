@@ -206,3 +206,12 @@
 - 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
 - 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容按字面量处理，特殊字符不会作为正则语法。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本行过滤命令行工具
+
+- 文件：`line_filter.py`
+- 保留包含指定字面量的行：`python3 tools/line_filter.py --file items.txt --find error`
+- 反向排除不匹配的行：`python3 tools/line_filter.py --file items.txt --find debug --invert`
+- 前缀匹配：`python3 tools/line_filter.py --file items.txt --find log --starts-with`；后缀匹配使用 `--ends-with`。
+- 选项：`--ignore-case`、`--trim`、`--keep-empty`；查找内容按字面量处理。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
