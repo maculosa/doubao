@@ -1,1 +1,1 @@
-/home/user/Doubao/chats/38456287929292290/doubao-verify/docs/changelog.md
+/home/user/.doubao/agent_mode/workspace/.sessions/38456287929292290/agents/m_0cwGpDNpEKB/doubao-verify/docs/changelog.md
