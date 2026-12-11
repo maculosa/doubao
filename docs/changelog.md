@@ -105,3 +105,7 @@
 - 改动：新增 `tools/text_replace.py`，支持直接文本或本地 UTF-8 文件、忽略大小写和最大替换次数；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；文件示例 `python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`；限制次数示例 `python3 tools/text_replace.py --text "a b a" --find a --replace x --max 1`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；查找内容转义为字面量，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本行过滤适合日志、清单和配置项筛选；独立 CLI 与现有排序、去重、替换工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 改动：新增 `tools/line_filter.py`，支持包含匹配、行首前缀、行尾后缀、反向排除、忽略大小写、匹配前去首尾空白和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/line_filter.py --file items.txt --find error`；反向排除示例 `python3 tools/line_filter.py --file items.txt --find debug --invert`；前缀示例 `python3 tools/line_filter.py --file items.txt --find log --starts-with`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；查找内容按字面量处理，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
