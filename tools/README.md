@@ -189,3 +189,12 @@
 - 文件输入：`python3 tools/line_wrap.py --file tools/README.md --width 80`
 - 选项：`--keep-empty` 保留空行；默认跳过空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本行编号命令行工具
+
+- 文件：`line_number.py`
+- 编号直接输入文本：`python3 tools/line_number.py --text "banana\napple\ncherry"`
+- 指定起始编号：`python3 tools/line_number.py --file tools/README.md --start 10`
+- 跳过空行：`python3 tools/line_number.py --file tools/README.md --skip-empty`
+- 选项：`--width` 指定编号列宽度；默认按编号位数自动适配。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
