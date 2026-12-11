@@ -198,3 +198,11 @@
 - 跳过空行：`python3 tools/line_number.py --file tools/README.md --skip-empty`
 - 选项：`--width` 指定编号列宽度；默认按编号位数自动适配。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本字面量替换命令行工具
+
+- 文件：`text_replace.py`
+- 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
+- 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
+- 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容按字面量处理，特殊字符不会作为正则语法。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
