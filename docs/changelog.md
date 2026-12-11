@@ -101,3 +101,7 @@
 - 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：文本查找替换适合本地配置、日志和示例文案整理；独立 CLI 只按字面量查找，避免把用户输入中的特殊字符解释为正则语法。
+- 改动：新增 `tools/text_replace.py`，支持直接文本或本地 UTF-8 文件、忽略大小写和最大替换次数；补充 README 示例、首页入口、路线图记录和变更记录。
+- 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；文件示例 `python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`；限制次数示例 `python3 tools/text_replace.py --text "a b a" --find a --replace x --max 1`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；查找内容转义为字面量，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
