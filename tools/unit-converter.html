@@ -37,13 +37,13 @@
         <option value="temperature">温度</option>
       </select>
       <label for="value">数值</label>
-      <input id="value" type="number" step="any" value="1">
+      <input id="value" type="number" step="any" inputmode="decimal" value="1">
       <div class="row">
         <div><label for="from">从</label><select id="from"></select></div>
         <div><label for="to">到</label><select id="to"></select></div>
       </div>
       <button id="convert">换算</button>
-      <div class="result" id="result" aria-live="polite">结果将显示在这里</div>
+      <div class="result" id="result" aria-live="polite" aria-label="换算结果">结果将显示在这里</div>
     </section>
   </main>
   <script>
