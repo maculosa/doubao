@@ -36,7 +36,7 @@
       <p class="hint">支持开始、暂停、继续、重置和计圈；页面离线运行，无需安装依赖。</p>
       <div class="time" id="time" role="timer" aria-label="当前秒表时间">00:00.00</div>
       <div class="actions">
-        <button class="primary" id="toggle" type="button">开始</button>
+        <button class="primary" id="toggle" type="button" aria-pressed="false">开始</button>
         <button id="lap" type="button">计圈</button>
         <button id="reset" type="button">重置</button>
       </div>
@@ -49,8 +49,8 @@ let elapsed=0,startedAt=0,timer=null,running=false,lapIndex=0,lastLap=0;
 function format(ms){const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),c=Math.floor(ms%1000/10);return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(c).padStart(2,"0")}`;}
 function render(){timeEl.textContent=format(elapsed);}
 function tick(){elapsed=Date.now()-startedAt;render();}
-function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;toggleEl.textContent="暂停";}
-function pause(){clearInterval(timer);running=false;toggleEl.textContent="继续";}
+function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;toggleEl.textContent="暂停";toggleEl.setAttribute("aria-pressed","true");}
+function pause(){clearInterval(timer);running=false;toggleEl.textContent="继续";toggleEl.setAttribute("aria-pressed","false");}
 toggleEl.addEventListener("click",()=>{running?pause():start();});
 lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const row=document.createElement("li");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
 resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapsEl.innerHTML="<li class=\"empty\">暂无计圈记录</li>";toggleEl.textContent="开始";render();});
