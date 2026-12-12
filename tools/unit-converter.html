@@ -69,7 +69,9 @@
       return target === '摄氏度' ? c : target === '华氏度' ? c * 9 / 5 + 32 : c + 273.15;
     }
     document.getElementById('convert').addEventListener('click', () => {
-      const num = Number(value.value);
+      const rawValue = value.value.trim();
+      if (rawValue === '') { result.textContent = '请输入有效数值'; return; }
+      const num = Number(rawValue);
       if (!Number.isFinite(num)) { result.textContent = '请输入有效数值'; return; }
       let output;
       if (category.value === 'temperature') output = convertTemperature(num, from.value, to.value);
