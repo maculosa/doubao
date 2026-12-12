@@ -35,9 +35,9 @@ def check_python(path: Path, root: Path, errors: list[str]) -> None:
         errors.append(f"{path.relative_to(root)}: Python 语法错误: {exc}")
 
 
-def web_page_local_links(root: Path, errors: list[str]) -> set[Path]:
-    """解析 Web 页面本地链接与脚本引用，并返回可解析的目标路径集合。"""
-    pages = [root / "web" / "index.html", root / "web" / "checklist.html"]
+def html_page_local_links(root: Path, errors: list[str]) -> set[Path]:
+    """解析 Web 与离线浏览器工具 HTML 页面的本地链接和脚本引用。"""
+    pages = sorted((root / "web").glob("*.html")) + sorted((root / "tools").glob("*.html"))
     links: set[Path] = set()
 
     for page in pages:
@@ -83,7 +83,7 @@ def main() -> int:
         return 1
 
     references = referenced_files(tools_dir)
-    web_links = web_page_local_links(root, errors)
+    web_links = html_page_local_links(root, errors)
     for path in references:
         if not path.exists():
             errors.append(f"{path.relative_to(root)}: README 引用的文件不存在")
@@ -99,7 +99,7 @@ def main() -> int:
         return 1
 
     print(
-        f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 Web 页面本地链接可解析，"
+        f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
         "Python 脚本语法检查通过。"
     )
     return 0
