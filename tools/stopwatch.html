@@ -52,7 +52,7 @@ function tick(){elapsed=Date.now()-startedAt;render();}
 function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;toggleEl.textContent="暂停";toggleEl.setAttribute("aria-pressed","true");}
 function pause(){clearInterval(timer);running=false;toggleEl.textContent="继续";toggleEl.setAttribute("aria-pressed","false");}
 toggleEl.addEventListener("click",()=>{running?pause():start();});
-lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const row=document.createElement("li");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
+lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const empty=lapsEl.querySelector(".empty");if(empty)empty.remove();const row=document.createElement("li");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
 resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapsEl.innerHTML="<li class=\"empty\">暂无计圈记录</li>";toggleEl.textContent="开始";render();});
 render();
 </script>
