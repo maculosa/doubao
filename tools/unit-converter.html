@@ -62,6 +62,7 @@
       from.innerHTML = list.map(u => `<option>${u}</option>`).join('');
       to.innerHTML = list.map(u => `<option>${u}</option>`).join('');
       to.selectedIndex = Math.min(1, list.length - 1);
+      result.textContent = '结果将显示在这里';
     }
     function convertTemperature(num, source, target) {
       let c = source === '摄氏度' ? num : source === '华氏度' ? (num - 32) * 5 / 9 : num - 273.15;
