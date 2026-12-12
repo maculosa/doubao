@@ -93,7 +93,7 @@
 - 改动：新增 `tools/line_sort.py`，支持普通排序、数字排序、逆序、忽略大小写、去重和空行选项；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_sort.py --text "banana\napple\ncherry" --ignore-case`；数值示例 `python3 tools/line_sort.py --text "10\n2\n1" --numeric`；去重逆序示例 `python3 tools/line_sort.py --file items.txt --unique --reverse`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的风格。
+- 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
@@ -104,11 +104,11 @@
 - 本轮思考：文本查找替换适合本地配置、日志和示例文案整理；独立 CLI 只按字面量查找，避免把用户输入中的特殊字符解释为正则语法。
 - 改动：新增 `tools/text_replace.py`，支持直接文本或本地 UTF-8 文件、忽略大小写和最大替换次数；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；文件示例 `python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`；限制次数示例 `python3 tools/text_replace.py --text "a b a" --find a --replace x --max 1`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；查找内容转义为字面量，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；查找内容转义为字面量，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：文本行过滤适合日志、清单和配置项筛选；独立 CLI 与现有排序、去重、替换工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_filter.py`，支持包含匹配、行首前缀、行尾后缀、反向排除、忽略大小写、匹配前去首尾空白和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_filter.py --file items.txt --find error`；反向排除示例 `python3 tools/line_filter.py --file items.txt --find debug --invert`；前缀示例 `python3 tools/line_filter.py --file items.txt --find log --starts-with`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；查找内容按字面量处理，只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；查找内容按字面量处理，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：日志、清单和配置项中的多余空格、制表符与空行常会影响后续比较；独立 CLI 可离线完成空白规范化，与现有过滤、去重、排序工具互补。
 - 改动：新增 `tools/text_normalize.py`，支持去除行首尾空白、压缩连续空白为单个空格、保留或跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_normalize.py --text "  hello\tworld  " --trim --collapse-spaces`；文件示例 `python3 tools/text_normalize.py --file tools/README.md --keep-empty`。
@@ -228,3 +228,7 @@
 - 改动：记录 `tools/stopwatch.html` 重置按钮的禁用与启用时机；原有开始、暂停、继续、计圈和离线行为保持不变。
 - 运行方式：用浏览器打开 `tools/stopwatch.html`，初始状态重置按钮不可操作；开始计时后可用，点击重置后恢复禁用；无需安装依赖或构建。
 - 提交说明：仅补齐既有代码行为的变更记录，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：换算器清空数值后直接点击换算，空输入会被 `Number` 当作 0；补充空值判断可让结果区提示输入有效数值，避免误读为 0 换算结果。
+- 改动：`tools/unit-converter.html` 读取并去除输入首尾空白，空输入时显示“请输入有效数值”；换算类别、单位选择、温度换算和离线行为保持不变。
+- 运行方式：清空数值输入后点击换算，结果区应提示输入有效数值；输入正常数字后可继续完成换算；无需安装依赖或构建。
+- 提交说明：仅调整静态脚本输入校验分支，不删除文件，不发起网络请求，不写入密钥或凭证。
