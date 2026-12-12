@@ -19,6 +19,7 @@
     .time { font-size: clamp(32px, 8vw, 44px); font-weight: 700; text-align: center; padding: 24px 0; font-variant-numeric: tabular-nums; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     button { border: 1px solid var(--line); background: #fff; border-radius: 12px; height: 44px; padding: 0 18px; cursor: pointer; font: inherit; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
     button.primary { background: var(--key); color: #fff; border-color: var(--key); font-weight: 600; }
     button:focus-visible, a.back:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
     .laps { margin-top: 20px; }
@@ -37,7 +38,7 @@
       <div class="time" id="time" role="timer" aria-label="当前秒表时间">00:00.00</div>
       <div class="actions">
         <button class="primary" id="toggle" type="button" aria-pressed="false">开始</button>
-        <button id="lap" type="button">计圈</button>
+        <button id="lap" type="button" disabled>计圈</button>
         <button id="reset" type="button">重置</button>
       </div>
       <div class="laps"><h2>计圈记录</h2><ol id="laps" aria-label="计圈记录"><li class="empty">暂无计圈记录</li></ol></div></div>
@@ -49,11 +50,11 @@ let elapsed=0,startedAt=0,timer=null,running=false,lapIndex=0,lastLap=0;
 function format(ms){const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),c=Math.floor(ms%1000/10);return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(c).padStart(2,"0")}`;}
 function render(){timeEl.textContent=format(elapsed);}
 function tick(){elapsed=Date.now()-startedAt;render();}
-function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;toggleEl.textContent="暂停";toggleEl.setAttribute("aria-pressed","true");}
+function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;lapEl.disabled=false;toggleEl.textContent="暂停";toggleEl.setAttribute("aria-pressed","true");}
 function pause(){clearInterval(timer);running=false;toggleEl.textContent="继续";toggleEl.setAttribute("aria-pressed","false");}
 toggleEl.addEventListener("click",()=>{running?pause():start();});
 lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const empty=lapsEl.querySelector(".empty");if(empty)empty.remove();const row=document.createElement("li");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
-resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapsEl.innerHTML="<li class=\"empty\">暂无计圈记录</li>";toggleEl.textContent="开始";render();});
+resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapEl.disabled=true;lapsEl.innerHTML="<li class=\"empty\">暂无计圈记录</li>";toggleEl.textContent="开始";render();});
 render();
 </script>
 </body>
