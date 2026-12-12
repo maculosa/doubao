@@ -22,6 +22,7 @@
     button:focus-visible, a.back:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
     .laps { margin-top: 20px; }
     .laps h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); }
+    #laps { list-style: none; margin: 0; padding: 0; }
     .lap-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
     .empty { color: var(--muted); font-size: 14px; }
   </style>
@@ -38,7 +39,7 @@
         <button id="lap" type="button">计圈</button>
         <button id="reset" type="button">重置</button>
       </div>
-      <div class="laps"><h2>计圈记录</h2><div id="laps"><div class="empty">暂无计圈记录</div></div></div>
+      <div class="laps"><h2>计圈记录</h2><ol id="laps" aria-label="计圈记录"><li class="empty">暂无计圈记录</li></ol></div></div>
     </section>
   </main>
 <script>
@@ -50,8 +51,8 @@ function tick(){elapsed=Date.now()-startedAt;render();}
 function start(){startedAt=Date.now()-elapsed;timer=setInterval(tick,100);running=true;toggleEl.textContent="暂停";}
 function pause(){clearInterval(timer);running=false;toggleEl.textContent="继续";}
 toggleEl.addEventListener("click",()=>{running?pause():start();});
-lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const row=document.createElement("div");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
-resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapsEl.innerHTML="<div class=\"empty\">暂无计圈记录</div>";toggleEl.textContent="开始";render();});
+lapEl.addEventListener("click",()=>{if(!elapsed)return;lapIndex+=1;const lapTime=elapsed-lastLap;lastLap=elapsed;const row=document.createElement("li");row.className="lap-row";row.innerHTML=`<span>第 ${lapIndex} 圈</span><span>${format(lapTime)}</span>`;lapsEl.prepend(row);});
+resetEl.addEventListener("click",()=>{pause();elapsed=0;lapIndex=0;lastLap=0;lapsEl.innerHTML="<li class=\"empty\">暂无计圈记录</li>";toggleEl.textContent="开始";render();});
 render();
 </script>
 </body>
