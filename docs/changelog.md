@@ -58,7 +58,7 @@
 - 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的风格。
+- 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/word_frequency.py`，支持命令行文本或本地 UTF-8 文件、Top N、最小片段长度、大小写保留与排序选项；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`；文件示例 `python3 tools/word_frequency.py --file tools/README.md --min-length 4`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
@@ -232,3 +232,7 @@
 - 改动：`tools/unit-converter.html` 读取并去除输入首尾空白，空输入时显示“请输入有效数值”；换算类别、单位选择、温度换算和离线行为保持不变。
 - 运行方式：清空数值输入后点击换算，结果区应提示输入有效数值；输入正常数字后可继续完成换算；无需安装依赖或构建。
 - 提交说明：仅调整静态脚本输入校验分支，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：计圈列表已有可见标题和实时播报，当前却用独立 `aria-label` 重复标题文案；改为由标题元素提供可读名称，可避免两处名称后续不同步。
+- 改动：`tools/stopwatch.html` 的计圈列表使用 `aria-labelledby` 关联标题；原有开始、暂停、继续、重置、计圈顺序和离线行为保持不变。
+- 运行方式：用浏览器打开 `tools/stopwatch.html`，通过辅助技术查看计圈记录列表名称；无需安装依赖或构建。
+- 提交说明：仅调整静态 HTML 无障碍属性与标题标识，不删除文件，不发起网络请求，不写入密钥或凭证。
