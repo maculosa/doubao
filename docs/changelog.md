@@ -96,7 +96,7 @@
 - 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
@@ -295,3 +295,7 @@
 - 改动：`desktop/src/tools/time.ts` 的 `items` 候选项字段声明 `fileMode: "text"`，帮助说明补充可选择本地 UTF-8 文本文件；单选、抽样、打乱、种子复现和附件解析逻辑保持不变。
 - 运行方式：当前 VM 未安装桌面依赖，本轮仅完成静态核对；在桌面端选择候选项文本文件后，应沿用现有 `sourceText` 的 UTF-8 解码路径读取内容。
 - 提交说明：仅补充桌面字段附件模式元数据与说明文案，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：按钮类型与按钮可读名称校验已进入检查器和工具说明，但变更记录尚未对应；补记可让按钮可访问性检查在文档回顾中保持一致。
+- 改动：记录 `tools/check_tools.py` 校验按钮存在非空文本或 `aria-label`、`aria-labelledby` 可读名称；`tools/README.md` 已同步说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：仅补齐既有代码行为的变更记录，不删除文件，不发起网络请求，不写入密钥或凭证。
