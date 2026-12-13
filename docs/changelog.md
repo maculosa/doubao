@@ -299,3 +299,10 @@
 - 改动：记录 `tools/check_tools.py` 校验按钮存在非空文本或 `aria-label`、`aria-labelledby` 可读名称；`tools/README.md` 已同步说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：仅补齐既有代码行为的变更记录，不删除文件，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-14
+
+- 本轮思考：字符编码、页面描述和标题已纳入检查；视口元信息若缺失或为空，移动端可能无法按设备宽度正确缩放。补充这项校验，可在不改变现有页面交互的前提下发现移动端展示回归。
+- 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `viewport` 元信息；`tools/README.md` 同步更新检查说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
