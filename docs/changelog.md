@@ -255,3 +255,7 @@
 - 改动：`tools/check_tools.py` 扫描 `web/index.html` 与 `web/checklist.html` 的本地链接和脚本引用；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：脚本只读本地文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：链接与脚本引用已纳入一致性检查；按钮若缺少显式类型，未来页面加入表单时可能默认触发提交。补充按钮类型检查，可在不改变现有交互的前提下防止这类回归。
+- 改动：`tools/check_tools.py` 扫描 `web/` 与 `tools/` 下 HTML 页面，校验 `<button>` 显式声明 `type="button"`；`tools/README.md` 同步更新检查说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
