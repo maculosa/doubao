@@ -32,7 +32,7 @@ META_VIEWPORT_RE = re.compile(
 )
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 RESOURCE_TAG_RE = re.compile(
-    r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)>",
+    r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)",
     re.IGNORECASE,
 )
 RESOURCE_TARGET_RE = re.compile(
@@ -50,6 +50,8 @@ CONTROL_ARIA_NAME_RE = re.compile(
     r'\b(?:aria-label|aria-labelledby)\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE
 )
 CONTROL_HIDDEN_RE = re.compile(r'\btype\s*=\s*(["\'])hidden\1', re.IGNORECASE)
+IMG_RE = re.compile(r"<img\b([^>]*)>", re.IGNORECASE)
+IMG_ALT_RE = re.compile(r'\balt\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
 
 
@@ -171,6 +173,17 @@ def check_html_control_names(root: Path, errors: list[str]) -> None:
             if id_match and id_match.group(2) in label_for_ids:
                 continue
             errors.append(f"{page.relative_to(root)}: 表单控件缺少关联标签或无障碍名称")
+
+
+def check_html_image_alts(root: Path, errors: list[str]) -> None:
+    """校验图片声明 `alt` 属性；装饰图片可使用空 `alt` 文本。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in IMG_RE.finditer(text):
+            if IMG_ALT_RE.search(match.group(1)) is None:
+                errors.append(f"{page.relative_to(root)}: 图片缺少 `alt` 属性")
 
 
 def check_html_fragment_targets(root: Path, errors: list[str]) -> None:
@@ -310,6 +323,7 @@ def main() -> int:
     check_html_button_names(root, errors)
     check_html_labels(root, errors)
     check_html_control_names(root, errors)
+    check_html_image_alts(root, errors)
     check_html_fragment_targets(root, errors)
     check_html_unique_ids(root, errors)
     check_html_external_resources(root, errors)
@@ -329,7 +343,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、标签关联、表单控件名称、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、标签关联、表单控件名称、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
