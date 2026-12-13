@@ -1,1 +1,352 @@
-/home/user/Doubao/chats/38456287929292290/doubao-check/tools/check_tools.py
+#!/usr/bin/env python3
+"""校验工具文档引用、文件存在性和 Python 脚本基础完整性。"""
+
+import argparse
+import ast
+import re
+import sys
+from html import unescape
+from pathlib import Path
+
+REFERENCE_RE = re.compile(r"`([^`]+\.(?:py|html))`")
+LINK_RE = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
+BUTTON_RE = re.compile(r"<button\b([^>]*)>", re.IGNORECASE)
+BUTTON_BLOCK_RE = re.compile(r"<button\b([^>]*)>(.*?)</button>", re.IGNORECASE | re.DOTALL)
+BUTTON_TYPE_RE = re.compile(r'\btype\s*=\s*(["\'])button\1', re.IGNORECASE)
+TEXT_TAG_RE = re.compile(r"<[^>]+>")
+INPUT_ID_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+ANCHOR_RE = re.compile(r'\bhref\s*=\s*(["\'])#([^"\']+)\1', re.IGNORECASE)
+LABEL_FOR_RE = re.compile(r'<label\b[^>]*\bfor\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+HTML_ROOT_RE = re.compile(r"<html\b([^>]*)>", re.IGNORECASE)
+HTML_LANG_RE = re.compile(r'\blang\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+META_CHARSET_RE = re.compile(
+    r'<meta\b[^>]*\bcharset\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE
+)
+META_DESC_RE = re.compile(
+    r'<meta\b[^>]*\bname\s*=\s*(["\'])description\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
+    re.IGNORECASE,
+)
+META_VIEWPORT_RE = re.compile(
+    r'<meta\b[^>]*\bname\s*=\s*(["\'])viewport\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
+    re.IGNORECASE,
+)
+TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+RESOURCE_TAG_RE = re.compile(
+    r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)>",
+    re.IGNORECASE,
+)
+RESOURCE_TARGET_RE = re.compile(
+    r'\b(?:href|src|data|poster|srcset)=["\']([^"\']+)["\']', re.IGNORECASE
+)
+STYLE_BLOCK_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.IGNORECASE | re.DOTALL)
+STYLE_ATTR_RE = re.compile(r'\bstyle\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
+CSS_RESOURCE_RE = re.compile(
+    r"@import\s+(?:url\()?\s*['\"]?([^'\")\s;]+)|url\(\s*['\"]?([^'\")\s]+)['\"]?\s*\)",
+    re.IGNORECASE,
+)
+ID_DUP_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+CONTROL_RE = re.compile(r"<(?:input|select|textarea)\b([^>]*)>", re.IGNORECASE)
+CONTROL_ARIA_NAME_RE = re.compile(
+    r'\b(?:aria-label|aria-labelledby)\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE
+)
+CONTROL_HIDDEN_RE = re.compile(r'\btype\s*=\s*(["\'])hidden\1', re.IGNORECASE)
+IMG_RE = re.compile(r"<img\b([^>]*)>", re.IGNORECASE)
+IMG_ALT_RE = re.compile(r'\balt\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
+SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
+
+
+def referenced_files(tools_dir: Path) -> list[Path]:
+    """从 tools/README.md 提取去重后的 HTML 与 Python 工具文件名。"""
+    readme = tools_dir / "README.md"
+    names: list[str] = []
+    for match in REFERENCE_RE.finditer(readme.read_text(encoding="utf-8")):
+        name = Path(match.group(1)).name
+        if name not in names:
+            names.append(name)
+    return [tools_dir / name for name in names]
+
+
+def check_python(path: Path, root: Path, errors: list[str]) -> None:
+    """检查 Python 脚本的 shebang 和语法，不执行脚本业务逻辑。"""
+    source = path.read_text(encoding="utf-8")
+    lines = source.splitlines()
+    if not lines or not lines[0].startswith("#!"):
+        errors.append(f"{path.relative_to(root)}: 缺少 Python shebang")
+    try:
+        ast.parse(source)
+    except SyntaxError as exc:
+        errors.append(f"{path.relative_to(root)}: Python 语法错误: {exc}")
+
+
+def html_pages(root: Path) -> list[Path]:
+    """返回 Web 目录与离线浏览器工具目录下的 HTML 页面。"""
+    return sorted((root / "web").glob("*.html")) + sorted((root / "tools").glob("*.html"))
+
+
+def html_page_local_links(root: Path, errors: list[str]) -> set[Path]:
+    """解析 Web 与离线浏览器工具 HTML 页面的本地链接和脚本引用。"""
+    links: set[Path] = set()
+
+    for page in html_pages(root):
+        if not page.exists():
+            errors.append(f"{page.relative_to(root)}: Web 页面入口文件不存在")
+            continue
+
+        text = page.read_text(encoding="utf-8")
+        for target in LINK_RE.findall(text):
+            target = target.split("#", 1)[0].split("?", 1)[0].strip()
+            if not target or target.startswith(SKIP_HREF_PREFIXES):
+                continue
+
+            path = (page.parent / target).resolve()
+            try:
+                path.relative_to(root)
+            except ValueError:
+                errors.append(f"{page.relative_to(root)}: 链接指向仓库外 `{target}`")
+                continue
+
+            if not path.exists():
+                errors.append(f"{page.relative_to(root)}: 链接目标不存在 `{target}`")
+                continue
+            links.add(path)
+
+    return links
+
+
+def check_html_buttons(root: Path, errors: list[str]) -> None:
+    """校验 HTML 按钮显式声明 `type="button"`，避免默认触发表单提交。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in BUTTON_RE.finditer(text):
+            if not BUTTON_TYPE_RE.search(match.group(1)):
+                errors.append(f"{page.relative_to(root)}: 按钮缺少显式 `type=\"button\"`")
+
+
+def check_html_button_names(root: Path, errors: list[str]) -> None:
+    """校验按钮存在非空文本或无障碍可读名称，避免空按钮失去操作含义。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in BUTTON_BLOCK_RE.finditer(text):
+            attrs, inner = match.group(1), match.group(2)
+            aria_name = CONTROL_ARIA_NAME_RE.search(attrs)
+            if aria_name and aria_name.group(2).strip():
+                continue
+            label = unescape(TEXT_TAG_RE.sub("", inner)).strip()
+            if not label:
+                errors.append(f"{page.relative_to(root)}: 按钮缺少可读文本或无障碍名称")
+
+
+def check_html_labels(root: Path, errors: list[str]) -> None:
+    """校验 `<label>` 的 `for` 属性指向页面中存在的输入控件。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        input_ids = {match.group(2) for match in INPUT_ID_RE.finditer(text)}
+        for match in LABEL_FOR_RE.finditer(text):
+            label_for = match.group(2)
+            if label_for not in input_ids:
+                errors.append(
+                    f"{page.relative_to(root)}: 标签 `for=\"{label_for}\"` 未指向存在的输入控件"
+                )
+
+
+def check_html_control_names(root: Path, errors: list[str]) -> None:
+    """校验输入、选择与多行文本控件有关联标签或无障碍可读名称。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        label_for_ids = {match.group(2) for match in LABEL_FOR_RE.finditer(text)}
+        for match in CONTROL_RE.finditer(text):
+            attrs = match.group(1)
+            if CONTROL_HIDDEN_RE.search(attrs):
+                continue
+            aria_name = CONTROL_ARIA_NAME_RE.search(attrs)
+            if aria_name and aria_name.group(2).strip():
+                continue
+            id_match = INPUT_ID_RE.search(attrs)
+            if id_match and id_match.group(2) in label_for_ids:
+                continue
+            errors.append(f"{page.relative_to(root)}: 表单控件缺少关联标签或无障碍名称")
+
+
+def check_html_image_alts(root: Path, errors: list[str]) -> None:
+    """校验图片声明 `alt` 属性；装饰图片可使用空 `alt` 文本。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in IMG_RE.finditer(text):
+            if IMG_ALT_RE.search(match.group(1)) is None:
+                errors.append(f"{page.relative_to(root)}: 图片缺少 `alt` 属性")
+
+
+def check_html_fragment_targets(root: Path, errors: list[str]) -> None:
+    """校验 HTML 内部 `#anchor` 链接指向页面中存在的元素 id。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        element_ids = {match.group(2) for match in INPUT_ID_RE.finditer(text)}
+        for match in ANCHOR_RE.finditer(text):
+            anchor = match.group(2)
+            if anchor not in element_ids:
+                errors.append(
+                    f"{page.relative_to(root)}: 内部锚点 `#{anchor}` 未指向存在的元素 id"
+                )
+
+
+def check_html_languages(root: Path, errors: list[str]) -> None:
+    """校验 HTML 根元素声明页面语言，便于辅助技术选择正确朗读规则。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        root_match = HTML_ROOT_RE.search(text)
+        if root_match is None:
+            errors.append(f"{page.relative_to(root)}: 缺少 `<html>` 根元素")
+        elif not HTML_LANG_RE.search(root_match.group(1)):
+            errors.append(f"{page.relative_to(root)}: `<html>` 缺少 `lang` 属性")
+
+
+def check_html_charsets(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空字符编码，避免本地文本出现乱码。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = META_CHARSET_RE.search(text)
+        if match is None or not match.group(2).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `charset` 元信息")
+
+
+def check_html_descriptions(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空描述元信息，便于搜索摘要与辅助技术理解用途。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = META_DESC_RE.search(text)
+        if match is None or not match.group(3).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `description` 元信息")
+
+
+def check_html_viewports(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空视口元信息，便于移动端按设备宽度缩放展示。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = META_VIEWPORT_RE.search(text)
+        if match is None or not match.group(3).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `viewport` 元信息")
+
+
+def check_html_titles(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空标题，便于标签页、书签与辅助技术识别页面用途。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = TITLE_RE.search(text)
+        if match is None or not match.group(1).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `<title>` 标题")
+
+
+def check_html_unique_ids(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面内元素 id 唯一，避免锚点与标签关联指向歧义目标。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        seen: set[str] = set()
+        for match in ID_DUP_RE.finditer(text):
+            element_id = match.group(2)
+            if element_id in seen:
+                errors.append(f"{page.relative_to(root)}: 元素 id `{element_id}` 重复出现")
+            seen.add(element_id)
+
+
+def check_html_external_resources(root: Path, errors: list[str]) -> None:
+    """校验离线 HTML 页面不通过标签属性、内联样式、媒体、嵌入或图片引用网络资源。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for tag_match in RESOURCE_TAG_RE.finditer(text):
+            for target in RESOURCE_TARGET_RE.findall(tag_match.group(1)):
+                if target.startswith(("http://", "https://")):
+                    errors.append(f"{page.relative_to(root)}: 离线页面引用外部网络资源 `{target}`")
+
+        for style_match in STYLE_BLOCK_RE.finditer(text):
+            for css_match in CSS_RESOURCE_RE.finditer(style_match.group(1)):
+                target = (css_match.group(1) or css_match.group(2) or "").strip("'\"")
+                if target.startswith(("http://", "https://")):
+                    errors.append(f"{page.relative_to(root)}: 内联样式引用外部网络资源 `{target}`")
+
+        for attr_match in STYLE_ATTR_RE.finditer(text):
+            for css_match in CSS_RESOURCE_RE.finditer(attr_match.group(2)):
+                target = (css_match.group(1) or css_match.group(2) or "").strip("'\"")
+                if target.startswith(("http://", "https://")):
+                    errors.append(f"{page.relative_to(root)}: 样式属性引用外部网络资源 `{target}`")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="校验工具文档引用、Web 页面入口链接与脚本基础完整性"
+    )
+    parser.add_argument("--root", type=Path, help="仓库根目录；默认按脚本位置推断")
+    args = parser.parse_args()
+
+    root = (args.root or Path(__file__).resolve().parent.parent).resolve()
+    tools_dir = root / "tools"
+    readme = tools_dir / "README.md"
+    errors: list[str] = []
+
+    if not readme.exists():
+        print(f"Error: 找不到 {readme.relative_to(root)}", file=sys.stderr)
+        return 1
+
+    references = referenced_files(tools_dir)
+    web_links = html_page_local_links(root, errors)
+    check_html_languages(root, errors)
+    check_html_charsets(root, errors)
+    check_html_descriptions(root, errors)
+    check_html_viewports(root, errors)
+    check_html_titles(root, errors)
+    check_html_buttons(root, errors)
+    check_html_button_names(root, errors)
+    check_html_labels(root, errors)
+    check_html_control_names(root, errors)
+    check_html_image_alts(root, errors)
+    check_html_fragment_targets(root, errors)
+    check_html_unique_ids(root, errors)
+    check_html_external_resources(root, errors)
+    for path in references:
+        if not path.exists():
+            errors.append(f"{path.relative_to(root)}: README 引用的文件不存在")
+            continue
+        if path.suffix == ".py":
+            check_python(path, root, errors)
+        if path.suffix in {".py", ".html"} and path.resolve() not in web_links:
+            errors.append(f"web/index.html: 缺少工具入口 `{path.name}`")
+
+    if errors:
+        for error in errors:
+            print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+    print(
+        f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
+        "语言声明、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、标签关联、表单控件名称、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
