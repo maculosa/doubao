@@ -13,6 +13,7 @@ LINK_RE = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
 BUTTON_RE = re.compile(r"<button\b([^>]*)>", re.IGNORECASE)
 BUTTON_BLOCK_RE = re.compile(r"<button\b([^>]*)>(.*?)</button>", re.IGNORECASE | re.DOTALL)
 BUTTON_TYPE_RE = re.compile(r'\btype\s*=\s*(["\'])button\1', re.IGNORECASE)
+ANCHOR_BLOCK_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.IGNORECASE | re.DOTALL)
 TEXT_TAG_RE = re.compile(r"<[^>]+>")
 INPUT_ID_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 ANCHOR_RE = re.compile(r'\bhref\s*=\s*(["\'])#([^"\']+)\1', re.IGNORECASE)
@@ -138,6 +139,22 @@ def check_html_button_names(root: Path, errors: list[str]) -> None:
             label = unescape(TEXT_TAG_RE.sub("", inner)).strip()
             if not label:
                 errors.append(f"{page.relative_to(root)}: 按钮缺少可读文本或无障碍名称")
+
+
+def check_html_link_names(root: Path, errors: list[str]) -> None:
+    """校验链接存在非空文本或无障碍可读名称，避免空链接失去操作含义。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in ANCHOR_BLOCK_RE.finditer(text):
+            attrs, inner = match.group(1), match.group(2)
+            aria_name = CONTROL_ARIA_NAME_RE.search(attrs)
+            if aria_name and aria_name.group(2).strip():
+                continue
+            label = unescape(TEXT_TAG_RE.sub("", inner)).strip()
+            if not label:
+                errors.append(f"{page.relative_to(root)}: 链接缺少可读文本或无障碍名称")
 
 
 def check_html_labels(root: Path, errors: list[str]) -> None:
@@ -321,6 +338,7 @@ def main() -> int:
     check_html_titles(root, errors)
     check_html_buttons(root, errors)
     check_html_button_names(root, errors)
+    check_html_link_names(root, errors)
     check_html_labels(root, errors)
     check_html_control_names(root, errors)
     check_html_image_alts(root, errors)
@@ -343,7 +361,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、标签关联、表单控件名称、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、链接可读名称、标签关联、表单控件名称、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
