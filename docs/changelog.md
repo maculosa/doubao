@@ -26,7 +26,7 @@
 - 提交说明：脚本使用 Decimal 处理小数，输入零值给出明确报错；不引入第三方依赖，不写入密钥或凭证。
 - 文档同步：根 README 将轮次说明更正为每小时一次，并补充 `tools/` 目录说明，避免目录清单与实际仓库结构不一致。
 - 本轮思考：因数、质数、质因数分解、GCD 和 LCM 是数学练习与分组计算中的基础需求；独立 CLI 可保持标准库、离线运行、示例清晰的现有风格。
-- 改动：新增 `tools/number_inspector.py`，支持 `inspect`、`gcd`、`lcm` 三个子命令；补充 README 示例、首页入口和变更记录。
+- 改动：新增 `tools/number_inspector.py`，支持 `inspect`、`gcd`、`lcm` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/number_inspector.py inspect 24`；`python3 tools/number_inspector.py gcd 12 18`；`python3 tools/number_inspector.py lcm 12 18`。
 - 提交说明：仅使用 `argparse` 与 `math` 标准库，校验正整数输入；不引入第三方依赖，不写入密钥或凭证。
 - 本轮思考：路线图剩余质量项中，先做最小安全的文档一致性检查；配套可运行脚本扫描工具说明引用、文件存在性、shebang 和源码语法，避免纯文档改动脱离代码。
@@ -96,7 +96,7 @@
 - 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不删除文件，不写入密钥或凭证。
 - 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
@@ -291,3 +291,7 @@
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面内元素 id 不重复；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：桌面随机选择工具的候选项字段已通过 `sourceText` 读取 UTF-8 附件，但字段声明缺少 `fileMode`，界面因此不会显示对应的文件选择入口；补齐元数据可让附件读取路径与表单声明保持一致。
+- 改动：`desktop/src/tools/time.ts` 的 `items` 候选项字段声明 `fileMode: "text"`，帮助说明补充可选择本地 UTF-8 文本文件；单选、抽样、打乱、种子复现和附件解析逻辑保持不变。
+- 运行方式：当前 VM 未安装桌面依赖，本轮仅完成静态核对；在桌面端选择候选项文本文件后，应沿用现有 `sourceText` 的 UTF-8 解码路径读取内容。
+- 提交说明：仅补充桌面字段附件模式元数据与说明文案，不删除文件，不发起网络请求，不写入密钥或凭证。

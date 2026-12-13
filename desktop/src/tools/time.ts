@@ -654,7 +654,7 @@ function timestampFields(values: ToolValues): ToolField[] {
 function choiceFields(values: ToolValues): ToolField[] {
   const fields: ToolField[] = [
     { key: "mode", label: "选择方式", kind: "select" as const, defaultValue: "pick", options: CHOICE_MODES },
-    { key: "items", label: "候选项", kind: "textarea" as const, minHeight: "md" as const, placeholder: "每行一项，例如：\n早饭\n午饭\n晚饭", help: "忽略空行和每行首尾空白" },
+    { key: "items", label: "候选项", kind: "textarea" as const, minHeight: "md" as const, fileMode: "text", placeholder: "每行一项，例如：\n早饭\n午饭\n晚饭", help: "忽略空行和每行首尾空白；可粘贴文本或选择本地 UTF-8 文本文件" },
   ];
   if (textValue(values, "mode") === "sample") {
     fields.push({ key: "count", label: "抽样数量", kind: "text" as const, defaultValue: "2" });
