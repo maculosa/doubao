@@ -20,6 +20,8 @@ META_DESC_RE = re.compile(
     re.IGNORECASE,
 )
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+RESOURCE_TAG_RE = re.compile(r"<(?:script|link|img|iframe)\b([^>]*)>", re.IGNORECASE)
+RESOURCE_TARGET_RE = re.compile(r'\b(?:href|src)=["\']([^"\']+)["\']', re.IGNORECASE)
 SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
 
 
@@ -142,6 +144,18 @@ def check_html_titles(root: Path, errors: list[str]) -> None:
             errors.append(f"{page.relative_to(root)}: 缺少非空 `<title>` 标题")
 
 
+def check_html_external_resources(root: Path, errors: list[str]) -> None:
+    """校验离线 HTML 页面不通过脚本、样式、图片或 iframe 引用网络资源。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for tag_match in RESOURCE_TAG_RE.finditer(text):
+            for target in RESOURCE_TARGET_RE.findall(tag_match.group(1)):
+                if target.startswith(("http://", "https://")):
+                    errors.append(f"{page.relative_to(root)}: 离线页面引用外部网络资源 `{target}`")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="校验工具文档引用、Web 页面入口链接与脚本基础完整性"
@@ -165,6 +179,7 @@ def main() -> int:
     check_html_titles(root, errors)
     check_html_buttons(root, errors)
     check_html_labels(root, errors)
+    check_html_external_resources(root, errors)
     for path in references:
         if not path.exists():
             errors.append(f"{path.relative_to(root)}: README 引用的文件不存在")
@@ -181,7 +196,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、页面标题、页面描述、按钮类型与标签关联检查通过，Python 脚本语法检查通过。"
+        "语言声明、页面标题、页面描述、按钮类型、标签关联与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
