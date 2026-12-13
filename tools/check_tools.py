@@ -26,6 +26,10 @@ META_DESC_RE = re.compile(
     r'<meta\b[^>]*\bname\s*=\s*(["\'])description\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
     re.IGNORECASE,
 )
+META_VIEWPORT_RE = re.compile(
+    r'<meta\b[^>]*\bname\s*=\s*(["\'])viewport\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
+    re.IGNORECASE,
+)
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 RESOURCE_TAG_RE = re.compile(r"<(?:script|link|img|iframe)\b([^>]*)>", re.IGNORECASE)
 RESOURCE_TARGET_RE = re.compile(r'\b(?:href|src)=["\']([^"\']+)["\']', re.IGNORECASE)
@@ -208,6 +212,17 @@ def check_html_descriptions(root: Path, errors: list[str]) -> None:
             errors.append(f"{page.relative_to(root)}: 缺少非空 `description` 元信息")
 
 
+def check_html_viewports(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空视口元信息，便于移动端按设备宽度缩放展示。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = META_VIEWPORT_RE.search(text)
+        if match is None or not match.group(3).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `viewport` 元信息")
+
+
 def check_html_titles(root: Path, errors: list[str]) -> None:
     """校验 HTML 页面声明非空标题，便于标签页、书签与辅助技术识别页面用途。"""
     for page in html_pages(root):
@@ -266,6 +281,7 @@ def main() -> int:
     check_html_languages(root, errors)
     check_html_charsets(root, errors)
     check_html_descriptions(root, errors)
+    check_html_viewports(root, errors)
     check_html_titles(root, errors)
     check_html_buttons(root, errors)
     check_html_button_names(root, errors)
@@ -290,7 +306,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、字符编码、页面标题、页面描述、按钮类型、按钮可读名称、标签关联、表单控件名称、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、标签关联、表单控件名称、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
