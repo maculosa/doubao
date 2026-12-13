@@ -26,6 +26,7 @@ META_DESC_RE = re.compile(
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 RESOURCE_TAG_RE = re.compile(r"<(?:script|link|img|iframe)\b([^>]*)>", re.IGNORECASE)
 RESOURCE_TARGET_RE = re.compile(r'\b(?:href|src)=["\']([^"\']+)["\']', re.IGNORECASE)
+ID_DUP_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
 
 
@@ -174,6 +175,20 @@ def check_html_titles(root: Path, errors: list[str]) -> None:
             errors.append(f"{page.relative_to(root)}: 缺少非空 `<title>` 标题")
 
 
+def check_html_unique_ids(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面内元素 id 唯一，避免锚点与标签关联指向歧义目标。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        seen: set[str] = set()
+        for match in ID_DUP_RE.finditer(text):
+            element_id = match.group(2)
+            if element_id in seen:
+                errors.append(f"{page.relative_to(root)}: 元素 id `{element_id}` 重复出现")
+            seen.add(element_id)
+
+
 def check_html_external_resources(root: Path, errors: list[str]) -> None:
     """校验离线 HTML 页面不通过脚本、样式、图片或 iframe 引用网络资源。"""
     for page in html_pages(root):
@@ -211,6 +226,7 @@ def main() -> int:
     check_html_buttons(root, errors)
     check_html_labels(root, errors)
     check_html_fragment_targets(root, errors)
+    check_html_unique_ids(root, errors)
     check_html_external_resources(root, errors)
     for path in references:
         if not path.exists():
@@ -228,7 +244,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、字符编码、页面标题、页面描述、按钮类型、标签关联、内部锚点目标与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、字符编码、页面标题、页面描述、按钮类型、标签关联、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
