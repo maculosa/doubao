@@ -306,3 +306,7 @@
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `viewport` 元信息；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：表单控件名称与按钮可读名称已纳入检查；图片若缺少 `alt` 属性，辅助技术无法说明图片用途，装饰图片也应通过空 `alt` 明确语义。补充这项校验，可在不改变现有页面交互的前提下发现图片可访问性回归。
+- 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面中的图片声明 `alt` 属性；`tools/README.md` 同步更新检查说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
