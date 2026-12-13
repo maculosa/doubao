@@ -39,6 +39,7 @@ RESOURCE_TARGET_RE = re.compile(
     r'\b(?:href|src|data|poster|srcset)=["\']([^"\']+)["\']', re.IGNORECASE
 )
 STYLE_BLOCK_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.IGNORECASE | re.DOTALL)
+STYLE_ATTR_RE = re.compile(r'\bstyle\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 CSS_RESOURCE_RE = re.compile(
     r"@import\s+(?:url\()?\s*['\"]?([^'\")\s;]+)|url\(\s*['\"]?([^'\")\s]+)['\"]?\s*\)",
     re.IGNORECASE,
@@ -274,6 +275,12 @@ def check_html_external_resources(root: Path, errors: list[str]) -> None:
                 target = (css_match.group(1) or css_match.group(2) or "").strip("'\"")
                 if target.startswith(("http://", "https://")):
                     errors.append(f"{page.relative_to(root)}: 内联样式引用外部网络资源 `{target}`")
+
+        for attr_match in STYLE_ATTR_RE.finditer(text):
+            for css_match in CSS_RESOURCE_RE.finditer(attr_match.group(2)):
+                target = (css_match.group(1) or css_match.group(2) or "").strip("'\"")
+                if target.startswith(("http://", "https://")):
+                    errors.append(f"{page.relative_to(root)}: 样式属性引用外部网络资源 `{target}`")
 
 
 def main() -> int:
