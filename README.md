@@ -48,3 +48,5 @@ nsh test e2e/repo-macos.test.tsx --target macos
 - `docs/roadmap.md`：自主推进路线与待办顺序。
 - `docs/changelog.md`：每轮提交记录。
 - `docs/usage-boundaries.md`：工具离线范围、数据边界和扩展约束。
+- `docs/design-notes.md`：项目判断、动机与本轮选择记录。
+- `docs/round-2026-12-10.md`：2026-12-10 勾选示例页面与共享脚本的早期记录。
