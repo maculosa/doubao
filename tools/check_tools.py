@@ -9,6 +9,8 @@ from pathlib import Path
 
 REFERENCE_RE = re.compile(r"`([^`]+\.(?:py|html))`")
 LINK_RE = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
+BUTTON_RE = re.compile(r"<button\b([^>]*)>", re.IGNORECASE)
+BUTTON_TYPE_RE = re.compile(r'\btype\s*=\s*(["\'])button\1', re.IGNORECASE)
 SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
 
 
@@ -35,12 +37,16 @@ def check_python(path: Path, root: Path, errors: list[str]) -> None:
         errors.append(f"{path.relative_to(root)}: Python 语法错误: {exc}")
 
 
+def html_pages(root: Path) -> list[Path]:
+    """返回 Web 目录与离线浏览器工具目录下的 HTML 页面。"""
+    return sorted((root / "web").glob("*.html")) + sorted((root / "tools").glob("*.html"))
+
+
 def html_page_local_links(root: Path, errors: list[str]) -> set[Path]:
     """解析 Web 与离线浏览器工具 HTML 页面的本地链接和脚本引用。"""
-    pages = sorted((root / "web").glob("*.html")) + sorted((root / "tools").glob("*.html"))
     links: set[Path] = set()
 
-    for page in pages:
+    for page in html_pages(root):
         if not page.exists():
             errors.append(f"{page.relative_to(root)}: Web 页面入口文件不存在")
             continue
@@ -66,6 +72,17 @@ def html_page_local_links(root: Path, errors: list[str]) -> set[Path]:
     return links
 
 
+def check_html_buttons(root: Path, errors: list[str]) -> None:
+    """校验 HTML 按钮显式声明 `type="button"`，避免默认触发表单提交。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in BUTTON_RE.finditer(text):
+            if not BUTTON_TYPE_RE.search(match.group(1)):
+                errors.append(f"{page.relative_to(root)}: 按钮缺少显式 `type=\"button\"`")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="校验工具文档引用、Web 页面入口链接与脚本基础完整性"
@@ -84,6 +101,7 @@ def main() -> int:
 
     references = referenced_files(tools_dir)
     web_links = html_page_local_links(root, errors)
+    check_html_buttons(root, errors)
     for path in references:
         if not path.exists():
             errors.append(f"{path.relative_to(root)}: README 引用的文件不存在")
