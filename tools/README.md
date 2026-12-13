@@ -57,7 +57,7 @@
 
 - 文件：`check_tools.py`
 - 运行方式：`python3 tools/check_tools.py`
-- 检查内容：README 引用文件是否存在、首页与勾选页面的工具入口、本地链接和脚本引用是否可解析、HTML 根元素是否声明 `lang`、页面是否声明非空 `charset` 字符编码与 `description` 元信息、页面是否声明非空 `<title>` 标题、按钮是否显式声明 `type="button"`、`<label>` 的 `for` 是否指向存在的输入控件、离线页面是否引用外部网络资源、Python 脚本是否包含 shebang、Python 源码是否可解析。
+- 检查内容：README 引用文件是否存在、首页与勾选页面的工具入口、本地链接和脚本引用是否可解析、HTML 根元素是否声明 `lang`、页面是否声明非空 `charset` 字符编码与 `description` 元信息、页面是否声明非空 `<title>` 标题、按钮是否显式声明 `type="button"`、`<label>` 的 `for` 是否指向存在的输入控件、内部 `#anchor` 链接是否指向存在的元素 id、离线页面是否引用外部网络资源、Python 脚本是否包含 shebang、Python 源码是否可解析。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`ast`、`re` 和 `pathlib`，不执行脚本业务逻辑。
 
 ## 清理报告命令行工具
