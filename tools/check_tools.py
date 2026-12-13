@@ -32,7 +32,7 @@ META_VIEWPORT_RE = re.compile(
 )
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 RESOURCE_TAG_RE = re.compile(
-    r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)",
+    r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)>",
     re.IGNORECASE,
 )
 RESOURCE_TARGET_RE = re.compile(
