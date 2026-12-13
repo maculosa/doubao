@@ -15,6 +15,9 @@ INPUT_ID_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 LABEL_FOR_RE = re.compile(r'<label\b[^>]*\bfor\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 HTML_ROOT_RE = re.compile(r"<html\b([^>]*)>", re.IGNORECASE)
 HTML_LANG_RE = re.compile(r'\blang\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+META_CHARSET_RE = re.compile(
+    r'<meta\b[^>]*\bcharset\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE
+)
 META_DESC_RE = re.compile(
     r'<meta\b[^>]*\bname\s*=\s*(["\'])description\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
     re.IGNORECASE,
@@ -122,6 +125,17 @@ def check_html_languages(root: Path, errors: list[str]) -> None:
             errors.append(f"{page.relative_to(root)}: `<html>` 缺少 `lang` 属性")
 
 
+def check_html_charsets(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空字符编码，避免本地文本出现乱码。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = META_CHARSET_RE.search(text)
+        if match is None or not match.group(2).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `charset` 元信息")
+
+
 def check_html_descriptions(root: Path, errors: list[str]) -> None:
     """校验 HTML 页面声明非空描述元信息，便于搜索摘要与辅助技术理解用途。"""
     for page in html_pages(root):
@@ -175,6 +189,7 @@ def main() -> int:
     references = referenced_files(tools_dir)
     web_links = html_page_local_links(root, errors)
     check_html_languages(root, errors)
+    check_html_charsets(root, errors)
     check_html_descriptions(root, errors)
     check_html_titles(root, errors)
     check_html_buttons(root, errors)
@@ -196,7 +211,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、页面标题、页面描述、按钮类型、标签关联与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、字符编码、页面标题、页面描述、按钮类型、标签关联与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
