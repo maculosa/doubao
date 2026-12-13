@@ -12,6 +12,7 @@ LINK_RE = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
 BUTTON_RE = re.compile(r"<button\b([^>]*)>", re.IGNORECASE)
 BUTTON_TYPE_RE = re.compile(r'\btype\s*=\s*(["\'])button\1', re.IGNORECASE)
 INPUT_ID_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+ANCHOR_RE = re.compile(r'\bhref\s*=\s*(["\'])#([^"\']+)\1', re.IGNORECASE)
 LABEL_FOR_RE = re.compile(r'<label\b[^>]*\bfor\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 HTML_ROOT_RE = re.compile(r"<html\b([^>]*)>", re.IGNORECASE)
 HTML_LANG_RE = re.compile(r'\blang\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
@@ -112,6 +113,21 @@ def check_html_labels(root: Path, errors: list[str]) -> None:
                 )
 
 
+def check_html_fragment_targets(root: Path, errors: list[str]) -> None:
+    """校验 HTML 内部 `#anchor` 链接指向页面中存在的元素 id。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        element_ids = {match.group(2) for match in INPUT_ID_RE.finditer(text)}
+        for match in ANCHOR_RE.finditer(text):
+            anchor = match.group(2)
+            if anchor not in element_ids:
+                errors.append(
+                    f"{page.relative_to(root)}: 内部锚点 `#{anchor}` 未指向存在的元素 id"
+                )
+
+
 def check_html_languages(root: Path, errors: list[str]) -> None:
     """校验 HTML 根元素声明页面语言，便于辅助技术选择正确朗读规则。"""
     for page in html_pages(root):
@@ -194,6 +210,7 @@ def main() -> int:
     check_html_titles(root, errors)
     check_html_buttons(root, errors)
     check_html_labels(root, errors)
+    check_html_fragment_targets(root, errors)
     check_html_external_resources(root, errors)
     for path in references:
         if not path.exists():
@@ -211,7 +228,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、字符编码、页面标题、页面描述、按钮类型、标签关联与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、字符编码、页面标题、页面描述、按钮类型、标签关联、内部锚点目标与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
