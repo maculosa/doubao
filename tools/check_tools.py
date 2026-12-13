@@ -11,6 +11,8 @@ REFERENCE_RE = re.compile(r"`([^`]+\.(?:py|html))`")
 LINK_RE = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
 BUTTON_RE = re.compile(r"<button\b([^>]*)>", re.IGNORECASE)
 BUTTON_TYPE_RE = re.compile(r'\btype\s*=\s*(["\'])button\1', re.IGNORECASE)
+INPUT_ID_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
+LABEL_FOR_RE = re.compile(r'<label\b[^>]*\bfor\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
 
 
@@ -83,6 +85,21 @@ def check_html_buttons(root: Path, errors: list[str]) -> None:
                 errors.append(f"{page.relative_to(root)}: 按钮缺少显式 `type=\"button\"`")
 
 
+def check_html_labels(root: Path, errors: list[str]) -> None:
+    """校验 `<label>` 的 `for` 属性指向页面中存在的输入控件。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        input_ids = {match.group(2) for match in INPUT_ID_RE.finditer(text)}
+        for match in LABEL_FOR_RE.finditer(text):
+            label_for = match.group(2)
+            if label_for not in input_ids:
+                errors.append(
+                    f"{page.relative_to(root)}: 标签 `for=\"{label_for}\"` 未指向存在的输入控件"
+                )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="校验工具文档引用、Web 页面入口链接与脚本基础完整性"
@@ -102,6 +119,7 @@ def main() -> int:
     references = referenced_files(tools_dir)
     web_links = html_page_local_links(root, errors)
     check_html_buttons(root, errors)
+    check_html_labels(root, errors)
     for path in references:
         if not path.exists():
             errors.append(f"{path.relative_to(root)}: README 引用的文件不存在")
@@ -118,7 +136,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "Python 脚本语法检查通过。"
+        "按钮类型与标签关联检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
