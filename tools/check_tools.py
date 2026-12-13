@@ -31,8 +31,13 @@ META_VIEWPORT_RE = re.compile(
     re.IGNORECASE,
 )
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
-RESOURCE_TAG_RE = re.compile(r"<(?:script|link|img|iframe)\b([^>]*)>", re.IGNORECASE)
-RESOURCE_TARGET_RE = re.compile(r'\b(?:href|src)=["\']([^"\']+)["\']', re.IGNORECASE)
+RESOURCE_TAG_RE = re.compile(
+    r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)>",
+    re.IGNORECASE,
+)
+RESOURCE_TARGET_RE = re.compile(
+    r'\b(?:href|src|data|poster|srcset)=["\']([^"\']+)["\']', re.IGNORECASE
+)
 ID_DUP_RE = re.compile(r'\bid\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE)
 CONTROL_RE = re.compile(r"<(?:input|select)\b([^>]*)>", re.IGNORECASE)
 CONTROL_ARIA_NAME_RE = re.compile(
@@ -249,7 +254,7 @@ def check_html_unique_ids(root: Path, errors: list[str]) -> None:
 
 
 def check_html_external_resources(root: Path, errors: list[str]) -> None:
-    """校验离线 HTML 页面不通过脚本、样式、图片或 iframe 引用网络资源。"""
+    """校验离线 HTML 页面不通过脚本、样式、媒体、嵌入或图片引用网络资源。"""
     for page in html_pages(root):
         if not page.exists():
             continue
