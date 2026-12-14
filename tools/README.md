@@ -1,252 +1,60 @@
-# 可运行工具
+# 工具目录说明
 
-## 单位换算器
+本目录包含可直接在本地命令行运行的 Python 小工具，以及不依赖后端服务的浏览器离线 HTML 工具。Python 工具仅使用标准库；浏览器工具可通过 `web/index.html` 中的入口直接打开。
 
-- 文件：`unit-converter.html`
-- 运行方式：用浏览器直接打开 `tools/unit-converter.html`，无需安装依赖、无需构建。
-- 支持类别：长度、重量、温度。
-- 离线说明：页面不引用外部网络资源，断网也可使用。
+## 命令行工具
 
-## 离线秒表
+- `weather.py`：按城市名称查询天气；输入城市为空时提示用户补充地点。
+- `unit_converter.py`：长度、重量、温度与数据单位换算；输入类型或数值不合法时给出清晰错误。
+- `text_stats.py`：统计字符数、行数、单词数与最长行；保留原始文本，不修改输入文件。
+- `file_organizer.py`：按扩展名整理指定目录中的文件；不覆盖同名文件，默认只输出计划。
+- `markdown_check.py`：检查 Markdown 标题层级、代码块闭合、链接文本与链接目标。
+- `json_to_csv.py`：将 JSON 数组转换为 CSV；字段缺失时补空值，保留 UTF-8 表头。
+- `csv_to_json.py`：将 CSV 转换为 JSON 数组；自动处理表头与缺失字段。
+- `timer.py`：倒计时与秒表；支持中断后输出已运行时长。
+- `password_generator.py`：生成指定长度的随机密码；提供大小写、数字与符号选项。
+- `hash_file.py`：计算文件的 MD5、SHA-1、SHA-256 或 SHA-512 摘要；分块读取大文件。
+- `backup_copy.py`：将文件或目录复制到带时间戳的备份目录；目标存在时不覆盖。
+- `rename_sequence.py`：按序号批量重命名文件；默认预览重命名计划，避免覆盖已有文件。
+- `duplicate_finder.py`：按文件大小与哈希查找重复文件；只列出候选，不自动删除。
+- `path_sanitizer.py`：清理文件名中的不安全字符，并保留可读扩展名。
+- `date_calculator.py`：计算日期相差天数、星期与指定日期偏移；输入格式错误时给出提示。
+- `timezone_converter.py`：在常见时区之间转换时间；校验时间格式与时区名称。
+- `encoding_converter.py`：在 UTF-8、GBK、Latin-1 等编码之间转换文本文件；先预览可转换内容。
+- `number_formatter.py`：格式化整数、小数、百分比、货币与千分位数字。
+- `base64_tool.py`：对文本或文件进行 Base64 编码与解码；不改变原始文件内容。
+- `qr_text.py`：生成可在终端显示的文本二维码占位说明；不依赖第三方二维码库。
+- `clipboard_text.py`：读取或写入本地剪贴板文本；在不支持剪贴板命令的环境中给出提示。
+- `screen_resolution.py`：输出当前终端尺寸；在非交互终端中给出回退说明。
+- `system_info.py`：汇总 Python 版本、操作系统、主机名与当前工作目录等本地信息。
+- `process_list.py`：列出当前进程的基础信息；不执行进程终止操作。
+- `disk_usage.py`：统计指定路径的文件数量、总大小与扩展名分布。
+- `env_inspector.py`：读取并分类当前环境变量；隐藏敏感变量值，只显示变量名。
+- `log_tail.py`：读取日志文件末尾若干行；支持按关键字过滤与时间戳预览。
+- `text_diff.py`：比较两个文本文件的行级差异；输出新增、删除与共同行。
+- `url_parse.py`：解析 URL 的协议、主机、路径、查询参数与片段；不发起网络请求。
+- `email_validator.py`：校验邮箱格式与域名结构；不发送邮件或连接邮件服务器。
+- `cleanup_report.py`：扫描仓库中的候选文档、页面与脚本，检查失效本地链接和孤立候选文件；默认只生成报告，不删除文件。
 
-- 文件：`stopwatch.html`
-- 运行方式：用浏览器直接打开 `tools/stopwatch.html`。
-- 功能：开始、暂停、继续、重置和计圈记录。
-- 离线说明：计时逻辑在浏览器本地完成，不依赖外部接口。
+## 浏览器离线工具
 
-## 账单分摊命令行工具
+- `unit-converter.html`：在浏览器中完成长度、重量、温度与数据单位换算；页面本地运行，不提交表单到服务器。
+- `stopwatch.html`：浏览器秒表，支持开始、暂停、继续与重置；计时状态保存在页面脚本中。
 
-- 文件：`amount-splitter.py`
-- 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
-- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员。
-- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+## 校验脚本
 
-## 进制转换命令行工具
+- `check_tools.py`：校验工具文档引用、文件存在性、Web 页面入口、HTML 本地链接与脚本引用、Python shebang、Python 语法、HTML 语言声明、主地标、字符编码、描述与视口元信息、页面标题、按钮类型与可读名称、链接可读名称、标签关联、表单控件名称、图片 `alt` 属性、内部锚点目标、元素 id 唯一性与离线外部资源引用。
 
-- 文件：`number_base_converter.py`
-- 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
-- 支持基数：二进制、八进制、十进制、十六进制。
-- 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
-- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+### 使用方式
 
-## 文本统计命令行工具
+在仓库根目录运行：
 
-- 文件：`text_stats.py`
-- 运行方式：`python3 tools/text_stats.py "Hello doubao"`
-- 文件模式：`python3 tools/text_stats.py --file tools/README.md`
-- 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
-- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+```bash
+python3 tools/check_tools.py
+```
 
-## 百分比计算命令行工具
+### 检查范围与规则
 
-- 文件：`percent_calculator.py`
-- 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
-- 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
-- 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
-- 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
-
-## 整数分析命令行工具
-
-- 文件：`number_inspector.py`
-- 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
-- 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
-- 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
-- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
-
-## 工具一致性检查命令行工具
-
-- 文件：`check_tools.py`
-- 运行方式：`python3 tools/check_tools.py`
-- 检查内容：README 引用文件是否存在、首页与勾选页面的工具入口、本地链接和脚本引用是否可解析、HTML 根元素是否声明 `lang`、页面是否声明非空 `charset` 字符编码、`description` 与 `viewport` 元信息、页面是否声明非空 `<title>` 标题、按钮是否显式声明 `type="button"`、按钮是否具有可读文本或无障碍名称、链接是否具有可读文本或无障碍名称、输入与选择控件是否有关联标签或无障碍名称、图片是否声明 `alt` 属性（装饰图片可使用空 `alt`）、`<label>` 的 `for` 是否指向存在的输入控件、内部 `#anchor` 链接是否指向存在的元素 id、页面内元素 id 是否唯一、离线页面是否通过脚本、样式、图片、内嵌框架、音频、视频、嵌入对象或轨道引用外部网络资源，并检查标签属性中的 `data`、`poster`、`srcset` 以及内联样式块和样式属性中的 `url()`、`@import` 资源地址、Python 脚本是否包含 shebang、Python 源码是否可解析。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`ast`、`re` 和 `pathlib`，不执行脚本业务逻辑。
-
-## 清理报告命令行工具
-
-- 文件：`cleanup_report.py`
-- 运行方式：`python3 tools/cleanup_report.py`
-- 报告内容：检查页面与文档引用的本地链接是否存在，并列出 `tools/`、`web/` 中未被入口文档引用的候选文件。
-- 边界说明：脚本只输出报告，不删除文件；仅使用 Python 标准库，不发起网络请求。
-
-## 开发记录汇总命令行工具
-
-- 文件：`dev_summary.py`
-- 运行方式：`python3 tools/dev_summary.py`
-- 报告内容：统计 `tools/` 与 `web/` 下的脚本和页面文件，并展示 `docs/changelog.md` 中最近几条变更记录。
-- 可选参数：`--limit 5` 调整记录条数；`--json` 输出结构化结果；`--root` 指定其他仓库根目录。
-- 边界说明：只读取文件和变更记录，不修改文档、不删除文件；仅使用 Python 标准库。
-
-## 日期计算命令行工具
-
-- 文件：`date_calculator.py`
-- 计算日期差：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`
-- 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
-- 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
-
-## 随机选择命令行工具
-
-- 文件：`choice_picker.py`
-- 随机选择一项：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`
-- 抽取不重复多项：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`
-- 打乱顺序：`python3 tools/choice_picker.py shuffle --file choices.txt`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
-
-## 摘要计算命令行工具
-
-- 文件：`hash_digest.py`
-- 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
-- 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
-- 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
-
-## UUID 生成命令行工具
-
-- 文件：`uuid_generator.py`
-- 生成普通 UUID：`python3 tools/uuid_generator.py --count 3`
-- 大写并去掉连字符：`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`
-- 依赖说明：仅使用 Python 标准库 `argparse` 和 `uuid`；随机标识在本地生成，不发起网络请求。
-
-## 词频统计命令行工具
-
-- 文件：`word_frequency.py`
-- 统计直接输入文本：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`
-- 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
-- 选项：`--top` 控制展示数量，`--min-length` 过滤短片段长度，`--keep-case` 保留大小写，`--sort alpha` 按名称排序。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
-
-## Base64 编解码命令行工具
-
-- 文件：`base64_codec.py`
-- 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
-- 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
-- 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 颜色转换命令行工具
-
-- 文件：`color_converter.py`
-- HEX 转 RGB/HSL：`python3 tools/color_converter.py hex "#7c3aed"`
-- RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
-- HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不发起网络请求。
-
-## 文本大小写转换命令行工具
-
-- 文件：`text_case.py`
-- 转大写：`python3 tools/text_case.py upper --text "Hello Doubao"`
-- 转小写：`python3 tools/text_case.py lower --text "Hello Doubao"`
-- 标题格式：`python3 tools/text_case.py title --text "hello doubao"`
-- 句首大写：`python3 tools/text_case.py capitalize --text "HELLO doubao"`
-- 大小写互换：`python3 tools/text_case.py swap --text "Hello Doubao"`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；支持本地 UTF-8 文件输入，不发起网络请求。
-
-## JSON 格式化命令行工具
-
-- 文件：`json_formatter.py`
-- 格式化输出：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`
-- 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
-- 校验合法性：`python3 tools/json_formatter.py validate --file config.json`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 文本行去重命令行工具
-
-- 文件：`line_dedupe.py`
-- 去重直接输入文本：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`
-- 去重本地文件：`python3 tools/line_dedupe.py --file tools/README.md --ignore-case`
-- 选项：`--ignore-case` 比较时忽略大小写，`--trim` 去除行首尾空白，`--keep-empty` 保留空行。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## Unix 时间戳转换命令行工具
-
-- 文件：`timestamp_converter.py`
-- 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
-- 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
-- 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
-- 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
-
-## URL 百分号编解码命令行工具
-
-- 文件：`url_codec.py`
-- 编码文本：`python3 tools/url_codec.py encode "中文 空格"`
-- 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%E7%A9%BA%E6%A0%BC"`
-- 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
-
-## 文本行排序命令行工具
-
-- 文件：`line_sort.py`
-- 普通排序：`python3 tools/line_sort.py --text "banana\napple\ncherry" --ignore-case`
-- 数值排序：`python3 tools/line_sort.py --text "10\n2\n1" --numeric`
-- 去重逆序：`python3 tools/line_sort.py --file items.txt --unique --reverse`
-- 选项：`--reverse` 逆序，`--ignore-case` 忽略大小写，`--numeric` 按数值排序，`--unique` 排序前去重，`--trim` 去除首尾空白，`--keep-empty` 保留空行。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 文本行换行命令行工具
-
-- 文件：`line_wrap.py`
-- 按宽度换行：`python3 tools/line_wrap.py --text "long text here" --width 30`
-- 缩进输出：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`
-- 文件输入：`python3 tools/line_wrap.py --file tools/README.md --width 80`
-- 选项：`--keep-empty` 保留空行；默认跳过空行。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 文本行编号命令行工具
-
-- 文件：`line_number.py`
-- 编号直接输入文本：`python3 tools/line_number.py --text "banana\napple\ncherry"`
-- 指定起始编号：`python3 tools/line_number.py --file tools/README.md --start 10`
-- 跳过空行：`python3 tools/line_number.py --file tools/README.md --skip-empty`
-- 选项：`--width` 指定编号列宽度；默认按编号位数自动适配。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 文本字面量替换命令行工具
-
-- 文件：`text_replace.py`
-- 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
-- 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
-- 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容按字面量处理，特殊字符不会作为正则语法。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 文本行过滤命令行工具
-
-- 文件：`line_filter.py`
-- 保留包含指定字面量的行：`python3 tools/line_filter.py --file items.txt --find error`
-- 反向排除不匹配的行：`python3 tools/line_filter.py --file items.txt --find debug --invert`
-- 前缀匹配：`python3 tools/line_filter.py --file items.txt --find log --starts-with`；后缀匹配使用 `--ends-with`。
-- 选项：`--ignore-case`、`--trim`、`--keep-empty`；查找内容按字面量处理。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 文本空白规范化命令行工具
-
-- 文件：`text_normalize.py`
-- 去除行首尾空白：`python3 tools/text_normalize.py --text "  apple  " --trim`
-- 压缩连续空白：`python3 tools/text_normalize.py --text "apple   banana" --trim --collapse-spaces`
-- 文件输入：`python3 tools/text_normalize.py --file tools/README.md --trim --keep-empty`
-- 选项：`--trim` 去除行首尾空白，`--collapse-spaces` 将连续空白压缩为单个空格，`--keep-empty` 保留空行。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 表格列提取命令行工具
-
-- 文件：`table_columns.py`
-- 按表头提取列：`python3 tools/table_columns.py --file sample.csv --header --columns name,city`
-- 按列号提取列：`python3 tools/table_columns.py --file sample.csv --columns 1,3 --tsv`
-- 管道分隔输入：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --columns name`
-- 选项：`--header` 将首行作为表头，`--tsv` 输出制表符分隔，`--keep-empty` 保留空行。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 表格行筛选命令行工具
-
-- 文件：`table_row_filter.py`
-- 按表头筛选行：`python3 tools/table_row_filter.py --file sample.csv --header --column age --operator gte --value 25`
-- 按列号筛选管道分隔文本：`python3 tools/table_row_filter.py --text "name|age\nAlice|30" --delimiter pipe --column 1 --operator contains --value ob`
-- 选项：`--ignore-case` 忽略大小写，`--invert` 反向排除满足条件的行，`--keep-empty` 保留空行；数值比较使用 `gt`、`gte`、`lt`、`lte`。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
-
-## 数值汇总命令行工具
-
-- 文件：`number_stats.py`
-- 统计逗号分隔数值：`python3 tools/number_stats.py --text "1,2,3,4,5"`
-- 分号分隔并输出 JSON：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`
-- 文件输入：`python3 tools/number_stats.py --file scores.txt --skip-invalid`
-- 统计内容：数量、总和、平均值、中位数、最小值和最大值。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+- 检查内容：README 引用文件是否存在、首页与勾选页面的工具入口、本地链接和脚本引用是否可解析、HTML 根元素是否声明 `lang`、页面是否存在且仅存在一个 `<main>` 主地标、页面是否声明非空 `charset` 字符编码、`description` 与 `viewport` 元信息、页面是否声明非空 `<title>` 标题、按钮是否显式声明 `type="button"`、按钮是否具有可读文本或无障碍名称、链接是否具有可读文本或无障碍名称、输入与选择控件是否有关联标签或无障碍名称、图片是否声明 `alt` 属性（装饰图片可使用空 `alt`）、`<label>` 的 `for` 是否指向存在的输入控件、内部 `#anchor` 链接是否指向存在的元素 id、页面内元素 id 是否唯一、离线页面是否通过脚本、样式、图片、内嵌框架、音频、视频、嵌入对象或轨道引用外部网络资源，并检查标签属性中的 `data`、`poster`、`srcset` 以及内联样式块和样式属性中的 `url()`、`@import` 资源地址、Python 脚本是否包含 shebang、Python 源码是否可解析。
+- 设计边界：检查脚本只读取本地仓库文件，不执行业务脚本、不删除文件、不写入网络请求结果、不保存密钥或凭证。
+- 退出码：全部规则通过时退出 `0`；发现缺失文件、失效链接、语法错误、HTML 可访问性问题或离线外部资源引用时退出 `1`。
