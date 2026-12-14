@@ -24,6 +24,7 @@
 - `aria-hidden` 只使用 `true` 或 `false` 表示元素对辅助技术的隐藏状态。
 - `aria-expanded` 只使用 `true`、`false` 或 `undefined` 表示展开控件的状态。
 - `aria-checked` 只使用 `true`、`false`、`mixed` 或 `undefined` 表示选中控件的状态。
+- `aria-orientation` 只使用 `horizontal`、`vertical` 或 `undefined` 表示控件方向。
 - 页面内元素 id 唯一，内部 `#anchor` 链接指向存在的 id；离线页面不引用外部网络资源。
 
 ## 2026-12-14 记录
