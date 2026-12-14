@@ -67,6 +67,7 @@ ARIA_HIDDEN_RE = re.compile(r'\baria-hidden\s*=\s*(["\'])(.*?)\1', re.IGNORECASE
 ARIA_EXPANDED_RE = re.compile(r'\baria-expanded\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_CHECKED_RE = re.compile(r'\baria-checked\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_ORIENTATION_RE = re.compile(r'\baria-orientation\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
+ARIA_CURRENT_RE = re.compile(r'\baria-current\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 CONTROL_HIDDEN_RE = re.compile(r'\btype\s*=\s*(["\'])hidden\1', re.IGNORECASE)
 IMG_RE = re.compile(r"<img\b([^>]*)>", re.IGNORECASE)
 IMG_ALT_RE = re.compile(r'\balt\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
@@ -140,7 +141,6 @@ def check_html_buttons(root: Path, errors: list[str]) -> None:
         for match in BUTTON_RE.finditer(text):
             if not BUTTON_TYPE_RE.search(match.group(1)):
                 errors.append(f"{page.relative_to(root)}: 按钮缺少显式 `type=\"button\"`")
-
 
 def check_html_button_names(root: Path, errors: list[str]) -> None:
     """校验按钮存在非空文本或无障碍可读名称，避免空按钮失去操作含义。"""
@@ -332,6 +332,20 @@ def check_html_aria_orientation(root: Path, errors: list[str]) -> None:
             if orientation not in {"horizontal", "vertical", "undefined"}:
                 errors.append(
                     f"{page.relative_to(root)}: `aria-orientation` 取值必须为 `horizontal`、`vertical` 或 `undefined`"
+                )
+
+
+def check_html_aria_current(root: Path, errors: list[str]) -> None:
+    """校验当前导航项或步骤的 `aria-current` 取值为标准状态。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in ARIA_CURRENT_RE.finditer(text):
+            current = match.group(2).strip()
+            if current not in {"page", "step", "location", "date", "time", "true", "false"}:
+                errors.append(
+                    f"{page.relative_to(root)}: `aria-current` 取值必须为 `page`、`step`、`location`、`date`、`time`、`true` 或 `false`"
                 )
 
 
@@ -549,6 +563,7 @@ def main() -> int:
     check_html_aria_expanded(root, errors)
     check_html_aria_checked(root, errors)
     check_html_aria_orientation(root, errors)
+    check_html_aria_current(root, errors)
     check_html_image_alts(root, errors)
     check_html_fragment_targets(root, errors)
     check_html_unique_ids(root, errors)
@@ -569,7 +584,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
