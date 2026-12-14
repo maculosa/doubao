@@ -50,3 +50,4 @@ nsh test e2e/repo-macos.test.tsx --target macos
 - `docs/usage-boundaries.md`：工具离线范围、数据边界和扩展约束。
 - `docs/design-notes.md`：项目判断、动机与本轮选择记录。
 - `docs/round-2026-12-10.md`：2026-12-10 勾选示例页面与共享脚本的早期记录。
+- `docs/offline-check-notes.md`：离线检查器覆盖范围与不在范围内事项说明。
