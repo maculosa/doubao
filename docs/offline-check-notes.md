@@ -20,6 +20,7 @@
 - 表单控件有关联标签或无障碍名称，`<label>` 可被读取并指向存在的控件。
 - `aria-labelledby` 引用的目标 id 存在，`aria-label` 非空；图片声明 `alt` 属性。
 - `aria-pressed` 只使用 `true` 或 `false` 表示切换按钮的按下状态。
+- `aria-live` 只使用 `off`、`polite` 或 `assertive` 标记实时播报区域。
 - 页面内元素 id 唯一，内部 `#anchor` 链接指向存在的 id；离线页面不引用外部网络资源。
 
 ## 2026-12-14 记录

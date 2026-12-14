@@ -58,6 +58,7 @@ ARIA_LABELLEDBY_RE = re.compile(
 )
 ARIA_LABEL_RE = re.compile(r'\baria-label\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_PRESSED_RE = re.compile(r'\baria-pressed\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
+ARIA_LIVE_RE = re.compile(r'\baria-live\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 CONTROL_HIDDEN_RE = re.compile(r'\btype\s*=\s*(["\'])hidden\1', re.IGNORECASE)
 IMG_RE = re.compile(r"<img\b([^>]*)>", re.IGNORECASE)
 IMG_ALT_RE = re.compile(r'\balt\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
@@ -253,6 +254,20 @@ def check_html_aria_pressed(root: Path, errors: list[str]) -> None:
             if pressed not in {"true", "false"}:
                 errors.append(
                     f"{page.relative_to(root)}: `aria-pressed` 取值必须为 `true` 或 `false`"
+                )
+
+
+def check_html_aria_live(root: Path, errors: list[str]) -> None:
+    """校验实时播报区域的 `aria-live` 取值为标准状态。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in ARIA_LIVE_RE.finditer(text):
+            live = match.group(2).strip()
+            if live not in {"off", "polite", "assertive"}:
+                errors.append(
+                    f"{page.relative_to(root)}: `aria-live` 取值必须为 `off`、`polite` 或 `assertive`"
                 )
 
 
@@ -453,6 +468,7 @@ def main() -> int:
     check_html_aria_labelledby(root, errors)
     check_html_aria_labels(root, errors)
     check_html_aria_pressed(root, errors)
+    check_html_aria_live(root, errors)
     check_html_image_alts(root, errors)
     check_html_fragment_targets(root, errors)
     check_html_unique_ids(root, errors)
@@ -473,7 +489,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
