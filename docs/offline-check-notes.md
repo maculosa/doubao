@@ -21,6 +21,7 @@
 - `aria-labelledby` 引用的目标 id 存在，`aria-label` 非空；图片声明 `alt` 属性。
 - `aria-pressed` 只使用 `true` 或 `false` 表示切换按钮的按下状态。
 - `aria-live` 只使用 `off`、`polite` 或 `assertive` 标记实时播报区域。
+- `aria-hidden` 只使用 `true` 或 `false` 表示元素对辅助技术的隐藏状态。
 - 页面内元素 id 唯一，内部 `#anchor` 链接指向存在的 id；离线页面不引用外部网络资源。
 
 ## 2026-12-14 记录
