@@ -33,6 +33,7 @@ META_VIEWPORT_RE = re.compile(
     re.IGNORECASE,
 )
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+HEADING_RE = re.compile(r"<h([1-6])\b([^>]*)>(.*?)</h\1>", re.IGNORECASE | re.DOTALL)
 RESOURCE_TAG_RE = re.compile(
     r"<(?:script|link|img|iframe|audio|video|source|object|embed|track)\b([^>]*)>",
     re.IGNORECASE,
@@ -289,6 +290,35 @@ def check_html_titles(root: Path, errors: list[str]) -> None:
             errors.append(f"{page.relative_to(root)}: 缺少非空 `<title>` 标题")
 
 
+def check_html_headings(root: Path, errors: list[str]) -> None:
+    """校验页面标题层级非空、仅有一个一级标题，且标题级别不跳级。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        heading_matches = list(HEADING_RE.finditer(text))
+        h1_count = 0
+        previous_level: int | None = None
+
+        for match in heading_matches:
+            level = int(match.group(1))
+            label = unescape(TEXT_TAG_RE.sub("", match.group(3))).strip()
+            if not label:
+                errors.append(f"{page.relative_to(root)}: 标题 `<h{level}>` 缺少可读文本")
+            if level == 1:
+                h1_count += 1
+            if previous_level is not None and level > previous_level + 1:
+                errors.append(
+                    f"{page.relative_to(root)}: 标题级别从 `<h{previous_level}>` 跳到 `<h{level}>`"
+                )
+            previous_level = level
+
+        if h1_count == 0:
+            errors.append(f"{page.relative_to(root)}: 缺少 `<h1>` 一级标题")
+        elif h1_count > 1:
+            errors.append(f"{page.relative_to(root)}: 存在多个 `<h1>` 一级标题")
+
+
 def check_html_unique_ids(root: Path, errors: list[str]) -> None:
     """校验 HTML 页面内元素 id 唯一，避免锚点与标签关联指向歧义目标。"""
     for page in html_pages(root):
@@ -351,6 +381,7 @@ def main() -> int:
     check_html_descriptions(root, errors)
     check_html_viewports(root, errors)
     check_html_titles(root, errors)
+    check_html_headings(root, errors)
     check_html_buttons(root, errors)
     check_html_button_names(root, errors)
     check_html_link_names(root, errors)
@@ -376,7 +407,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、按钮类型、按钮可读名称、链接可读名称、标签关联、表单控件名称、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、表单控件名称、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
