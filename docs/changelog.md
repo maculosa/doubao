@@ -254,7 +254,7 @@
 - 本轮思考：一致性检查此前只解析首页本地链接；勾选页面的返回链接和共享脚本引用若失效，不会被发现。扩展到两个 Web 页面并同时检查 `src`，可在不改变页面行为的前提下补齐链接覆盖。
 - 改动：`tools/check_tools.py` 扫描 `web/index.html` 与 `web/checklist.html` 的本地链接和脚本引用；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：链接与脚本引用已纳入一致性检查；按钮若缺少显式类型，未来页面加入表单时可能默认触发提交。补充按钮类型检查，可在不改变现有交互的前提下防止这类回归。
 - 改动：`tools/check_tools.py` 扫描 `web/` 与 `tools/` 下 HTML 页面，校验 `<button>` 显式声明 `type="button"`；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -322,3 +322,10 @@
 - 改动：记录 `tools/check_tools.py` 校验 `aria-labelledby` 引用的每个 id 指向页面内存在的元素；原有本地链接、标签关联、表单控件名称和离线资源检查保持不变。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：仅补齐既有代码行为的变更记录，不删除文件，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-15
+
+- 本轮思考：`aria-expanded` 用于表达展开或折叠控件状态；检查器此前已覆盖 `aria-pressed`、`aria-live` 与 `aria-hidden`，补齐这项取值校验可避免非法状态被辅助技术误读。
+- 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-expanded` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 同步更新检查说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
