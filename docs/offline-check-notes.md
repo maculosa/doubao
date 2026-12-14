@@ -15,7 +15,7 @@
 ## 无障碍检查清单
 
 - 页面根元素声明语言，且存在且仅存在一个 `<main>` 主地标。
-- 页面声明非空字符编码、`description`、`viewport`、`<title>`，标题层级非空且不跳级。
+- 页面声明非空字符编码、`description`、`viewport`、`color-scheme`、`<title>`，标题层级非空且不跳级。
 - 按钮显式声明 `type="button"`，并具有可读文本或无障碍名称；链接同样需要可读名称。
 - 表单控件有关联标签或无障碍名称，`<label>` 可被读取并指向存在的控件。
 - `aria-labelledby` 引用的目标 id 存在，`aria-label` 非空；图片声明 `alt` 属性。
