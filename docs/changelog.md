@@ -100,7 +100,7 @@
 - 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：文本查找替换适合本地配置、日志和示例文案整理；独立 CLI 只按字面量查找，避免把用户输入中的特殊字符解释为正则语法。
 - 改动：新增 `tools/text_replace.py`，支持直接文本或本地 UTF-8 文件、忽略大小写和最大替换次数；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；文件示例 `python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`；限制次数示例 `python3 tools/text_replace.py --text "a b a" --find a --replace x --max 1`。
@@ -339,5 +339,9 @@
 - 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`aria-disabled` 用于表达控件禁用状态；检查器已覆盖 `aria-invalid` 等校验状态，补齐这项取值校验可避免非法禁用状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-disabled` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：`theme-color` 元信息用于让浏览器界面与页面底色保持一致；检查器此前已覆盖 `color-scheme`，补齐非空主题色校验可避免该元信息缺失或为空时出现界面配色回归。
+- 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `theme-color` 元信息；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
