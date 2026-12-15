@@ -9,6 +9,7 @@
       "light": {
         "background": "#f4f7f6",
         "foreground": "#17211f",
+        "overlay": "#10171566",
         "card": "#ffffff",
         "card-foreground": "#17211f",
         "popover": "#ffffff",
@@ -37,6 +38,7 @@
       "dark": {
         "background": "#101715",
         "foreground": "#e7efeb",
+        "overlay": "#00000099",
         "card": "#17211e",
         "card-foreground": "#e7efeb",
         "popover": "#1b2723",
@@ -64,6 +66,13 @@
       }
     }
   },
+  "window": {
+    "defaultSize": { "width": 880, "height": 600 },
+    "minSize": { "width": 640, "height": 420 },
+    "titleBar": { "style": "hidden", "height": 40 },
+    "restoreBounds": true
+  },
+  "icon": "icons/app-icon.png",
   "capabilities": {
     "statusBar": true,
     "clipboard": true,

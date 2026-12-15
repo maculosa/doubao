@@ -10,6 +10,8 @@ import file from "../../icons/file.svg";
 import folder from "../../icons/folder.svg";
 import home from "../../icons/home.svg";
 import moon from "../../icons/moon.svg";
+import panelLeft from "../../icons/panel-left.svg";
+import panelLeftClose from "../../icons/panel-left-close.svg";
 import pause from "../../icons/pause.svg";
 import play from "../../icons/play.svg";
 import plus from "../../icons/plus.svg";
@@ -24,14 +26,16 @@ import text from "../../icons/text.svg";
 /** 应用统一图标名；只允许使用同一 Lucide 风格 SVG 集合。 */
 export type IconName =
   | "arrow-right" | "calculator" | "calendar" | "check" | "chevron-down"
-  | "convert" | "copy" | "file" | "folder" | "home" | "moon" | "pause"
+  | "convert" | "copy" | "file" | "folder" | "home" | "moon"
+  | "panel-left" | "panel-left-close" | "pause"
   | "play" | "plus" | "reset" | "search" | "sparkles" | "star"
   | "stopwatch" | "sun" | "text";
 
 /** 图标资源表，键与 IconName 一一对应。 */
 const sources = {
   "arrow-right": arrowRight, calculator, calendar, check, "chevron-down": chevronDown,
-  convert, copy, file, folder, home, moon, pause, play, plus, reset, search,
+  convert, copy, file, folder, home, moon, "panel-left": panelLeft,
+  "panel-left-close": panelLeftClose, pause, play, plus, reset, search,
   sparkles, star, stopwatch, sun, text,
 };
 

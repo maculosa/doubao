@@ -1,4 +1,5 @@
 import { Scroll, Text, View } from "nsh";
+import { titleBar } from "nsh/desktop";
 import { Input } from "nsh/base";
 import { Button } from "./Button";
 import {
@@ -62,8 +63,8 @@ function CategorySection(props: { title: string; items: ToolDefinition[] }) {
   );
 }
 
-/** 应用侧栏：首页、搜索、收藏、最近使用和全部分类。 */
-export function Sidebar() {
+/** 应用侧栏：窗口控制行、品牌、搜索、收藏、最近使用和全部分类。 */
+export function Sidebar(props: { onToggle: () => void }) {
   const query = () => searchQuery().trim();
   const filtered = () => tools.filter((tool) => matches(tool, query()));
   const favoriteTools = () => tools.filter((tool) => favorites().includes(tool.id) && matches(tool, query()));
@@ -71,14 +72,31 @@ export function Sidebar() {
 
   return (
     <View class="w-64 shrink-0 border-r border-sidebar-border bg-sidebar">
-      <View class="h-12 flex-row items-center gap-2 px-4" desktop={{ windowDrag: true }}>
+      <View
+        class="h-10 shrink-0 flex-row items-center justify-end pr-3"
+        desktop={{ windowDrag: true }}
+        style={{ paddingLeft: Math.max(12, titleBar().left + 8), paddingRight: Math.max(12, titleBar().right + 8) }}
+      >
+        <Button
+          size="sm"
+          variant="ghost"
+          accessibilityLabel="收起侧边栏"
+          tooltip="收起侧边栏"
+          onPress={props.onToggle}
+          class="size-7 px-0"
+        >
+          <Icon name="panel-left-close" size="sm" class="tint-muted-foreground" />
+        </Button>
+      </View>
+
+      <View class="h-9 shrink-0 flex-row items-center gap-2 px-4 pb-1">
         <View class="size-7 items-center justify-center rounded-md bg-primary">
           <Icon name="sparkles" size="sm" class="tint-primary-foreground" />
         </View>
         <Text class="text-sm font-semibold text-sidebar-foreground">豆包工具箱</Text>
       </View>
 
-      <View class="px-3 pb-2">
+      <View class="px-3 pb-2 pt-2">
         <View class="min-h-9 flex-row items-center gap-2 rounded-(--radius) border border-sidebar-border bg-card px-2.5 focus-within:ring-2 focus-within:ring-ring/20">
           <Icon name="search" size="sm" class="tint-muted-foreground" />
           <Input

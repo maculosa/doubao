@@ -1,5 +1,5 @@
-import type { JSX } from "nsh";
-import { Button as BaseButton } from "nsh/base";
+import { Text, type JSX } from "nsh";
+import { Button as BaseButton, Tooltip } from "nsh/base";
 
 /** 按钮语义变体；页面不直接指定颜色。 */
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
@@ -26,6 +26,7 @@ const sizes: Record<ButtonSize, string> = {
  * @param disabled 是否禁用。
  * @param selected 侧栏/工具行等选中状态。
  * @param accessibilityLabel 图标按钮的可读名称。
+ * @param tooltip 桌面端悬停或键盘聚焦时显示的补充说明。
  * @param onPress 激活回调。
  */
 export function Button(props: {
@@ -35,6 +36,7 @@ export function Button(props: {
   disabled?: boolean;
   selected?: boolean;
   accessibilityLabel?: string;
+  tooltip?: string;
   testID?: string;
   class?: string;
   onPress?: () => void;
@@ -46,6 +48,15 @@ export function Button(props: {
       selected={props.selected}
       accessibilityLabel={props.accessibilityLabel}
       testID={props.testID}
+      tooltip={props.tooltip ? (
+        <Tooltip
+          class="rounded-md border border-border bg-popover px-2 py-1 shadow-sm"
+          startingClass="opacity-0"
+          endingClass="opacity-0"
+        >
+          <Text class="text-xs text-popover-foreground">{props.tooltip}</Text>
+        </Tooltip>
+      ) : undefined}
       class={`flex-row items-center justify-center transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-40 ${variants[props.variant ?? "outline"]} ${sizes[props.size ?? "md"]} ${props.class ?? ""}`}
     >
       {props.children}

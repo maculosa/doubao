@@ -6,6 +6,8 @@ import type { ToolValues } from "./types";
 export const selectedToolId = signal<string | null>(null);
 /** 侧栏搜索词。 */
 export const searchQuery = signal("");
+/** 侧栏是否收起；仅保留在当前运行会话，不改变工具数据。 */
+export const sidebarCollapsed = signal(false);
 /** 收藏工具 id 列表。 */
 export const favorites = signal<string[]>([]);
 /** 最近使用工具 id，最新的在前。 */

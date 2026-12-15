@@ -67,6 +67,23 @@ test("矮窗口长表单仍可直接运行", async () => {
   expect(app.texts().some((text) => text.includes("Alice|30"))).toBe(true);
 });
 
+test("侧栏收起后可恢复，当前工具保持打开", async () => {
+  const app = await open("./App.tsx", { width: 1280, height: 820, reducedMotion: true });
+  await app.press("role:button[文本统计] >> nth=0");
+  await app.waitFor("填入示例");
+
+  await app.press("role:button[收起侧边栏]");
+  await app.waitFor("role:button[展开侧边栏]");
+  await app.waitUntil(() => app.count("role:button[工具总览]") === 0);
+  expect(app.texts()).toContain("文本统计");
+  expect(app.texts()).toContain("填入示例");
+
+  await app.press("role:button[展开侧边栏]");
+  await app.waitFor("role:button[收起侧边栏]");
+  await app.waitFor("text:搜索工具");
+  expect(app.texts()).toContain("填入示例");
+});
+
 test("秒表开始、暂停和重置", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.press("role:button[离线秒表]");
