@@ -47,9 +47,9 @@
 - 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；日期偏移示例 `python3 tools/date_calculator.py add 2026-12-10 14`；年龄示例 `python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，校验 ISO 日期格式；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：随机选择适合点餐、任务抽签和分组示例；独立 CLI 可离线运行，可选固定种子让结果可复现，便于测试和文档示例保持一致。
-- 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充工具 README 示例、首页入口、路线图记录和变更记录。
+- 改动：新增 `tools/choice_picker.py`，支持 `pick`、`sample`、`shuffle` 三个子命令；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；抽样示例 `python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；打乱示例 `python3 tools/choice_picker.py shuffle --file choices.txt`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
 - 本轮思考：文本和文件摘要适合离线核对文件是否被改动；独立 CLI 可保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/hash_digest.py`，支持 `text` 与 `file` 子命令，可选 `sha256`、`sha1`、`md5`；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；文件示例 `python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
@@ -340,7 +340,7 @@
 - 本轮思考：`aria-disabled` 用于表达控件禁用状态；检查器已覆盖 `aria-invalid` 等校验状态，补齐这项取值校验可避免非法禁用状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-disabled` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`theme-color` 元信息用于让浏览器界面与页面底色保持一致；检查器此前已覆盖 `color-scheme`，补齐非空主题色校验可避免该元信息缺失或为空时出现界面配色回归。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `theme-color` 元信息；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -348,7 +348,7 @@
 - 本轮思考：`role` 属性为元素声明语义角色；检查器此前已覆盖多项 ARIA 状态取值，补齐标准角色名校验可避免角色名拼写错误导致语义丢失。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `role` 使用标准 WAI-ARIA 角色名，空角色应省略该属性；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`aria-required` 用于表达表单控件是否必填；检查器已覆盖禁用、校验等 ARIA 状态，补齐这项取值校验可避免非法必填状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-required` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -356,7 +356,7 @@
 - 本轮思考：`aria-busy` 用于表达区域是否处于加载中状态；检查器已覆盖必填、禁用等 ARIA 状态，补齐这项取值校验可避免非法忙碌状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-busy` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16
 
@@ -372,3 +372,7 @@
 - 改动：新增 `tools/html_escape.py`，支持 `escape` 与 `unescape` 两个子命令；补充 README 示例与首页入口。
 - 运行方式：`python3 tools/html_escape.py escape --text "<p>Hello & welcome</p>"`；还原示例 `python3 tools/html_escape.py unescape --text "&lt;p&gt;Hello &amp; welcome&lt;/p&gt;"`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`html`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：大小写转换除已有参数式 CLI 外，补充一个子命令形式的离线脚本，便于与现有反转、重复、转义工具保持一致的调用结构；路线图剩余文件清理涉及删除风险，本轮不自动执行。
+- 改动：新增 `tools/text_case_convert.py`，支持 `upper`、`lower`、`title`、`capitalize` 与 `swap` 子命令；补充 README 示例与首页入口。
+- 运行方式：`python3 tools/text_case_convert.py upper --text "Hello Doubao"`；小写示例 `python3 tools/text_case_convert.py lower --text "Hello Doubao"`；文件示例 `python3 tools/text_case_convert.py upper --file tools/README.md`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
