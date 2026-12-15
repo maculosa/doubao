@@ -79,6 +79,7 @@ ARIA_INVALID_RE = re.compile(r'\baria-invalid\s*=\s*(["\'])(.*?)\1', re.IGNORECA
 ARIA_DISABLED_RE = re.compile(r'\baria-disabled\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_REQUIRED_RE = re.compile(r'\baria-required\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_BUSY_RE = re.compile(r'\baria-busy\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
+ARIA_READONLY_RE = re.compile(r'\baria-readonly\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ROLE_RE = re.compile(r'\brole\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 CONTROL_HIDDEN_RE = re.compile(r'\btype\s*=\s*(["\'])hidden\1', re.IGNORECASE)
 IMG_RE = re.compile(r"<img\b([^>]*)>", re.IGNORECASE)
@@ -450,6 +451,20 @@ def check_html_aria_busy(root: Path, errors: list[str]) -> None:
                 )
 
 
+def check_html_aria_readonly(root: Path, errors: list[str]) -> None:
+    """校验只读控件的 `aria-readonly` 取值为标准状态。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in ARIA_READONLY_RE.finditer(text):
+            readonly = match.group(2).strip()
+            if readonly not in {"true", "false", "undefined"}:
+                errors.append(
+                    f"{page.relative_to(root)}: `aria-readonly` 取值必须为 `true`、`false` 或 `undefined`"
+                )
+
+
 def check_html_roles(root: Path, errors: list[str]) -> None:
     """校验 `role` 属性使用标准 WAI-ARIA 角色名；空角色应省略该属性。"""
     for page in html_pages(root):
@@ -699,6 +714,7 @@ def main() -> int:
     check_html_aria_disabled(root, errors)
     check_html_aria_required(root, errors)
     check_html_aria_busy(root, errors)
+    check_html_aria_readonly(root, errors)
     check_html_roles(root, errors)
     check_html_image_alts(root, errors)
     check_html_fragment_targets(root, errors)
@@ -720,7 +736,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-describedby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、aria-required 标准取值、aria-busy 标准取值、role 标准角色名、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-describedby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、aria-required 标准取值、aria-busy 标准取值、aria-readonly 标准取值、role 标准角色名、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
