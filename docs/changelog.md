@@ -254,7 +254,7 @@
 - 本轮思考：一致性检查此前只解析首页本地链接；勾选页面的返回链接和共享脚本引用若失效，不会被发现。扩展到两个 Web 页面并同时检查 `src`，可在不改变页面行为的前提下补齐链接覆盖。
 - 改动：`tools/check_tools.py` 扫描 `web/index.html` 与 `web/checklist.html` 的本地链接和脚本引用；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：链接与脚本引用已纳入一致性检查；按钮若缺少显式类型，未来页面加入表单时可能默认触发提交。补充按钮类型检查，可在不改变现有交互的前提下防止这类回归。
 - 改动：`tools/check_tools.py` 扫描 `web/` 与 `tools/` 下 HTML 页面，校验 `<button>` 显式声明 `type="button"`；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -383,4 +383,8 @@
 - 本轮思考：多行清单常需要合并为逗号、管道或自定义分隔符的单行文本；独立 CLI 可与现有行排序、去重、过滤工具互补，继续保持标准库、单文件、示例清晰的仓库风格。
 - 改动：新增 `tools/text_join.py`，支持命令行文本或本地 UTF-8 文件、命名与字面量分隔符、首尾空白处理和空行选项；补充 README 示例与首页入口。
 - 运行方式：`python3 tools/text_join.py --text "apple\nbanana\ncherry"`；管道示例 `python3 tools/text_join.py --text "apple\nbanana" --separator-name pipe --trim`；文件示例 `python3 tools/text_join.py --file choices.txt --literal-separator " | "`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：清单、日志和配置片段常需要先确认总行数、非空行数与空行数；独立 CLI 可与现有行排序、去重、合并工具互补，继续保持标准库、单文件、示例清晰的仓库风格。
+- 改动：新增 `tools/text_count.py`，支持命令行文本或本地 UTF-8 文件、空白感知空行判断；补充 README 示例与首页入口。
+- 运行方式：`python3 tools/text_count.py --text "apple\n\nbanana"`；空白感知示例 `python3 tools/text_count.py --text "apple\n   \nbanana" --trim`；文件示例 `python3 tools/text_count.py --file tools/README.md --trim`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
