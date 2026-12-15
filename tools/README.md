@@ -291,3 +291,12 @@
 - 文件输入：`python3 tools/char_inspector.py --file tools/README.md`
 - 输出内容：字符表示、Unicode 码位（U+ 十六进制与十进制）和字符名称。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`unicodedata`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本行合并命令行工具
+
+- 文件：`text_join.py`
+- 逗号合并多行文本：`python3 tools/text_join.py --text "apple\nbanana\ncherry"`
+- 管道分隔合并：`python3 tools/text_join.py --text "apple\nbanana" --separator-name pipe --trim`
+- 文件输入：`python3 tools/text_join.py --file choices.txt --literal-separator " | "`
+- 选项：`--separator-name` 选择逗号、空格、管道、制表符、换行或分号；`--keep-empty` 保留空行。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
