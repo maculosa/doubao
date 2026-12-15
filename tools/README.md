@@ -147,6 +147,13 @@
 - 反转行顺序：`python3 tools/text_reverse.py lines --file choices.txt`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
+## 文本重复命令行工具
+
+- 文件：`text_repeat.py`
+- 重复整段文本：`python3 tools/text_repeat.py text --text "ab" --count 3`
+- 逐行重复：`python3 tools/text_repeat.py lines --file choices.txt --count 2`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
 ## JSON 格式化命令行工具
 
 - 文件：`json_formatter.py`
