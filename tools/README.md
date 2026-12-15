@@ -186,6 +186,14 @@
 - 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
 
+## HTML 实体转义命令行工具
+
+- 文件：`html_escape.py`
+- 转义 HTML 特殊字符：`python3 tools/html_escape.py escape --text "<p>Hello & welcome</p>"`
+- 还原 HTML 实体：`python3 tools/html_escape.py unescape --text "&lt;p&gt;Hello &amp; welcome&lt;/p&gt;"`
+- 文件输入：`python3 tools/html_escape.py escape --file tools/README.md`
+- 依赖说明：仅使用 Python 标准库 `argparse`、`html`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
 ## 文本行排序命令行工具
 
 - 文件：`line_sort.py`
