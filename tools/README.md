@@ -283,3 +283,11 @@
 - 文件输入：`python3 tools/number_stats.py --file scores.txt --skip-invalid`
 - 统计内容：数量、总和、平均值、中位数、最小值和最大值。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## Unicode 字符信息命令行工具
+
+- 文件：`char_inspector.py`
+- 查看直接输入文本的字符编码：`python3 tools/char_inspector.py --text "A 你"`
+- 文件输入：`python3 tools/char_inspector.py --file tools/README.md`
+- 输出内容：字符表示、Unicode 码位（U+ 十六进制与十进制）和字符名称。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`unicodedata`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
