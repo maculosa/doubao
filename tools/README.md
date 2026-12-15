@@ -300,3 +300,12 @@
 - 文件输入：`python3 tools/text_join.py --file choices.txt --literal-separator " | "`
 - 选项：`--separator-name` 选择逗号、空格、管道、制表符、换行或分号；`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
+## 文本行统计命令行工具
+
+- 文件：`text_count.py`
+- 统计直接输入文本：`python3 tools/text_count.py --text "apple\n\nbanana"`
+- 空白感知空行统计：`python3 tools/text_count.py --text "apple\n   \nbanana" --trim`
+- 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
+- 输出内容：总行数、非空行数与空行数。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
