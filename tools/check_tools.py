@@ -64,6 +64,9 @@ CONTROL_ARIA_NAME_RE = re.compile(
 ARIA_LABELLEDBY_RE = re.compile(
     r'\baria-labelledby\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE
 )
+ARIA_DESCRIBEDBY_RE = re.compile(
+    r'\baria-describedby\s*=\s*(["\'])([^"\']+)\1', re.IGNORECASE
+)
 ARIA_LABEL_RE = re.compile(r'\baria-label\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_PRESSED_RE = re.compile(r'\baria-pressed\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_LIVE_RE = re.compile(r'\baria-live\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
@@ -263,6 +266,21 @@ def check_html_aria_labelledby(root: Path, errors: list[str]) -> None:
                 if referenced_id not in element_ids:
                     errors.append(
                         f"{page.relative_to(root)}: `aria-labelledby` 引用不存在的元素 id `{referenced_id}`"
+                    )
+
+
+def check_html_aria_describedby(root: Path, errors: list[str]) -> None:
+    """校验 `aria-describedby` 引用的每个 id 指向页面中存在的元素。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        element_ids = {match.group(2) for match in ID_DUP_RE.finditer(text)}
+        for match in ARIA_DESCRIBEDBY_RE.finditer(text):
+            for referenced_id in match.group(2).split():
+                if referenced_id not in element_ids:
+                    errors.append(
+                        f"{page.relative_to(root)}: `aria-describedby` 引用不存在的元素 id `{referenced_id}`"
                     )
 
 
@@ -581,7 +599,6 @@ def check_html_headings(root: Path, errors: list[str]) -> None:
         elif h1_count > 1:
             errors.append(f"{page.relative_to(root)}: 存在多个 `<h1>` 一级标题")
 
-
 def check_html_unique_ids(root: Path, errors: list[str]) -> None:
     """校验 HTML 页面内元素 id 唯一，避免锚点与标签关联指向歧义目标。"""
     for page in html_pages(root):
@@ -654,6 +671,7 @@ def main() -> int:
     check_html_label_names(root, errors)
     check_html_control_names(root, errors)
     check_html_aria_labelledby(root, errors)
+    check_html_aria_describedby(root, errors)
     check_html_aria_labels(root, errors)
     check_html_aria_pressed(root, errors)
     check_html_aria_live(root, errors)
@@ -686,10 +704,9 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、aria-required 标准取值、role 标准角色名、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-describedby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、aria-required 标准取值、role 标准角色名、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
