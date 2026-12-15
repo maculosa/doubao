@@ -29,6 +29,7 @@
 - `aria-invalid` 只使用 `true`、`false`、`grammar`、`spelling` 或 `undefined` 表示表单控件的校验状态。
 - `aria-disabled` 只使用 `true`、`false` 或 `undefined` 表示控件的禁用状态。
 - `aria-required` 只使用 `true`、`false` 或 `undefined` 表示控件是否必填。
+- `aria-busy` 只使用 `true`、`false` 或 `undefined` 表示区域是否处于加载中状态。
 - `role` 只使用标准 WAI-ARIA 角色名；空角色应省略该属性，避免拼写错误丢失语义。
 - 页面内元素 id 唯一，内部 `#anchor` 链接指向存在的 id；离线页面不引用外部网络资源。
 
