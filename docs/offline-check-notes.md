@@ -27,6 +27,7 @@
 - `aria-orientation` 只使用 `horizontal`、`vertical` 或 `undefined` 表示控件方向。
 - `aria-current` 只使用 `page`、`step`、`location`、`date`、`time`、`true` 或 `false` 表示当前导航项或步骤。
 - `aria-invalid` 只使用 `true`、`false`、`grammar`、`spelling` 或 `undefined` 表示表单控件的校验状态。
+- `aria-disabled` 只使用 `true`、`false` 或 `undefined` 表示控件的禁用状态。
 - 页面内元素 id 唯一，内部 `#anchor` 链接指向存在的 id；离线页面不引用外部网络资源。
 
 ## 2026-12-14 记录
