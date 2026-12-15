@@ -305,7 +305,7 @@
 - 本轮思考：字符编码、页面描述和标题已纳入检查；视口元信息若缺失或为空，移动端可能无法按设备宽度正确缩放。补充这项校验，可在不改变现有页面交互的前提下发现移动端展示回归。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `viewport` 元信息；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：表单控件名称与按钮可读名称已纳入检查；图片若缺少 `alt` 属性，辅助技术无法说明图片用途，装饰图片也应通过空 `alt` 明确语义。补充这项校验，可在不改变现有页面交互的前提下发现图片可访问性回归。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面中的图片声明 `alt` 属性；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -344,7 +344,7 @@
 - 本轮思考：`theme-color` 元信息用于让浏览器界面与页面底色保持一致；检查器此前已覆盖 `color-scheme`，补齐非空主题色校验可避免该元信息缺失或为空时出现界面配色回归。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `theme-color` 元信息；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`role` 属性为元素声明语义角色；检查器此前已覆盖多项 ARIA 状态取值，补齐标准角色名校验可避免角色名拼写错误导致语义丢失。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `role` 使用标准 WAI-ARIA 角色名，空角色应省略该属性；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -352,7 +352,7 @@
 - 本轮思考：`aria-required` 用于表达表单控件是否必填；检查器已覆盖禁用、校验等 ARIA 状态，补齐这项取值校验可避免非法必填状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-required` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`aria-busy` 用于表达区域是否处于加载中状态；检查器已覆盖必填、禁用等 ARIA 状态，补齐这项取值校验可避免非法忙碌状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-busy` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -368,3 +368,7 @@
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-readonly` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：HTML 实体转义适合离线准备示例文案、核对标签文本；独立 CLI 可与现有 URL、Base64 编解码工具互补，继续保持标准库、单文件、示例清晰的仓库风格。
+- 改动：新增 `tools/html_escape.py`，支持 `escape` 与 `unescape` 两个子命令；补充 README 示例与首页入口。
+- 运行方式：`python3 tools/html_escape.py escape --text "<p>Hello & welcome</p>"`；还原示例 `python3 tools/html_escape.py unescape --text "&lt;p&gt;Hello &amp; welcome&lt;/p&gt;"`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`html`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
