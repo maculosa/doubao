@@ -74,10 +74,29 @@ ARIA_ORIENTATION_RE = re.compile(r'\baria-orientation\s*=\s*(["\'])(.*?)\1', re.
 ARIA_CURRENT_RE = re.compile(r'\baria-current\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_INVALID_RE = re.compile(r'\baria-invalid\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 ARIA_DISABLED_RE = re.compile(r'\baria-disabled\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
+ROLE_RE = re.compile(r'\brole\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 CONTROL_HIDDEN_RE = re.compile(r'\btype\s*=\s*(["\'])hidden\1', re.IGNORECASE)
 IMG_RE = re.compile(r"<img\b([^>]*)>", re.IGNORECASE)
 IMG_ALT_RE = re.compile(r'\balt\s*=\s*(["\'])(.*?)\1', re.IGNORECASE)
 SKIP_HREF_PREFIXES = ("http://", "https://", "mailto:", "data:", "#")
+
+# WAI-ARIA 1.2 可渲染角色（不含抽象角色），用于校验 HTML `role` 属性取值。
+VALID_ROLES = {
+    # 地标角色
+    "banner", "complementary", "contentinfo", "form", "main", "navigation", "region", "search",
+    # 控件角色
+    "alert", "alertdialog", "button", "checkbox", "combobox", "dialog", "grid", "gridcell", "link",
+    "listbox", "menu", "menubar", "menuitem", "menuitemcheckbox", "menuitemradio", "option",
+    "progressbar", "radio", "radiogroup", "scrollbar", "searchbox", "separator", "slider",
+    "spinbutton", "switch", "tab", "tablist", "tabpanel", "textbox", "tooltip", "tree", "treegrid",
+    "treeitem",
+    # 文档与结构角色
+    "application", "article", "blockquote", "caption", "cell", "columnheader", "code", "definition",
+    "deletion", "directory", "document", "emphasis", "figure", "group", "heading", "img", "insertion",
+    "list", "listitem", "mark", "math", "none", "note", "paragraph", "presentation", "row",
+    "rowgroup", "rowheader", "status", "strong", "subscript", "superscript", "table", "time",
+    "timer", "toolbar", "feed",
+}
 
 
 def referenced_files(tools_dir: Path) -> list[Path]:
@@ -383,6 +402,24 @@ def check_html_aria_disabled(root: Path, errors: list[str]) -> None:
                 )
 
 
+def check_html_roles(root: Path, errors: list[str]) -> None:
+    """校验 `role` 属性使用标准 WAI-ARIA 角色名；空角色应省略该属性。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for match in ROLE_RE.finditer(text):
+            tokens = match.group(2).split()
+            if not tokens:
+                errors.append(f"{page.relative_to(root)}: `role` 属性为空")
+                continue
+            for token in tokens:
+                if token not in VALID_ROLES:
+                    errors.append(
+                        f"{page.relative_to(root)}: `role` 使用了未知角色 `{token}`"
+                    )
+
+
 def check_html_image_alts(root: Path, errors: list[str]) -> None:
     """校验图片声明 `alt` 属性；装饰图片可使用空 `alt` 文本。"""
     for page in html_pages(root):
@@ -612,6 +649,7 @@ def main() -> int:
     check_html_aria_current(root, errors)
     check_html_aria_invalid(root, errors)
     check_html_aria_disabled(root, errors)
+    check_html_roles(root, errors)
     check_html_image_alts(root, errors)
     check_html_fragment_targets(root, errors)
     check_html_unique_ids(root, errors)
@@ -632,7 +670,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、role 标准角色名、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
