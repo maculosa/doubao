@@ -37,6 +37,10 @@ META_COLOR_SCHEME_RE = re.compile(
     r'<meta\b[^>]*\bname\s*=\s*(["\'])color-scheme\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
     re.IGNORECASE,
 )
+META_THEME_COLOR_RE = re.compile(
+    r'<meta\b[^>]*\bname\s*=\s*(["\'])theme-color\1[^>]*\bcontent\s*=\s*(["\'])(.*?)\2',
+    re.IGNORECASE,
+)
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 HEADING_RE = re.compile(r"<h([1-6])\b([^>]*)>(.*?)</h\1>", re.IGNORECASE | re.DOTALL)
 RESOURCE_TAG_RE = re.compile(
@@ -475,6 +479,17 @@ def check_html_color_schemes(root: Path, errors: list[str]) -> None:
             errors.append(f"{page.relative_to(root)}: 缺少非空 `color-scheme` 元信息")
 
 
+def check_html_theme_colors(root: Path, errors: list[str]) -> None:
+    """校验 HTML 页面声明非空主题色元信息，保持浏览器界面与页面底色一致。"""
+    for page in html_pages(root):
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        match = META_THEME_COLOR_RE.search(text)
+        if match is None or not match.group(3).strip():
+            errors.append(f"{page.relative_to(root)}: 缺少非空 `theme-color` 元信息")
+
+
 def check_html_titles(root: Path, errors: list[str]) -> None:
     """校验 HTML 页面声明非空标题，便于标签页、书签与辅助技术识别页面用途。"""
     for page in html_pages(root):
@@ -577,6 +592,7 @@ def main() -> int:
     check_html_descriptions(root, errors)
     check_html_viewports(root, errors)
     check_html_color_schemes(root, errors)
+    check_html_theme_colors(root, errors)
     check_html_titles(root, errors)
     check_html_headings(root, errors)
     check_html_buttons(root, errors)
@@ -616,7 +632,7 @@ def main() -> int:
 
     print(
         f"校验通过：{len(references)} 个工具引用、{len(web_links)} 个 HTML 页面本地链接可解析，"
-        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
+        "语言声明、主地标、字符编码、页面标题、页面描述、视口元信息、配色方案元信息、主题色元信息、标题层级、按钮类型、按钮可读名称、链接可读名称、标签关联、标签可读名称、表单控件名称、aria-labelledby 引用目标、aria-label 非空、aria-pressed 布尔取值、aria-live 标准取值、aria-hidden 布尔取值、aria-expanded 标准取值、aria-checked 标准取值、aria-orientation 标准取值、aria-current 标准取值、aria-invalid 标准取值、aria-disabled 标准取值、图片 alt 属性、内部锚点目标、元素 id 唯一性与离线外部资源检查通过，Python 脚本语法检查通过。"
     )
     return 0
 
