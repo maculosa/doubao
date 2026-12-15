@@ -328,15 +328,15 @@
 - 本轮思考：`aria-expanded` 用于表达展开或折叠控件状态；检查器此前已覆盖 `aria-pressed`、`aria-live` 与 `aria-hidden`，补齐这项取值校验可避免非法状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-expanded` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`aria-orientation` 用于说明控件方向；检查器已覆盖 `aria-pressed`、`aria-live`、`aria-hidden`、`aria-expanded` 与 `aria-checked`，补齐这项取值校验可避免非法方向状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-orientation` 取值为 `horizontal`、`vertical` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`aria-current` 用于标识导航或步骤中的当前项；检查器已覆盖多项状态属性，补齐这项取值校验可避免非法当前项状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-current` 取值为 `page`、`step`、`location`、`date`、`time`、`true` 或 `false`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：`aria-disabled` 用于表达控件禁用状态；检查器已覆盖 `aria-invalid` 等校验状态，补齐这项取值校验可避免非法禁用状态被辅助技术误读。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-disabled` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -376,3 +376,7 @@
 - 改动：新增 `tools/text_case_convert.py`，支持 `upper`、`lower`、`title`、`capitalize` 与 `swap` 子命令；补充 README 示例与首页入口。
 - 运行方式：`python3 tools/text_case_convert.py upper --text "Hello Doubao"`；小写示例 `python3 tools/text_case_convert.py lower --text "Hello Doubao"`；文件示例 `python3 tools/text_case_convert.py upper --file tools/README.md`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：Unicode 码位与字符名称适合核对乱码、特殊符号和本地文本编码；独立 CLI 可离线完成，继续保持标准库、单文件、示例清晰的仓库风格。
+- 改动：新增 `tools/char_inspector.py`，支持命令行文本或本地 UTF-8 文件；补充 README 示例与首页入口。
+- 运行方式：`python3 tools/char_inspector.py --text "A 你"`；文件示例 `python3 tools/char_inspector.py --file tools/README.md`。
+- 提交说明：仅使用 Python 标准库 `argparse`、`unicodedata`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
