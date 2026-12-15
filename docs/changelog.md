@@ -353,3 +353,7 @@
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-required` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
 - 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：`aria-busy` 用于表达区域是否处于加载中状态；检查器已覆盖必填、禁用等 ARIA 状态，补齐这项取值校验可避免非法忙碌状态被辅助技术误读。
+- 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面的 `aria-busy` 取值为 `true`、`false` 或 `undefined`；`tools/README.md` 与 `docs/offline-check-notes.md` 同步更新检查说明。
+- 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
+- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
