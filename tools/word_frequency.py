@@ -13,7 +13,11 @@ TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 def read_source(args: argparse.Namespace) -> str:
     """读取命令行文本或本地 UTF-8 文本文件。"""
     if args.file:
-        return Path(args.file).read_text(encoding="utf-8")
+        try:
+            return Path(args.file).read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"Error: 无法读取文件: {exc}", file=sys.stderr)
+            raise SystemExit(1)
     if args.text:
         return args.text
 
