@@ -392,3 +392,7 @@
 - 改动：`tools/text_count.py` 在 `--trim` 下先去除每行首尾空白，再统计总行数、非空行数与空行数；`tools/README.md` 同步补充选项说明。
 - 运行方式：`python3 tools/text_count.py --text "apple\n   \nbanana" --trim`；文件示例 `python3 tools/text_count.py --file tools/README.md --trim`。
 - 提交说明：仅调整本地文本预处理与文档说明，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：`text_join.py` 已提供 `--trim`，README 示例也使用了该选项，但选项说明遗漏了首尾空白处理；补齐文档可避免使用者误判空行与空白条目行为。
+- 改动：更新 `tools/README.md` 中文本行合并工具的选项说明，明确 `--trim` 会在合并前去除行首尾空白。
+- 运行方式：`python3 tools/text_join.py --text " apple\n banana " --separator-name pipe --trim`。
+- 提交说明：仅完善本地命令行文档，不修改脚本逻辑，不删除文件，不发起网络请求，不写入密钥或凭证。
