@@ -1,5 +1,13 @@
 # 提交记录
 
+## 2026-12-17 文本行统计工具文件读取错误处理与示例补充
+
+- 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下 `\n` 不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
+- 改动：`tools/text_count.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 更新多行示例引用写法与文件读取失败的边界说明；页面与其他脚本未改动。
+- 运行方式：`python3 tools/text_count.py --text $'apple\n\nbanana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
+- 提交说明：仅完善脚本错误处理与命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 清理报告根目录参数文档补充
 
 - 本轮思考：`cleanup_report.py` 支持 `--root` 指定仓库根目录，README 此前只说明默认按脚本位置推断；补齐参数说明，可与其他检查脚本的根目录用法对应。
