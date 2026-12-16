@@ -1,0 +1,5 @@
+{
+  "name": "doubao",
+  "offline": true,
+  "features": ["cli", "web", "docs"]
+}
