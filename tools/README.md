@@ -301,6 +301,15 @@
 - 选项：`--separator-name` 选择逗号、空格、管道、制表符、换行或分号；`--keep-empty` 保留空行。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
+## 文本拆分命令行工具
+
+- 文件：`text_split.py`
+- 逗号拆分直接输入文本：`python3 tools/text_split.py --text "apple,banana,cherry"`
+- 管道拆分并输出 JSON：`python3 tools/text_split.py --text "apple|banana" --separator-name pipe --json`
+- 文件输入：`python3 tools/text_split.py --file choices.txt --literal-separator " | " --trim`
+- 选项：`--separator-name` 选择逗号、空格、管道、制表符、换行或分号；`--keep-empty` 保留空条目；`--json` 输出 JSON 数组。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+
 ## 文本行统计命令行工具
 
 - 文件：`text_count.py`
