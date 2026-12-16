@@ -1,5 +1,13 @@
 # 提交记录
 
+## 2026-12-17 整数分析工具 LCM 乘法顺序优化
+
+- 本轮思考：`number_inspector.py` 的 `lcm` 子命令先计算 `a * b` 再除以最大公约数；两个较大的整数相乘会先放大中间结果，改为先除以公约数再乘另一数，可在保持相同数学结果的同时降低中间乘积规模。
+- 改动：`tools/number_inspector.py` 最小公倍数输出由 `args.a * args.b // common` 调整为 `args.a // common * args.b`；命令行参数、输出文案、README 示例与页面均未改动。
+- 运行方式：`python3 tools/number_inspector.py lcm 12 18`；大整数用例：`python3 tools/number_inspector.py lcm 1000000007 999999937`。
+- 校验：`python3 -m py_compile tools/number_inspector.py` 通过；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；普通与大整数 LCM 结果一致；`git diff --check` 通过。
+- 提交说明：仅优化脚本内部计算顺序，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 文本与表格工具文件读取错误处理批量补齐
 
 - 本轮思考：此前 `text_case.py`、`text_case_convert.py`、`text_count.py`、`text_stats.py` 已对本地文件读取的 `OSError` 做捕获并以退出码 1 结束；其余带 `--file` 输入的文本、表格与随机选择脚本读取文件时会直接抛出未处理回溯，README 也未说明该失败边界。本轮沿用既有模式，为这一批脚本补齐错误处理，并在命令行文档中注明退出码行为。
