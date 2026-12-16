@@ -139,6 +139,7 @@
 - 标题格式：`python3 tools/text_case.py title --text "hello doubao"`
 - 句首大写：`python3 tools/text_case.py capitalize --text "HELLO doubao"`
 - 大小写互换：`python3 tools/text_case.py swap --text "Hello Doubao"`
+- 文件输入：`python3 tools/text_case.py upper --file tools/README.md`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；支持本地 UTF-8 文件输入，不发起网络请求。
 
 ## 大小写转换命令行工具（子命令形式）
