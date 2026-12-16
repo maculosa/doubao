@@ -40,8 +40,11 @@ def handle_file(args: argparse.Namespace) -> None:
     if not file_path.is_file():
         print(f"Error: 不是普通文件：{file_path}", file=sys.stderr)
         raise SystemExit(1)
-
-    print(digest_file(file_path, args.algorithm))
+    try:
+        print(digest_file(file_path, args.algorithm))
+    except OSError as exc:
+        print(f"Error: 文件不可读：{file_path}（{exc}）", file=sys.stderr)
+        raise SystemExit(1)
 
 
 def add_algorithm_argument(parser: argparse.ArgumentParser) -> None:
