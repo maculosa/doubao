@@ -19,8 +19,10 @@ def read_text(args: argparse.Namespace) -> str:
 
 
 def count_lines(text: str, args: argparse.Namespace) -> list[str]:
-    """统计非空行与总行数；可选忽略行首尾空白后判断空行。"""
+    """统计非空行与总行数；可选去除行首尾空白后输出。"""
     lines = text.splitlines()
+    if args.trim:
+        lines = [line.strip() for line in lines]
 
     def is_empty(line: str) -> bool:
         return not line.strip() if args.trim else not line
@@ -38,7 +40,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="离线文本行统计命令行工具")
     parser.add_argument("--text", help="待统计的多行文本")
     parser.add_argument("--file", help="本地 UTF-8 文本文件路径")
-    parser.add_argument("--trim", action="store_true", help="判断空行前去除行首尾空白")
+    parser.add_argument("--trim", action="store_true", help="判断空行前去除行首尾空白，并输出去除首尾空白后的行")
     return parser
 
 
