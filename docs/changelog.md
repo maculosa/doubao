@@ -1,5 +1,13 @@
 # 提交记录
 
+## 2026-12-17 清理报告根目录参数文档补充
+
+- 本轮思考：`cleanup_report.py` 支持 `--root` 指定仓库根目录，README 此前只说明默认按脚本位置推断；补齐参数说明，可与其他检查脚本的根目录用法对应。
+- 改动：更新 `tools/README.md` 中清理报告工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
+- 运行方式：`python3 tools/cleanup_report.py --root .`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、清理报告 CLI 示例与 `git diff --check` 通过。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-16 文本大小写工具文件输入示例补充
 
 - 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文本，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
