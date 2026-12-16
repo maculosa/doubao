@@ -197,7 +197,7 @@
 
 - 文件：`url_codec.py`
 - 编码文本：`python3 tools/url_codec.py encode "中文 空格"`
-- 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%E7%A9%BA%E6%A0%BC"`
+- 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%20%E7%A9%BA%E6%A0%BC"`
 - 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
 
@@ -319,9 +319,9 @@
 ## 文本行统计命令行工具
 
 - 文件：`text_count.py`
-- 统计直接输入文本：`python3 tools/text_count.py --text "apple\n\nbanana"`
-- 空白感知空行统计：`python3 tools/text_count.py --text "apple\n   \nbanana" --trim`
+- 统计直接输入文本：`python3 tools/text_count.py --text $'apple\n\nbanana'`
+- 空白感知空行统计：`python3 tools/text_count.py --text $'apple\n   \nbanana' --trim`
 - 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
 - 选项：`--trim` 判断空行前去除行首尾空白，并输出去除首尾空白后的行。
 - 输出内容：总行数、非空行数与空行数。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，文件读取失败时以非零退出码报错，不发起网络请求。
