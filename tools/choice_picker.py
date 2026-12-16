@@ -13,7 +13,12 @@ def load_items(args: argparse.Namespace) -> list[str]:
 
     if args.file:
         file_path = Path(args.file)
-        for line in file_path.read_text(encoding="utf-8").splitlines():
+        try:
+            lines = file_path.read_text(encoding="utf-8").splitlines()
+        except OSError as exc:
+            print(f"Error: 无法读取文件: {exc}", file=sys.stderr)
+            raise SystemExit(1)
+        for line in lines:
             item = line.strip()
             if item:
                 items.append(item)
