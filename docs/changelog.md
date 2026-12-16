@@ -109,7 +109,7 @@
 - 改动：新增 `tools/line_filter.py`，支持包含匹配、行首前缀、行尾后缀、反向排除、忽略大小写、匹配前去首尾空白和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_filter.py --file items.txt --find error`；反向排除示例 `python3 tools/line_filter.py --file items.txt --find debug --invert`；前缀示例 `python3 tools/line_filter.py --file items.txt --find log --starts-with`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；查找内容按字面量处理，只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：日志、清单和配置项中的多余空格、制表符与空行常会影响后续比较；独立 CLI 可离线完成空白规范化，与现有过滤、去重、排序工具互补。
+- 本轮思考：日志、清单和配置片段中的多余空格、制表符与空行常会影响后续比较；独立 CLI 可离线完成空白规范化，与现有过滤、去重、排序工具互补。
 - 改动：新增 `tools/text_normalize.py`，支持去除行首尾空白、压缩连续空白为单个空格、保留或跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/text_normalize.py --text "  hello\tworld  " --trim --collapse-spaces`；文件示例 `python3 tools/text_normalize.py --file tools/README.md --keep-empty`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
@@ -388,3 +388,7 @@
 - 改动：新增 `tools/text_count.py`，支持命令行文本或本地 UTF-8 文件、空白感知空行判断；补充 README 示例与首页入口。
 - 运行方式：`python3 tools/text_count.py --text "apple\n\nbanana"`；空白感知示例 `python3 tools/text_count.py --text "apple\n   \nbanana" --trim`；文件示例 `python3 tools/text_count.py --file tools/README.md --trim`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 本轮思考：`text_count.py` 的 `--trim` 此前只用于判断空行；与现有合并、拆分工具保持一致，去除首尾空白后也应反映到输出行，便于后续管道复用清理后的文本。
+- 改动：`tools/text_count.py` 在 `--trim` 下先去除每行首尾空白，再统计总行数、非空行数与空行数；`tools/README.md` 同步补充选项说明。
+- 运行方式：`python3 tools/text_count.py --text "apple\n   \nbanana" --trim`；文件示例 `python3 tools/text_count.py --file tools/README.md --trim`。
+- 提交说明：仅调整本地文本预处理与文档说明，不删除文件，不发起网络请求，不写入密钥或凭证。
