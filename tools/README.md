@@ -316,5 +316,6 @@
 - 统计直接输入文本：`python3 tools/text_count.py --text "apple\n\nbanana"`
 - 空白感知空行统计：`python3 tools/text_count.py --text "apple\n   \nbanana" --trim`
 - 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
+- 选项：`--trim` 判断空行前去除行首尾空白，并输出去除首尾空白后的行。
 - 输出内容：总行数、非空行数与空行数。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
