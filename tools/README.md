@@ -1,4 +1,4 @@
-## 可运行工具
+# 可运行工具
 
 ## 单位换算器
 
@@ -101,6 +101,7 @@
 - 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
 - 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
 - 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
 
 ## UUID 生成命令行工具
