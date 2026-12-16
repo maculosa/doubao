@@ -88,7 +88,8 @@ function inspectInteger(values: ToolValues) {
     const rawB = integerField(values, "b", "整数 B", 1, Number.MAX_SAFE_INTEGER);
     const b = BigInt(rawB);
     if (mode === "gcd") return result(`最大公约数: ${gcd(a, b)}`);
-    return result(`最小公倍数: ${(a * b) / gcd(a, b)}`);
+    const common = gcd(a, b);
+    return result(`最小公倍数: ${(a / common) * b}`);
   }
 
   const divisors: bigint[] = [];
