@@ -202,7 +202,7 @@
 - 文件：`html_escape.py`
 - 转义 HTML 特殊字符：`python3 tools/html_escape.py escape --text "<p>Hello & welcome</p>"`
 - 还原 HTML 实体：`python3 tools/html_escape.py unescape --text "&lt;p&gt;Hello &amp; welcome&lt;/p&gt;"`
-- 文件输入：`python3 tools/html_escape.py escape --file tools/README.md`
+- 文件输入：`python3 tools/html_escape.py escape --file tools/README.md`；还原文件：`python3 tools/html_escape.py unescape --file tools/README.md`
 - 依赖说明：仅使用 Python 标准库 `argparse`、`html`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行排序命令行工具
