@@ -10,7 +10,11 @@ from urllib.parse import quote, unquote
 def read_text(args: argparse.Namespace) -> str:
     """从命令行文本或本地 UTF-8 文件读取输入。"""
     if args.file:
-        return Path(args.file).read_text(encoding="utf-8")
+        try:
+            return Path(args.file).read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"Error: 无法读取文件: {exc}", file=sys.stderr)
+            raise SystemExit(1)
 
     if args.input is not None:
         return args.input
