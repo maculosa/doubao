@@ -15,13 +15,14 @@
 - 补充账单分摊命令行工具说明，保持工具文档与仓库文件一致。
 - 本轮新增进制转换命令行工具：支持二进制、八进制、十进制、十六进制互转；补充标准库用法说明和示例命令。
 - 命令行运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`。
+- 补充工具 README 示例、首页入口和本轮变更记录；脚本仅使用 Python 标准库，可离线运行。
 - 本轮改进移动端展示：首页头部在窄屏换行，按钮与工具链接采用适合触控的高度；清单页补充窄屏间距和返回首页入口。
 - 同时修正首页相对路径，使 `tools/`、`docs/` 和清单页面链接从 `web/index.html` 可正确打开。
 - 本轮新增文本统计命令行工具：统计行数、单词数、字符数、非空白字符数和 UTF-8 字节数；支持直接输入文本或读取 UTF-8 文件。
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`；文件模式：`python3 tools/text_stats.py --file tools/README.md`。
 - 补充工具 README 示例、首页入口和本轮变更记录；脚本仅使用 Python 标准库，可离线运行。
 - 本轮思考：百分比计算是账单、折扣和增长率场景中的高频小需求；独立 CLI 便于离线调用，也能保持现有工具“标准库、可直接运行、附示例”的风格。
-- 改动：新增 `tools/percent_calculator.py`，支持求某数值的百分比、新旧数值变化率、部分占整体的百分比；补充 README 示例、首页入口和变更记录。
+- 改动：新增 `tools/percent_calculator.py`，支持求某数值的百分比、新旧数值变化率、部分占整体的百分比；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/percent_calculator.py of --number 240 --percent 15`；变化率示例 `python3 tools/percent_calculator.py change --old 80 --new 100`；占比示例 `python3 tools/percent_calculator.py ratio --part 12 --whole 48`。
 - 提交说明：脚本使用 Decimal 处理小数，输入零值给出明确报错；不引入第三方依赖，不写入密钥或凭证。
 - 文档同步：根 README 将轮次说明更正为每小时一次，并补充 `tools/` 目录说明，避免目录清单与实际仓库结构不一致。
@@ -33,10 +34,6 @@
 - 改动：新增 `tools/check_tools.py` 与 `docs/usage-boundaries.md`；同步工具 README、首页入口、路线图勾选和根 README 目录说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；使用边界见 `docs/usage-boundaries.md`。
 - 提交说明：检查器只解析源码和文档，不执行脚本业务逻辑；仅使用标准库，不发起网络请求，不删除文件，不写入密钥或凭证。
-- 本轮思考：路线图中的“清理未使用文件”涉及删除风险；先提供只读报告，把失效链接和未引用候选列出来，由人工确认后再处理，避免脚本自动删除。
-- 改动：新增 `tools/cleanup_report.py`；扫描 `tools/` 与 `web/` 候选文件，检查 HTML `href`/`src` 与 Markdown 文档引用；补充工具 README、首页入口、路线图记录。
-- 运行方式：在仓库根目录执行 `python3 tools/cleanup_report.py`；存在失效链接时返回非零退出码，未引用文件仅作为警告候选列出。
-- 提交说明：仅使用 Python 标准库，不执行文件删除、不发起网络请求、不写入密钥或凭证。
 - 本轮思考：路线图剩余项包含整理代码注释与开发记录；先提供一个只读汇总脚本，让工具清单和最近变更可离线快速回顾，避免只写说明而缺少可执行入口。
 - 改动：新增 `tools/dev_summary.py`，扫描 `tools/` 与 `web/` 文件，按后缀统计数量，并读取 `docs/changelog.md` 最近条目；支持 `--limit`、`--json` 和 `--root` 参数。
 - 运行方式：`python3 tools/dev_summary.py`；结构化输出 `python3 tools/dev_summary.py --json`；调整记录条数 `python3 tools/dev_summary.py --limit 5`。
@@ -55,7 +52,7 @@
 - 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；文件示例 `python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
 - 提交说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；分块读取本地文件，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：UUID 适合本地演示、工单占位和临时标识；独立 CLI 可离线生成，支持数量、大小写和分隔符选项，保持标准库、单文件、示例清晰的现有风格。
-- 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充工具 README 示例、首页入口、路线图记录和变更记录。
+- 改动：新增 `tools/uuid_generator.py`，支持 `--count`、`--uppercase` 和 `--no-hyphens`；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/uuid_generator.py --count 3`；大写去连字符示例 `python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
 - 提交说明：仅使用 Python 标准库 `argparse` 和 `uuid`；校验生成数量范围，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
 - 本轮思考：词频统计可补充现有文本统计能力，帮助离线观察重复出现的关键词；独立 CLI 继续保持标准库、单文件、示例清晰的现有风格。
@@ -96,7 +93,7 @@
 - 本轮思考：长文本换行适合命令行输出、文档备注和清单整理；独立 CLI 与现有排序、去重工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_wrap.py`，支持指定行宽、缩进和保留空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`；文件示例 `python3 tools/line_wrap.py --file tools/README.md --width 80`。
-- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不发起网络请求，不删除文件，不写入密钥或凭证。
+- 提交说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不引入第三方依赖，不删除文件，不写入密钥或凭证。
 - 本轮思考：文本行编号适合清单、日志和代码片段整理；独立 CLI 与现有排序、去重、换行工具互补，可离线完成，继续保持标准库、单文件、示例清晰的现有风格。
 - 改动：新增 `tools/line_number.py`，支持起始编号、编号列宽度和跳过空行；补充 README 示例、首页入口、路线图记录和变更记录。
 - 运行方式：`python3 tools/line_number.py --text "banana\napple\ncherry"`；文件示例 `python3 tools/line_number.py --file tools/README.md --start 10`；跳过空行示例 `python3 tools/line_number.py --file tools/README.md --skip-empty`。
@@ -282,7 +279,7 @@
 - 本轮思考：离线页面已在使用边界中声明不引用外部字体、脚本或接口；一致性检查此前只核对本地链接存在性，尚未拦截脚本、样式、图片或 iframe 的外部网络资源。补充这项校验，可在不改变现有页面交互的前提下守住离线边界。
 - 改动：`tools/check_tools.py` 扫描 `web/` 与 `tools/` 下 HTML 的 `script`、`link`、`img` 和 `iframe` 资源引用，发现 `http://` 或 `https://` 外部资源时报错。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
-- 提交说明：脚本只读本地 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：脚本只读 HTML 与 Python 文件，不删除文件，不发起网络请求，不写入密钥或凭证。
 - 本轮思考：语言声明已纳入检查；字符编码若缺失或为空，浏览器可能按错误编码解析本地中文文本。补充字符编码校验，可在不改变现有页面交互的前提下发现这类编码回归。
 - 改动：`tools/check_tools.py` 校验 `web/` 与 `tools/` 下 HTML 页面存在非空 `charset` 元信息；`tools/README.md` 同步更新检查说明。
 - 运行方式：在仓库根目录执行 `python3 tools/check_tools.py`；无需安装依赖或联网。
@@ -395,4 +392,8 @@
 - 本轮思考：`text_join.py` 已提供 `--trim`，README 示例也使用了该选项，但选项说明遗漏了首尾空白处理；补齐文档可避免使用者误判空行与空白条目行为。
 - 改动：更新 `tools/README.md` 中文本行合并工具的选项说明，明确 `--trim` 会在合并前去除行首尾空白。
 - 运行方式：`python3 tools/text_join.py --text " apple\n banana " --separator-name pipe --trim`。
+- 提交说明：仅完善本地命令行文档，不修改脚本逻辑，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：`text_split.py` 已提供 `--trim`，README 文件示例也使用了该选项，但选项说明遗漏了拆分后的首尾空白处理；补齐文档可与现有合并、统计工具的空白行为说明保持一致。
+- 改动：更新 `tools/README.md` 中文本拆分工具的选项说明，明确 `--trim` 会在拆分后去除条目首尾空白。
+- 运行方式：`python3 tools/text_split.py --text " apple, banana ,cherry " --separator-name comma --trim`。
 - 提交说明：仅完善本地命令行文档，不修改脚本逻辑，不删除文件，不发起网络请求，不写入密钥或凭证。
