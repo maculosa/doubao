@@ -1,5 +1,13 @@
 # 提交记录
 
+## 2026-12-16 数值汇总工具选项文档补充
+
+- 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
+- 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
+- 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-16 表格工具分隔符选项文档补充
 
 - 本轮思考：`table_columns.py` 与 `table_row_filter.py` 均支持 `--delimiter` 选择逗号、制表符或管道分隔符，README 的选项说明此前遗漏该参数；补齐后可与现有管道分隔示例对应，避免使用者误以为只能通过示例中的写法指定分隔符。

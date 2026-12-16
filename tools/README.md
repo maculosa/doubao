@@ -282,6 +282,7 @@
 - 分号分隔并输出 JSON：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`
 - 文件输入：`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`
 - 统计内容：数量、总和、平均值、中位数、最小值和最大值。
+- 选项：`--delimiter` 选择逗号 `comma`、换行 `newline`、空白 `space`、分号 `semicolon` 或制表符 `tab`（默认逗号）；`--skip-invalid` 跳过无法解析的非数值内容；`--json` 输出 JSON 统计结果。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## Unicode 字符信息命令行工具
