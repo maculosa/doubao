@@ -289,7 +289,8 @@
 - 文件：`char_inspector.py`
 - 查看直接输入文本的字符编码：`python3 tools/char_inspector.py --text "A 你"`
 - 文件输入：`python3 tools/char_inspector.py --file tools/README.md`
-- 输出内容：字符表示、Unicode 码位（U+ 十六进制与十进制）和字符名称。
+- 组合字符示例：`python3 tools/char_inspector.py --text "e\u0301"`；输出会分别列出基础字符与组合重音符号的码位。
+- 输出内容：字符表示、Unicode 码位（U+ 十六进制与十进制）和字符名称；未命名控制字符或私有字符显示为 `<未命名字符>`。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`unicodedata`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行合并命令行工具
