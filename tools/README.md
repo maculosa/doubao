@@ -1,4 +1,4 @@
-# 可运行工具
+## 可运行工具
 
 ## 单位换算器
 
@@ -35,6 +35,7 @@
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
 - 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 百分比计算命令行工具
@@ -347,4 +348,5 @@
 - 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
 - 选项：`--trim` 判断空行前去除行首尾空白，并输出去除首尾空白后的行。
 - 输出内容：总行数、非空行数与空行数。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，文件读取失败时以非零退出码报错，不发起网络请求。

@@ -1,4 +1,10 @@
-# 提交记录
+## 2026-12-17 文本统计与行统计工具 README 文件读取边界说明补齐
+
+- 本轮思考：`text_stats.py` 与 `text_count.py` 源码已在文件读取失败时捕获 `OSError` 并以退出码 1 结束，但 `tools/README.md` 对应小节此前未写明该失败边界；其余带 `--file` 输入的工具小节均已有“边界说明”。补齐两条一致的边界描述，可让命令行文档与实际退出行为对应完整。
+- 改动：`tools/README.md` 在文本统计小节与文本行统计小节各补一条“文件不存在或不可读时输出错误信息，并以退出码 1 结束”；脚本业务逻辑、页面与其他文档未改动。
+- 运行方式：`python3 tools/text_stats.py --file tools/README.md`；`python3 tools/text_count.py --file tools/README.md --trim`；缺失文件用例：`python3 tools/text_stats.py --file tools/nope.md`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`text_stats.py`、`text_count.py` 编译通过；缺失文件用例以退出码 1 报错。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 桌面整数分析工具 LCM 乘法顺序对齐优化
 
