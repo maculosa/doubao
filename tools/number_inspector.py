@@ -67,7 +67,7 @@ def greatest_common_divisor(args: argparse.Namespace) -> None:
 def least_common_multiple(args: argparse.Namespace) -> None:
     """输出两个正整数的最小公倍数。"""
     common = math.gcd(args.a, args.b)
-    print(f"最小公倍数: {args.a * args.b // common}")
+    print(f"最小公倍数: {args.a // common * args.b}")
 
 
 def build_parser() -> argparse.ArgumentParser:
