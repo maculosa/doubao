@@ -1,3 +1,11 @@
+## 2026-12-18 浏览器勾选示例页面会话状态边界文档补齐
+
+- 本轮思考：复核 `web/index.html`、`web/checklist.html`、`web/app.js` 与 `docs/usage-boundaries.md` 后发现，既有浏览器条目只覆盖 `tools/` 下两个离线 HTML 小工具，未记录首页与独立勾选页路线勾选示例中按钮完成状态与完成计数的会话内保留方式；共享脚本 `app.js` 未引用 localStorage 或 sessionStorage，勾选状态仅由页面 DOM 持有，使用者只能从源码推断。本轮在不改动页面脚本、交互与命令行文档的前提下补齐会话状态边界说明。
+- 改动：`docs/usage-boundaries.md` 的“数据与凭证边界”小节浏览器条目补充路线勾选示例范围，以及勾选按钮完成状态与完成计数仅保存在当前浏览器页面会话、刷新后恢复初始状态、不写入本地持久存储；页面脚本、桌面源码、测试、README 与其他文档未改动；边界文档提交 `e45a95fe3aed918274504da82d25946298d02ad9`。
+- 运行方式：浏览器打开 `web/index.html` 或 `web/checklist.html`，点击勾选按钮切换完成状态并查看完成计数后刷新页面，勾选状态与计数回到初始状态；页面不发起网络请求，也不把勾选状态写入本地持久存储。
+- 校验：本轮在云端环境静态核对 `app.js` 仅通过 `done` 类与 `aria-pressed` 维护勾选状态、`refreshStatus` 按 DOM 计数，全程未引用 localStorage 或 sessionStorage，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善浏览器页面使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 十进制指数、随机种子、python3 依赖与容错检索边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/core/decimal.ts`、`desktop/src/tools/time.ts`、`desktop/src/tools/repo.ts`、`desktop/src/core/fuzzy-match.ts` 与 `docs/usage-boundaries.md` 后发现，既有桌面边界覆盖了安全整数、数量上限、颜色、单位、日期时间戳、文本编码与仓库只读要求，但十进制科学计数法指数范围、除法有效位数、随机种子格式、仓库检查对原生进程与 python3 的依赖，以及命令面板容错匹配的查询与候选词限制尚未集中记录；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐这些边界说明。
