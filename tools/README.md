@@ -79,7 +79,7 @@
 - 运行方式：`python3 tools/dev_summary.py`
 - 报告内容：统计 `tools/` 与 `web/` 下的脚本和页面文件，并展示 `docs/changelog.md` 中最近几条变更记录。
 - 可选参数：`--limit 5` 调整记录条数；`--json` 输出结构化结果；`--root` 指定其他仓库根目录。
-- 边界说明：只读取文件和变更记录，不修改文档、不删除文件；仅使用 Python 标准库。
+- 边界说明：`--limit` 须为大于 0 的整数；仓库根目录、`tools/`、`web/` 或 changelog 文件不存在时脚本仅跳过对应统计，不报错退出；只读取文件和变更记录，不修改文档、不删除文件；仅使用 Python 标准库。
 
 ## 日期计算命令行工具
 
@@ -209,6 +209,7 @@
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
+- 边界说明：时间戳须为可解析的数字；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误时以非零退出码结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
 ## URL 百分号编解码命令行工具
