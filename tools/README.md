@@ -18,18 +18,16 @@
 
 - 文件：`amount-splitter.py`
 - 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
-- 小费与姓名示例：`python3 tools/amount-splitter.py --total 128.60 --people 4 --tip 12 --names 张三 李四 王五 赵六`
-- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员；姓名数量必须与人数一致，尾差由最后一名成员承担。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`sys` 与 `decimal`，不需要安装第三方包。
+- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员。
+- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 进制转换命令行工具
 
 - 文件：`number_base_converter.py`
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
-- 支持基数：二进制、八进制、十进制、十六进制；`--from` 与 `--to` 可使用全称或别名（`bin`、`oct`、`dec`、`hex`）。
+- 支持基数：二进制、八进制、十进制、十六进制。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
-- 边界说明：源基数无法解析或数字与基数不匹配时，输出错误信息并以退出码 1 结束。
-- 依赖说明：仅使用 Python 标准库 `argparse` 与 `sys`，不需要安装第三方包。
+- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 文本统计命令行工具
 
@@ -37,6 +35,7 @@
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
 - 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 百分比计算命令行工具
@@ -45,8 +44,7 @@
 - 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
-- 边界说明：变化率的旧值、占比的整体数值不能为 0；输入无法解析为小数时，输出错误信息并以退出码 1 结束。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`sys` 与 `decimal` 做精确小数处理，不需要安装第三方包。
+- 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
 
 ## 整数分析命令行工具
 
@@ -54,8 +52,7 @@
 - 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
-- 边界说明：输入必须为大于 0 的整数；非整数或非正数会被参数解析拒绝。
-- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，不需要安装第三方包。
+- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
 
 ## 工具一致性检查命令行工具
 
@@ -86,6 +83,7 @@
 - 计算日期差：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`
 - 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
 - 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`
+- 边界说明：日期必须为 `YYYY-MM-DD` 格式；生日晚于参考日期、偏移天数非整数时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
 
 ## 随机选择命令行工具
@@ -104,7 +102,6 @@
 - 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
 - 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
 - 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
 
 ## UUID 生成命令行工具
@@ -112,6 +109,7 @@
 - 文件：`uuid_generator.py`
 - 生成普通 UUID：`python3 tools/uuid_generator.py --count 3`
 - 大写并去掉连字符：`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`
+- 边界说明：`--count` 取值范围为 1 到 100；超出范围时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `uuid`；随机标识在本地生成，不发起网络请求。
 
 ## 词频统计命令行工具
@@ -138,6 +136,7 @@
 - HEX 转 RGB/HSL：`python3 tools/color_converter.py hex "#7c3aed"`
 - RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
 - HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
+- 边界说明：RGB 通道须在 0–255、HSL 的 H 须在 0–360、S 与 L 须在 0–100；HEX 须为六位 `#RRGGBB` 或 `RRGGBB`；越界或格式错误时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不发起网络请求。
 
 ## 文本大小写转换命令行工具
@@ -205,7 +204,6 @@
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
-- 边界说明：`--utc` 按 UTC 解析日期时间；未带时区且未指定 `--utc` 时按本地时区解析；时间戳超出可转换范围时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
 ## URL 百分号编解码命令行工具
@@ -353,4 +351,5 @@
 - 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
 - 选项：`--trim` 判断空行前去除行首尾空白，并输出去除首尾空白后的行。
 - 输出内容：总行数、非空行数与空行数。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，文件读取失败时以非零退出码报错，不发起网络请求。

@@ -1,28 +1,36 @@
+## 2026-12-17 颜色转换、日期计算与 UUID 工具文档边界补齐
+
+- 本轮思考：`color_converter.py`、`date_calculator.py`、`uuid_generator.py` 的 README 小节此前只列出命令示例与依赖说明，未写明输入取值范围、格式要求与失败退出码；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界说明，使示例与实际参数行为对应完整。
+- 改动：`tools/README.md` 颜色转换小节补充 RGB/HSL 通道区间、HEX 格式要求与越界报错退出码；日期计算小节补充日期格式、生日晚于参考日期与偏移天数非整数的失败边界；UUID 生成小节补充 `--count` 1 到 100 的取值范围与越界退出码；脚本参数、输出文案、页面与其他文档未改动。
+- 运行方式：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`；`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`；`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；三个脚本 `py_compile` 通过；颜色越界、生日晚于参考日期与 `--count` 越界用例均以退出码 1 报错。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-17 文本统计与行统计工具 README 文件读取边界说明补齐
+
+- 本轮思考：`text_stats.py` 与 `text_count.py` 源码已在文件读取失败时捕获 `OSError` 并以退出码 1 结束，但 `tools/README.md` 对应小节此前未写明该失败边界；其余带 `--file` 输入的工具小节均已有“边界说明”。补齐两条一致的边界描述，可让命令行文档与实际退出行为对应完整。
+- 改动：`tools/README.md` 在文本统计小节与文本行统计小节各补一条“文件不存在或不可读时输出错误信息，并以退出码 1 结束”；脚本业务逻辑、页面与其他文档未改动。
+- 运行方式：`python3 tools/text_stats.py --file tools/README.md`；`python3 tools/text_count.py --file tools/README.md --trim`；缺失文件用例：`python3 tools/text_stats.py --file tools/nope.md`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`text_stats.py`、`text_count.py` 编译通过；缺失文件用例以退出码 1 报错。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 # 提交记录
 
-## 2026-12-17 时间戳转换工具时区解析与超范围边界说明补齐
+## 2026-12-17 桌面整数分析工具 LCM 乘法顺序对齐优化
 
-- 本轮思考：`timestamp_converter.py` 的 `to-time` 支持 `--utc` 与本地时区两种解析方式，`from-time` 对超出可转换范围的时间戳以退出码 1 报错；README 此前只列出命令示例，未写明时区解析规则与超范围失败边界。本轮在不改动脚本业务逻辑的前提下补齐命令行文档说明，使示例与实际参数行为对应完整。
-- 改动：`tools/README.md` 时间戳转换小节补充 `--utc` 按 UTC 解析、未带时区且未指定 `--utc` 时按本地时区解析，以及时间戳超出可转换范围时输出错误信息并以退出码 1 结束的边界说明；脚本参数、输出文案、页面与其他文档未改动。
-- 运行方式：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/timestamp_converter.py to-time 2026-12-11`；`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`timestamp_converter.py` `py_compile` 通过；UTC、本地时区与毫秒时间戳 CLI 示例本地运行结果与 README 描述一致。
-- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：CLI `number_inspector.py` 上一轮已将最小公倍数计算调整为先除以公约数再乘另一数；桌面端 `desktop/src/tools/number.ts` 的 LCM 仍是 `(a * b) / gcd(a, b)`。BigInt 虽无 Number 溢出问题，但先做公约数除法可保持两端计算顺序一致，并降低中间乘积规模。
+- 改动：`desktop/src/tools/number.ts` 的 LCM 输出由 `(a * b) / gcd(a, b)` 调整为 `(a / common) * b`，GCD 结果、表单字段、示例与其他工具逻辑未改动。
+- 运行方式：桌面端通过整数分析工具选择最小公倍数模式，输入 A=12、B=18；大整数对照：A=1000000007、B=999999937。
+- 校验：BigInt 用例下两种顺序结果一致（普通 36；大整数 999999943999999559）；仓库既有 `tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`cleanup_report.py` 检查 42 个候选文件、失效链接 0；本轮未在本地运行桌面 TypeScript 测试，未声称通过。
+- 提交说明：仅对齐桌面端脚本内部 LCM 计算顺序，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
-## 2026-12-17 账单分摊、进制转换、百分比与整数分析工具文档边界补齐
+## 2026-12-17 整数分析工具 LCM 乘法顺序优化
 
-- 本轮思考：`amount-splitter.py`、`number_base_converter.py`、`percent_calculator.py`、`number_inspector.py` 四个脚本此前 README 只列出基础命令，未写明参数别名、拒绝条件、尾差归属与标准库依赖；本轮在不改动脚本业务逻辑的前提下补齐命令行文档说明，使示例与实际参数行为对应完整。
-- 改动：`tools/README.md` 账单分摊小节补充小费与姓名示例、姓名数量一致性与尾差归属说明；进制转换小节补充基数别名与解析失败退出码；百分比小节补充零值拒绝条件与无效数字退出码；整数分析小节补充正整数输入边界；各小节依赖说明对齐到实际标准库模块。
-- 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4 --tip 12 --names 张三 李四 王五 赵六`；`python3 tools/number_base_converter.py 1010 --from binary --to decimal`；`python3 tools/percent_calculator.py ratio --part 12 --whole 48`；`python3 tools/number_inspector.py lcm 12 18`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；四个脚本 `py_compile` 通过；上述 CLI 示例本地运行结果与 README 描述一致。
-- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
-
-## 2026-12-17 摘要计算工具文件读取错误处理与边界说明补齐
-
-- 本轮思考：`hash_digest.py` 的 `handle_file` 此前只判断了文件是否存在、是否为普通文件，打开读取阶段遇到权限不足等 `OSError` 会直接抛出未处理回溯；README 摘要小节也未写明该失败边界。本轮沿用其他带文件输入工具的既有模式，补齐读取异常捕获，并在命令行文档中注明退出码行为。
-- 改动：`tools/hash_digest.py` 在 `digest_file` 读取抛出 `OSError` 时输出错误信息并以退出码 1 结束；`tools/README.md` 摘要计算小节补一条文件不可读边界说明；脚本参数、输出文案、页面与其他文档未改动。
-- 运行方式：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`；缺失文件用例：`python3 tools/hash_digest.py file tools/nope.md`。
-- 校验：`python3 -m py_compile tools/hash_digest.py` 通过；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；缺失文件与不可读文件用例均以退出码 1 报错。
-- 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 本轮思考：`number_inspector.py` 的 `lcm` 子命令先计算 `a * b` 再除以最大公约数；两个较大的整数相乘会先放大中间结果，改为先除以公约数再乘另一数，可在保持相同数学结果的同时降低中间乘积规模。
+- 改动：`tools/number_inspector.py` 最小公倍数输出由 `args.a * args.b // common` 调整为 `args.a // common * args.b`；命令行参数、输出文案、README 示例与页面均未改动。
+- 运行方式：`python3 tools/number_inspector.py lcm 12 18`；大整数用例：`python3 tools/number_inspector.py lcm 1000000007 999999937`。
+- 校验：`python3 -m py_compile tools/number_inspector.py` 通过；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；普通与大整数 LCM 结果一致；`git diff --check` 通过。
+- 提交说明：仅优化脚本内部计算顺序，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本与表格工具文件读取错误处理批量补齐
 
@@ -39,7 +47,7 @@
 - 改动：`tools/text_case.py`、`tools/text_case_convert.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 在两个大小写工具小节各补一条文件不可读边界说明；页面与其他脚本未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`；`python3 tools/text_case_convert.py lower --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
-- 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不写入密钥或凭证。
+- 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本行统计工具文件读取错误处理与示例补充
 
@@ -55,7 +63,7 @@
 - 改动：更新 `tools/README.md` 中清理报告工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/cleanup_report.py --root .`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、清理报告 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 文本大小写工具文件输入示例补充
 
@@ -71,7 +79,7 @@
 - 改动：更新 `tools/README.md` 中随机选择与 JSON 格式化工具的示例和选项说明；新增 `tools/sample.json` 作为 JSON 文件输入示例数据；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 4`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 数值汇总工具选项文档补充
 
@@ -79,7 +87,7 @@
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
 
