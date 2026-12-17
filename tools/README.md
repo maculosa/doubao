@@ -37,7 +37,7 @@
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
 - 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：位置参数文本与 `--file` 不能同时提供；文件不存在或不可读时输出错误信息，并以退出码 1 结束；输入方式冲突时由 argparse 报错退出。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 百分比计算命令行工具
