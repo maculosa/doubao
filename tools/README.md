@@ -205,6 +205,7 @@
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
+- 边界说明：`--utc` 按 UTC 解析日期时间；未带时区且未指定 `--utc` 时按本地时区解析；时间戳超出可转换范围时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
 ## URL 百分号编解码命令行工具
