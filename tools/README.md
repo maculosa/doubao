@@ -97,7 +97,7 @@
 - 抽取不重复多项：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`
 - 打乱顺序：`python3 tools/choice_picker.py shuffle --items 早饭,午饭,晚饭 --seed 42`
 - 文件候选项：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；每行一个候选项，空白行被忽略。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；`sample` 子命令的 `--count` 须大于 0 且不能超过候选项数量，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
 
 ## 摘要计算命令行工具
@@ -123,7 +123,7 @@
 - 统计直接输入文本：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`
 - 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
 - 选项：`--top` 控制展示数量，`--min-length` 过滤短片段长度，`--keep-case` 保留大小写，`--sort alpha` 按名称排序。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；`--top` 须大于 0，`--min-length` 不能小于 0，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
 
 ## Base64 编解码命令行工具
@@ -181,7 +181,7 @@
 - 文件：`text_repeat.py`
 - 重复整段文本：`python3 tools/text_repeat.py text --text "ab" --count 3`
 - 逐行重复：`python3 tools/text_repeat.py lines --file tools/README.md --count 2`
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；`--count` 重复次数须大于 0，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## JSON 格式化命令行工具
@@ -247,7 +247,7 @@
 - 缩进输出：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`
 - 文件输入：`python3 tools/line_wrap.py --file tools/README.md --width 80`
 - 选项：`--keep-empty` 保留空行；默认跳过空行。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；`--width` 换行宽度须大于 0，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行编号命令行工具
@@ -257,7 +257,7 @@
 - 指定起始编号：`python3 tools/line_number.py --file tools/README.md --start 10`
 - 跳过空行：`python3 tools/line_number.py --file tools/README.md --skip-empty`
 - 选项：`--width` 指定编号列宽度；默认按编号位数自动适配。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；`--start` 起始编号须大于或等于 1，`--width` 编号列宽度不能小于 0，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本字面量替换命令行工具
@@ -316,7 +316,7 @@
 - 文件输入：`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`
 - 统计内容：数量、总和、平均值、中位数、最小值和最大值。
 - 选项：`--delimiter` 选择逗号 `comma`、换行 `newline`、空白 `space`、分号 `semicolon` 或制表符 `tab`（默认逗号）；`--skip-invalid` 跳过无法解析的非数值内容；`--json` 输出 JSON 统计结果。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；输入为空或无法解析出任何数值时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## Unicode 字符信息命令行工具
