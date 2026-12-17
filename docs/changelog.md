@@ -1,3 +1,11 @@
+## 2026-12-17 文本统计工具输入方式冲突 README 边界补齐
+
+- 本轮思考：复核 `tools/text_stats.py` 参数解析与 `tools/README.md` 小节后发现，脚本对位置参数文本与 `--file` 同时提供的冲突输入会调用 `parser.error` 报错退出，但 README 边界说明此前只记录文件读取失败条件，未写明两种输入方式不能并存。本轮在不改动脚本逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 文本统计小节边界说明补充位置参数文本与 `--file` 不能同时提供、输入方式冲突时由 argparse 报错退出；脚本业务逻辑、页面与其他文档未改动；README 提交 `36a91951bd83042b4ed7cbe36a961e5cba5ba503`。
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`；`python3 tools/text_stats.py --file tools/README.md`；冲突用例：`python3 tools/text_stats.py "Hello" --file tools/README.md`。
+- 校验：本轮在云端环境静态核对源码参数校验分支与 README 对应小节；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 示例输入数据文件 README 说明补齐
 
 - 本轮思考：复核 `tools/README.md` 与仓库示例文件后发现，`sample.csv` 与 `sample.json` 已被多个命令行示例引用，但 README 没有集中说明两份示例数据的字段、用途与可替代输入方式；使用者只能从表格、JSON 命令行文中推断。本轮在不改动脚本、页面与示例数据的前提下补齐文档说明。
@@ -154,7 +162,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
