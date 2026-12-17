@@ -18,16 +18,18 @@
 
 - 文件：`amount-splitter.py`
 - 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
-- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员。
-- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+- 小费与姓名示例：`python3 tools/amount-splitter.py --total 128.60 --people 4 --tip 12 --names 张三 李四 王五 赵六`
+- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员；姓名数量必须与人数一致，尾差由最后一名成员承担。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`sys` 与 `decimal`，不需要安装第三方包。
 
 ## 进制转换命令行工具
 
 - 文件：`number_base_converter.py`
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
-- 支持基数：二进制、八进制、十进制、十六进制。
+- 支持基数：二进制、八进制、十进制、十六进制；`--from` 与 `--to` 可使用全称或别名（`bin`、`oct`、`dec`、`hex`）。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
-- 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
+- 边界说明：源基数无法解析或数字与基数不匹配时，输出错误信息并以退出码 1 结束。
+- 依赖说明：仅使用 Python 标准库 `argparse` 与 `sys`，不需要安装第三方包。
 
 ## 文本统计命令行工具
 
@@ -35,7 +37,6 @@
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
 - 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 百分比计算命令行工具
@@ -44,7 +45,8 @@
 - 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
-- 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
+- 边界说明：变化率的旧值、占比的整体数值不能为 0；输入无法解析为小数时，输出错误信息并以退出码 1 结束。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`sys` 与 `decimal` 做精确小数处理，不需要安装第三方包。
 
 ## 整数分析命令行工具
 
@@ -52,7 +54,8 @@
 - 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
-- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
+- 边界说明：输入必须为大于 0 的整数；非整数或非正数会被参数解析拒绝。
+- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，不需要安装第三方包。
 
 ## 工具一致性检查命令行工具
 
@@ -349,5 +352,4 @@
 - 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
 - 选项：`--trim` 判断空行前去除行首尾空白，并输出去除首尾空白后的行。
 - 输出内容：总行数、非空行数与空行数。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，文件读取失败时以非零退出码报错，不发起网络请求。
