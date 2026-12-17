@@ -1,3 +1,11 @@
+## 2026-12-17 账单分摊、进制转换、百分比、整数分析与摘要工具 README 边界说明补齐
+
+- 本轮思考：此前多数带文件输入或数值校验的工具小节已写明失败边界，但 `amount-splitter.py`、`number_base_converter.py`、`percent_calculator.py`、`number_inspector.py`、`hash_digest.py` 五个小节仍只列出命令示例与依赖说明，未记录参数取值范围、零值禁止条件与文件读取失败行为。本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
+- 改动：`tools/README.md` 账单分摊小节补充总额/小费非负、人数至少为 1、姓名数量须与人数一致的边界；进制转换小节补充基数别名与数字字符匹配要求；百分比小节补充十进制数字可解析、变化率旧值与占比整体值不能为 0 的边界；整数分析小节补充三个子命令输入均须为大于 0 的整数；摘要计算小节补充文件不存在、非普通文件或不可读时退出码 1 的边界；脚本参数、输出文案、页面与其他文档未改动。
+- 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`；`python3 tools/number_base_converter.py 1010 --from binary --to decimal`；`python3 tools/percent_calculator.py ratio --part 12 --whole 48`；`python3 tools/number_inspector.py lcm 12 18`；`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；五个脚本 `py_compile` 通过；非法基数/非法字符、零值参数、非正整数与缺失文件用例均按脚本既有行为以非零退出码报错。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 颜色转换、日期计算与 UUID 工具文档边界补齐
 
 - 本轮思考：`color_converter.py`、`date_calculator.py`、`uuid_generator.py` 的 README 小节此前只列出命令示例与依赖说明，未写明输入取值范围、格式要求与失败退出码；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界说明，使示例与实际参数行为对应完整。

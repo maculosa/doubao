@@ -19,6 +19,7 @@
 - 文件：`amount-splitter.py`
 - 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
 - 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员。
+- 边界说明：账单总额与小费不能为负数，分摊人数至少为 1；`--names` 提供时数量须与人数一致；参数不合法时输出错误信息并以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 进制转换命令行工具
@@ -27,6 +28,7 @@
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
 - 支持基数：二进制、八进制、十进制、十六进制。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
+- 边界说明：`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名；数字字符须与源基数匹配，非法基数或非法字符时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 文本统计命令行工具
@@ -44,6 +46,7 @@
 - 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
+- 边界说明：输入须为可解析的十进制数字；计算变化率时旧值不能为 0，计算占比时整体数值不能为 0；参数不合法时输出错误信息并以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
 
 ## 整数分析命令行工具
@@ -52,6 +55,7 @@
 - 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
+- 边界说明：`inspect`、`gcd`、`lcm` 的输入均须为大于 0 的整数；非整数或非正数时输出错误信息并以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
 
 ## 工具一致性检查命令行工具
@@ -102,6 +106,7 @@
 - 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
 - 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
 - 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
+- 边界说明：文件不存在、不是普通文件或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
 
 ## UUID 生成命令行工具
