@@ -1,3 +1,11 @@
+## 2026-12-18 十进制指数、随机种子、python3 依赖与容错检索边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/core/decimal.ts`、`desktop/src/tools/time.ts`、`desktop/src/tools/repo.ts`、`desktop/src/core/fuzzy-match.ts` 与 `docs/usage-boundaries.md` 后发现，既有桌面边界覆盖了安全整数、数量上限、颜色、单位、日期时间戳、文本编码与仓库只读要求，但十进制科学计数法指数范围、除法有效位数、随机种子格式、仓库检查对原生进程与 python3 的依赖，以及命令面板容错匹配的查询与候选词限制尚未集中记录；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐这些边界说明。
+- 改动：`docs/usage-boundaries.md` 的“输入与输出限制”小节新增一条桌面端数值、种子与检索边界说明，写明科学计数法指数绝对值不超过 1000、除法默认保留约 28 位有效数字且除数为 0 报错、种子留空走 Math.random 而整数种子复刻 Python MT19937、仓库检查依赖桌面原生进程与 PATH 上的 python3 且不可用时不影响其余工具、容错仅限 3–16 字符拉丁字母数字查询且候选词不超过 48 字符；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `e4b76f8c9ec39ce53d407095f926e9ca5e417c3a`。
+- 运行方式：桌面端在账单分摊、百分比等十进制工具中输入科学计数法数值；随机选择工具留空或填写整数种子；打开仓库维护三项检查；在命令面板输入英文关键词与近似拼写，观察容错与无匹配行为。
+- 校验：本轮在云端环境静态核对 `decimal.ts` 的指数 1000 上限、28 位有效数字除法与除数为 0 分支，`time.ts` 的 `createRandom` 种子正则与 PythonRandom 初始化，`repo.ts` 的 python3 缺失与平台不可用提示分支，`fuzzy-match.ts` 的查询 3–16 字符与候选词 48 字符限制，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 桌面端附件字节、秒表与会话状态内存边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/ui/ToolWorkspace.tsx`、`desktop/src/pages/Stopwatch.tsx`、`desktop/src/core/store.ts`、`desktop/src/ui/CommandPalette.tsx` 与 `docs/usage-boundaries.md` 后发现，既有桌面条目记录了表单草稿、收藏与最近使用的持久化上限，以及部分界面状态仅存内存，但未说明所选本地文件原始字节、秒表计时进度与计圈记录、命令面板查询词的会话内保留方式；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐会话状态边界说明。
@@ -76,7 +84,7 @@
 - 改动：`tools/README.md` 末尾新增“示例输入数据”小节，分别说明 `sample.csv` 的表头与三行人员记录、`sample.json` 的对象字段，以及两份文件作为本地文件输入示例、可被命令行 `--text` 等价替代；脚本业务逻辑、参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/table_columns.py --file tools/sample.csv --header --columns name,city`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 2`。
 - 校验：本轮在云端环境静态核对 README 小节与示例文件内容；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
-- 提交说明：仅完善命令行文档示例数据说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档示例数据，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 开发汇总工具 --limit 参数下限校验补齐
 
@@ -131,7 +139,7 @@
 - 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
 - 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 # 提交记录
@@ -218,7 +226,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
