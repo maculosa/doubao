@@ -1,3 +1,11 @@
+## 2026-12-17 浏览器离线页面输入校验与按钮状态边界 README 补齐
+
+- 本轮思考：复核 `tools/unit-converter.html`、`tools/stopwatch.html` 与 `tools/README.md` 后发现，命令行工具小节此前已集中记录参数取值范围与失败退出行为，但两个浏览器离线页面小节只写了运行方式、功能与离线说明，未记录输入校验提示、结果格式、按钮禁用状态与会话内状态保留方式；使用者只能从页面脚本推断。本轮在不改动页面脚本、交互与其他文档的前提下补齐 README 边界说明。
+- 改动：`tools/README.md` 单位换算器小节补充空值或非有限数字提示、结果保留四位小数、切换类别重置单位与结果；离线秒表小节补充未开始计时前计圈与重置按钮禁用、最新一圈排在最前、计时与计圈状态仅保存在当前页面会话、刷新后恢复初始状态；页面脚本、参数、输出文案与其他文档未改动。文档提交 `1af7bf612955e9e6dd3c417d355b10b3db31f9d1`。
+- 运行方式：浏览器直接打开 `tools/unit-converter.html` 或 `tools/stopwatch.html`；换算输入空值或非法数字时页面提示“请输入有效数值”。
+- 校验：本轮在云端环境静态核对两个 HTML 页面脚本的输入校验分支、按钮禁用状态与结果格式，以及 README 对应小节；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善浏览器页面使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 桌面端数值取值边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/tools/` 各工具与 `docs/usage-boundaries.md` 后发现，既有边界说明面向命令行工具，桌面表单中的整数安全要求与各数量上限（分摊人数、整数分析输入上限、UUID 数量、汇总条数、抽样数量）此前没有集中记录；桌面应用没有逐工具 README，使用者只能从源码或报错提示推断。本轮在不改动桌面逻辑、测试与命令行文档的前提下补齐跨端使用边界说明。
@@ -149,7 +157,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 ## 2026-12-16 数值汇总工具选项文档补充
 
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
-- 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
+- 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
@@ -162,7 +170,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
