@@ -22,6 +22,14 @@
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`text_stats.py`、`text_count.py` 编译通过；缺失文件用例以退出码 1 报错。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
+## 2026-12-17 时间戳转换与开发汇总工具 README 边界说明补齐
+
+- 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
+- 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
+- 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 # 提交记录
 
 ## 2026-12-17 桌面整数分析工具 LCM 乘法顺序对齐优化
@@ -29,7 +37,7 @@
 - 本轮思考：CLI `number_inspector.py` 上一轮已将最小公倍数计算调整为先除以公约数再乘另一数；桌面端 `desktop/src/tools/number.ts` 的 LCM 仍是 `(a * b) / gcd(a, b)`。BigInt 虽无 Number 溢出问题，但先做公约数除法可保持两端计算顺序一致，并降低中间乘积规模。
 - 改动：`desktop/src/tools/number.ts` 的 LCM 输出由 `(a * b) / gcd(a, b)` 调整为 `(a / common) * b`，GCD 结果、表单字段、示例与其他工具逻辑未改动。
 - 运行方式：桌面端通过整数分析工具选择最小公倍数模式，输入 A=12、B=18；大整数对照：A=1000000007、B=999999937。
-- 校验：BigInt 用例下两种顺序结果一致（普通 36；大整数 999999943999999559）；仓库既有 `tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`cleanup_report.py` 检查 42 个候选文件、失效链接 0；本轮未在本地运行桌面 TypeScript 测试，未声称通过。
+- 校验：BigInt 用例下两种顺序结果一致（普通 36；大整数 999999943999999559）；仓库既有 `tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析，`cleanup_report.py` 检查 42 个候选文件、失效链接 0；本轮未在本地运行桌面 TypeScript 测试，未声称通过。
 - 提交说明：仅对齐桌面端脚本内部 LCM 计算顺序，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 整数分析工具 LCM 乘法顺序优化
@@ -45,7 +53,7 @@
 - 本轮思考：此前 `text_case.py`、`text_case_convert.py`、`text_count.py`、`text_stats.py` 已对本地文件读取的 `OSError` 做捕获并以退出码 1 结束；其余带 `--file` 输入的文本、表格与随机选择脚本读取文件时会直接抛出未处理回溯，README 也未说明该失败边界。本轮沿用既有模式，为这一批脚本补齐错误处理，并在命令行文档中注明退出码行为。
 - 改动：`tools/` 下 `line_sort.py`、`line_wrap.py`、`line_number.py`、`text_replace.py`、`line_filter.py`、`text_normalize.py`、`text_join.py`、`text_split.py`、`text_reverse.py`、`text_repeat.py`、`table_columns.py`、`table_row_filter.py`、`number_stats.py`、`choice_picker.py`、`char_inspector.py`、`word_frequency.py`、`html_escape.py`、`url_codec.py`、`line_dedupe.py`、`json_formatter.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/base64_codec.py` 将文件读取 `OSError` 纳入既有异常捕获；`tools/README.md` 在对应工具小节补充文件不可读边界说明；页面与其他脚本未改动。
 - 运行方式：`python3 tools/line_sort.py --file tools/README.md --unique`；`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/base64_codec.py encode --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译通过；缺失文件用例下各脚本均以退出码 1 报错；`git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译通过；缺失文件用例下各脚本均以退出码 1 报错；`git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 
@@ -54,15 +62,18 @@
 - 本轮思考：`text_case.py` 与 `text_case_convert.py` 读取本地文件时此前未捕获 `OSError`，文件不存在或不可理会直接抛出未处理回溯；README 也未说明该失败边界。补齐错误处理并在文档中注明退出码，可与上一轮 `text_count.py` 的错误处理方式保持一致。
 - 改动：`tools/text_case.py`、`tools/text_case_convert.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 在两个大小写工具小节各补一条文件不可读边界说明；页面与其他脚本未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`；`python3 tools/text_case_convert.py lower --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本行统计工具文件读取错误处理与示例补充
 
-- 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下 `\n` 不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
-- 改动：`tools/text_count.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 更新多行示例引用写法与文件读取失败的边界说明；页面与其他脚本未改动。
-- 运行方式：`python3 tools/text_count.py --text $'apple\n\nbanana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
+- 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下 `
+` 不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
+- 改动：`tools/text_count.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 更新多行示例引用写法与文件读取失败的边界说明；页面与其他文档未改动。
+- 运行方式：`python3 tools/text_count.py --text $'apple
+
+banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 清理报告根目录参数文档补充
@@ -70,7 +81,7 @@
 - 本轮思考：`cleanup_report.py` 支持 `--root` 指定仓库根目录，README 此前只说明默认按脚本位置推断；补齐参数说明，可与其他检查脚本的根目录用法对应。
 - 改动：更新 `tools/README.md` 中清理报告工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/cleanup_report.py --root .`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、清理报告 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、清理报告 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 文本大小写工具文件输入示例补充
@@ -78,7 +89,7 @@
 - 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文本，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 随机选择与 JSON 工具文件输入文档补充
@@ -101,7 +112,10 @@
 
 - 本轮思考：`table_columns.py` 与 `table_row_filter.py` 均支持 `--delimiter` 选择逗号、制表符或管道分隔符，README 的选项说明此前遗漏该参数；补齐后可与现有管道分隔示例对应，避免使用者误以为只能通过示例中的写法指定分隔符。
 - 改动：更新 `tools/README.md` 中表格列提取与表格行筛选工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
-- 运行方式：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age\nAlice|30\nBob|22" --delimiter pipe --header --column name --operator contains --value ob`。
+- 运行方式：`python3 tools/table_columns.py --text "name|age
+Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
+Alice|30
+Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
@@ -125,7 +139,8 @@
 
 - 本轮思考：`text_join.py` 与 `text_split.py` 的文件示例均使用 `--literal-separator`；在 README 选项说明中补齐该参数，可明确字面量分隔符会覆盖 `--separator-name` 选择的内置分隔符。
 - 改动：更新 `tools/README.md` 中文本行合并与文本拆分工具的选项说明；脚本业务逻辑未改动。
-- 运行方式：`python3 tools/text_join.py --text "apple\nbanana" --literal-separator " | "`；`python3 tools/text_split.py --text "apple|banana" --literal-separator "|"`。
+- 运行方式：`python3 tools/text_join.py --text "apple
+banana" --literal-separator " | "`；`python3 tools/text_split.py --text "apple|banana" --literal-separator "|"`。
 - 提交说明：仅完善本地命令行文档，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 历史文档恢复
