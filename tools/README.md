@@ -132,7 +132,7 @@
 - 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
 - 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
 - 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 颜色转换命令行工具
@@ -191,7 +191,7 @@
 - 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
 - 校验合法性：`python3 tools/json_formatter.py validate --text '{"a":1}'`
 - 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息；JSON 文本存在语法解析错误时同样输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行去重命令行工具
@@ -247,7 +247,7 @@
 - 缩进输出：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`
 - 文件输入：`python3 tools/line_wrap.py --file tools/README.md --width 80`
 - 选项：`--keep-empty` 保留空行；默认跳过空行。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束；`--width` 换行宽度须大于 0，越界时输出错误信息并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息；`--width` 换行宽度须大于 0，`--indent` 缩进长度不能达到或超过行宽，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行编号命令行工具
@@ -266,7 +266,7 @@
 - 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
 - 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
 - 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容按字面量处理，特殊字符不会作为正则语法。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息；`--find` 查找内容不能为空，`--max` 不能小于 0（0 表示替换全部匹配），参数不合法时以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行过滤命令行工具
@@ -296,7 +296,7 @@
 - 按列号提取列：`python3 tools/table_columns.py --file sample.csv --columns 1,3 --tsv`
 - 管道分隔输入：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --header --columns name`
 - 选项：`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--tsv` 输出制表符分隔，`--keep-empty` 保留空行。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息；`--columns` 至少提供一个列名或列号，表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数，输入表格为空时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 表格行筛选命令行工具
@@ -305,7 +305,7 @@
 - 按表头筛选行：`python3 tools/table_row_filter.py --file sample.csv --header --column age --operator gte --value 25`
 - 按表头筛选管道分隔文本：`python3 tools/table_row_filter.py --text "name|age\nAlice|30\nBob|22" --delimiter pipe --header --column name --operator contains --value ob`
 - 选项：`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--ignore-case` 忽略大小写，`--invert` 反向排除满足条件的行，`--keep-empty` 保留空行；数值比较使用 `gt`、`gte`、`lt`、`lte`。
-- 边界说明：文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：文件不存在或不可读时输出错误信息；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；数值比较单元格无法解析为十进制数、输入表格为空时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 数值汇总命令行工具
