@@ -1,3 +1,11 @@
+## 2026-12-17 桌面端颜色、单位、日期与时间戳数值边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/tools/convert.ts`、`desktop/src/tools/time.ts` 与 `docs/usage-boundaries.md` 后发现，既有桌面边界说明只覆盖安全整数与数量上限；颜色分量区间、单位换算有限数要求、公历日期范围和时间戳 Date 表示范围尚未集中记录。本轮在不改动桌面逻辑、测试与命令行文档的前提下补齐跨端使用边界。
+- 改动：`docs/usage-boundaries.md` 的“输入与输出限制”小节新增一条桌面端非整数数值边界说明，写明 RGB 通道 0–255、HSL 色相 0–360 且饱和度与亮度 0–100、HEX 六位十六进制、单位换算输入与结果均为有限数字、日期范围 0001-01-01 至 9999-12-31、时间戳处于 JavaScript Date 可表示范围；桌面源码、测试、页面与其他文档未改动；边界文档提交 `5c4fb79f0dd2cfbb848beb65d8813fdb47e1b5ef`。
+- 运行方式：桌面端启动后在颜色转换、单位换算、日期计算与时间戳转换工具中填写对应字段；越界或非有限值由表单校验分支给出中文错误提示。
+- 校验：本轮在云端环境静态核对 `convert.ts` 的 `boundedNumber`、`unitValue`、`runUnitConverter` 分支与 `time.ts` 的 `civilDate`、`addDays`、`fromEpoch` 校验逻辑，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 浏览器离线页面输入校验与按钮状态边界 README 补齐
 
 - 本轮思考：复核 `tools/unit-converter.html`、`tools/stopwatch.html` 与 `tools/README.md` 后发现，命令行工具小节此前已集中记录参数取值范围与失败退出行为，但两个浏览器离线页面小节只写了运行方式、功能与离线说明，未记录输入校验提示、结果格式、按钮禁用状态与会话内状态保留方式；使用者只能从页面脚本推断。本轮在不改动页面脚本、交互与其他文档的前提下补齐 README 边界说明。
@@ -75,7 +83,7 @@
 - 本轮思考：`text_stats.py` 与 `text_count.py` 源码已在文件读取失败时捕获 `OSError` 并以退出码 1 结束，但 `tools/README.md` 对应小节此前未写明该失败边界；其余带 `--file` 输入的工具小节均已有“边界说明”。补齐两条一致的边界描述，可让命令行文档与实际退出行为对应完整。
 - 改动：`tools/README.md` 在文本统计小节与文本行统计小节各补一条“文件不存在或不可读时输出错误信息，并以退出码 1 结束”；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_stats.py --file tools/README.md`；`python3 tools/text_count.py --file tools/README.md --trim`；缺失文件用例：`python3 tools/text_stats.py --file tools/nope.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`text_stats.py`、`text_count.py` 编译通过；缺失文件用例以退出码 1 报错。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`text_stats.py`、`text_count.py` 编译通过；缺失文件用例以退出码 1 报错。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 时间戳转换与开发汇总工具 README 边界说明补齐
@@ -83,7 +91,7 @@
 - 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
 - 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 # 提交记录
