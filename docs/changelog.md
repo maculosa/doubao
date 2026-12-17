@@ -1,3 +1,11 @@
+## 2026-12-17 示例输入数据文件 README 说明补齐
+
+- 本轮思考：复核 `tools/README.md` 与仓库示例文件后发现，`sample.csv` 与 `sample.json` 已被多个命令行示例引用，但 README 没有集中说明两份示例数据的字段、用途与可替代输入方式；使用者只能从表格、JSON 命令行文中推断。本轮在不改动脚本、页面与示例数据的前提下补齐文档说明。
+- 改动：`tools/README.md` 末尾新增“示例输入数据”小节，分别说明 `sample.csv` 的表头与三行人员记录、`sample.json` 的对象字段，以及两份文件作为本地文件输入示例、可被命令行 `--text` 等价替代；脚本业务逻辑、参数、输出文案、页面与其他文档未改动。
+- 运行方式：`python3 tools/table_columns.py --file tools/sample.csv --header --columns name,city`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 2`。
+- 校验：本轮在云端环境静态核对 README 小节与示例文件内容；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档示例数据说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 开发汇总工具 --limit 参数下限校验补齐
 
 - 本轮思考：复核 `tools/dev_summary.py` 源码与 `tools/README.md` 小节后发现，README 已注明 `--limit` 须为大于 0 的整数，但脚本解析参数后未对取值做下限校验；传入 0 或负数时只会得到空的变更记录列表，不会报错退出。本轮在不改动报告统计逻辑、输出格式与其他参数的前提下补齐下限校验，使脚本实际行为与文档边界一致。
