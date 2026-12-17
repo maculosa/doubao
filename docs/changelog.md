@@ -1,3 +1,11 @@
+## 2026-12-17 随机选择、词频、重复、换行、编号与数值汇总工具 README 参数边界补齐
+
+- 本轮思考：上一轮已为账单分摊、进制转换、百分比、整数分析与摘要工具补齐参数取值范围说明；本轮复核其余命令行脚本，发现 `choice_picker.py`、`word_frequency.py`、`text_repeat.py`、`line_wrap.py`、`line_number.py`、`number_stats.py` 的 README 小节只记录了文件读取失败边界，未写明脚本内部已校验的数值参数范围（抽样数量、展示条数、最小片段长度、重复次数、换行宽度、起始编号、编号列宽度与空输入报错条件）。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
+- 改动：`tools/README.md` 随机选择小节补充 `sample` 的 `--count` 须大于 0 且不超过候选项数量；词频统计小节补充 `--top` 须大于 0、`--min-length` 不能小于 0；文本重复小节补充 `--count` 须大于 0；文本行换行小节补充 `--width` 须大于 0；文本行编号小节补充 `--start` 须大于或等于 1、`--width` 不能小于 0；数值汇总小节补充输入为空或无法解析出任何数值时以退出码 1 报错；脚本参数、输出文案、页面与其他文档未改动。
+- 运行方式：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；`python3 tools/word_frequency.py "apple banana apple" --top 3 --min-length 1`；`python3 tools/text_repeat.py text --text "ab" --count 2`；`python3 tools/line_wrap.py --text "long text here" --width 30`；`python3 tools/line_number.py --file tools/README.md --start 10`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；六个脚本 `py_compile` 通过；抽样数量为 0 或超过候选项数量、`--top` 为 0、`--min-length` 为负、重复次数为 0、换行宽度为 0、起始编号为 0、编号列宽度为负与空数值输入用例均按脚本既有行为以退出码 1 报错；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 账单分摊、进制转换、百分比、整数分析与摘要工具 README 边界说明补齐
 
 - 本轮思考：此前多数带文件输入或数值校验的工具小节已写明失败边界，但 `amount-splitter.py`、`number_base_converter.py`、`percent_calculator.py`、`number_inspector.py`、`hash_digest.py` 五个小节仍只列出命令示例与依赖说明，未记录参数取值范围、零值禁止条件与文件读取失败行为。本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
@@ -56,25 +64,23 @@
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译通过；缺失文件用例下各脚本均以退出码 1 报错；`git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
-
 ## 2026-12-17 大小写转换工具文件读取错误处理补充
 
 - 本轮思考：`text_case.py` 与 `text_case_convert.py` 读取本地文件时此前未捕获 `OSError`，文件不存在或不可理会直接抛出未处理回溯；README 也未说明该失败边界。补齐错误处理并在文档中注明退出码，可与上一轮 `text_count.py` 的错误处理方式保持一致。
-- 改动：`tools/text_case.py`、`tools/text_case_convert.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 在两个大小写工具小节各补一条文件不可读边界说明；页面与其他脚本未改动。
+- 改动：`tools/text_case.py`、`tools/text_case_convert.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 在两个大小写工具小节各补一条文件不可读边界说明；页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`；`python3 tools/text_case_convert.py lower --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本行统计工具文件读取错误处理与示例补充
 
-- 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下 `
-` 不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
+- 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下换行不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
 - 改动：`tools/text_count.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 更新多行示例引用写法与文件读取失败的边界说明；页面与其他文档未改动。
 - 运行方式：`python3 tools/text_count.py --text $'apple
 
 banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
-- 提交说明：仅完善脚本错误处理与命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 清理报告根目录参数文档补充
 
