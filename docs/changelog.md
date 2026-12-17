@@ -1,3 +1,11 @@
+## 2026-12-17 开发汇总工具 --limit 参数下限校验补齐
+
+- 本轮思考：复核 `tools/dev_summary.py` 源码与 `tools/README.md` 小节后发现，README 已注明 `--limit` 须为大于 0 的整数，但脚本解析参数后未对取值做下限校验；传入 0 或负数时只会得到空的变更记录列表，不会报错退出。本轮在不改动报告统计逻辑、输出格式与其他参数的前提下补齐下限校验，使脚本实际行为与文档边界一致。
+- 改动：`tools/dev_summary.py` 在解析命令行参数后增加 `--limit < 1` 校验，非法取值输出错误信息并以退出码 1 结束；补充 `sys` 模块导入；文件清单收集、分类统计、最近变更记录解析与 `--json` 输出逻辑、README 小节、页面与其他脚本未改动。
+- 运行方式：`python3 tools/dev_summary.py --limit 2 --json`；非法取值用例：`python3 tools/dev_summary.py --limit 0`。
+- 校验：本轮在云端环境静态核对源码校验分支与 README 对应小节；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅补齐命令行参数下限校验，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 Base64、JSON、替换、换行与表格工具 README 参数边界补齐
 
 - 本轮思考：复核脚本源码与 `tools/README.md` 小节后发现，Base64、JSON 格式化、字面量替换、换行与两个表格工具的小节此前只记录了文件读取失败边界，未写明脚本内部已校验的解码/解析失败、参数取值范围、空查找条件与空表报错条件。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
@@ -76,7 +84,7 @@
 
 - 本轮思考：`text_case.py` 与 `text_case_convert.py` 读取本地文件时此前未捕获 `OSError`，文件不存在或不可理会直接抛出未处理回溯；README 也未说明该失败边界。补齐错误处理并在文档中注明退出码，可与上一轮 `text_count.py` 的错误处理方式保持一致。
 - 改动：`tools/text_case.py`、`tools/text_case_convert.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 在两个大小写工具小节各补一条文件不可读边界说明；页面与其他文档未改动。
-- 运行方式：`python3 tools/text_case.py upper --file tools/README.md`；`python3 tools/text_case_convert.py lower --file tools/README.md`。
+- 运行方式：`python3 tools/text_case.py upper --file tools/README.md`；`python3 tools/text_case_convert.py upper --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
@@ -100,7 +108,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 
 ## 2026-12-16 文本大小写工具文件输入示例补充
 
-- 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文本，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
+- 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文件，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
@@ -120,7 +128,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
 
@@ -130,7 +138,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
@@ -138,7 +146,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
