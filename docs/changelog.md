@@ -1,3 +1,11 @@
+## 2026-12-18 桌面端附件字节、秒表与会话状态内存边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/ui/ToolWorkspace.tsx`、`desktop/src/pages/Stopwatch.tsx`、`desktop/src/core/store.ts`、`desktop/src/ui/CommandPalette.tsx` 与 `docs/usage-boundaries.md` 后发现，既有桌面条目记录了表单草稿、收藏与最近使用的持久化上限，以及部分界面状态仅存内存，但未说明所选本地文件原始字节、秒表计时进度与计圈记录、命令面板查询词的会话内保留方式；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐会话状态边界说明。
+- 改动：`docs/usage-boundaries.md` 的“数据与凭证边界”小节桌面应用条目补充所选本地文件原始字节、离线秒表计时进度与计圈记录、命令面板查询词只保留在本次运行内存、不写入本地持久存储；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `5961e8629c0da1a7893b707d0eb4cdf2ad36dae4`。
+- 运行方式：桌面端选择本地文件后运行工具、开始秒表并计圈，或在命令面板输入查询词；重启应用后这些附件字节、计时与计圈记录、面板查询词均不恢复。
+- 校验：本轮在云端环境静态核对 `ToolWorkspace` 的 `attachments` 信号未进入 store 持久化、`Stopwatch` 的 `elapsed`/`running`/`laps` 为页面局部信号、`CommandPalette` 关闭即清空查询、`store.ts` 仅持久化 `favorites` 与 `recents`，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 浏览器离线页面会话状态边界文档补齐
 
 - 本轮思考：复核 `tools/stopwatch.html`、`tools/unit-converter.html` 与 `docs/usage-boundaries.md` 后发现，既有浏览器条目只笼统写明页面状态保存在当前会话、刷新后不作为远程记录留存，但未区分离线 HTML 小工具中已输入文本、所选选项与计算结果的会话内保留方式；两个页面脚本均未使用 localStorage 或 sessionStorage，使用者只能从源码推断。本轮在不改动页面脚本、交互与命令行文档的前提下补齐会话状态边界说明。
