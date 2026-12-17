@@ -1,3 +1,11 @@
+## 2026-12-17 桌面端数值取值边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/tools/` 各工具与 `docs/usage-boundaries.md` 后发现，既有边界说明面向命令行工具，桌面表单中的整数安全要求与各数量上限（分摊人数、整数分析输入上限、UUID 数量、汇总条数、抽样数量）此前没有集中记录；桌面应用没有逐工具 README，使用者只能从源码或报错提示推断。本轮在不改动桌面逻辑、测试与命令行文档的前提下补齐跨端使用边界说明。
+- 改动：`docs/usage-boundaries.md` 的“输入与输出限制”小节新增一条桌面端数值边界说明，写明整数字段须为 JavaScript 安全整数，以及账单分摊人数 1–1000、整数分析输入 A 上限 10¹²、GCD/LCM 的整数 B 限于安全整数上限、UUID 数量 1–100、开发记录汇总条数 1–50、抽样数量至少为 1 且不超过候选项数量；桌面源码、测试、页面与其他文档未改动；边界文档提交 `aef4bddc69b2ac393d7a3a39d448acc54c60d128`。
+- 运行方式：桌面端通过 `nsh run --target macos`（或 linux/windows）启动后，在账单分摊、整数分析、UUID 生成、开发记录汇总与随机选择工具中填写对应数量字段；整数边界由 `desktop/src/core/inputs.ts` 的 `integerField` 统一校验。
+- 校验：本轮在云端环境静态核对 `number.ts`、`convert.ts`、`time.ts`、`repo.ts` 与 `inputs.ts` 的取值范围校验分支和 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 文本统计工具输入方式冲突 README 边界补齐
 
 - 本轮思考：复核 `tools/text_stats.py` 参数解析与 `tools/README.md` 小节后发现，脚本对位置参数文本与 `--file` 同时提供的冲突输入会调用 `parser.error` 报错退出，但 README 边界说明此前只记录文件读取失败条件，未写明两种输入方式不能并存。本轮在不改动脚本逻辑、参数与输出文案的前提下补齐文档说明。
