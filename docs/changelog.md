@@ -1,3 +1,11 @@
+## 2026-12-17 Base64、JSON、替换、换行与表格工具 README 参数边界补齐
+
+- 本轮思考：复核脚本源码与 `tools/README.md` 小节后发现，Base64、JSON 格式化、字面量替换、换行与两个表格工具的小节此前只记录了文件读取失败边界，未写明脚本内部已校验的解码/解析失败、参数取值范围、空查找条件与空表报错条件。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
+- 改动：`tools/README.md` 的 Base64 小节补充非法 Base64 与非 UTF-8 解码结果退出码说明；JSON 小节补充 JSON 语法解析失败退出码说明；字面量替换小节补充 `--find` 不能为空、`--max` 不能小于 0（0 为替换全部）；换行小节补充 `--indent` 缩进长度不能达到或超过行宽；表格列提取与表格行筛选小节补充列选择非空、表头列名存在、非表头列号须为从 1 开始的正整数、空表与数值不可解析报错说明；脚本参数、输出文案、页面与其他文档未改动。
+- 运行方式：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`；`python3 tools/json_formatter.py validate --text '{"a":1}'`；`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`；`python3 tools/line_wrap.py --text "long text here" --width 30`；`python3 tools/table_columns.py --file tools/sample.csv --header --columns name,city`；`python3 tools/table_row_filter.py --file tools/sample.csv --header --column age --operator gte --value 25`。
+- 校验：本轮在云端环境静态核对源码校验分支与 README 对应小节；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-17 随机选择、词频、重复、换行、编号与数值汇总工具 README 参数边界补齐
 
 - 本轮思考：上一轮已为账单分摊、进制转换、百分比、整数分析与摘要工具补齐参数取值范围说明；本轮复核其余命令行脚本，发现 `choice_picker.py`、`word_frequency.py`、`text_repeat.py`、`line_wrap.py`、`line_number.py`、`number_stats.py` 的 README 小节只记录了文件读取失败边界，未写明脚本内部已校验的数值参数范围（抽样数量、展示条数、最小片段长度、重复次数、换行宽度、起始编号、编号列宽度与空输入报错条件）。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
@@ -19,7 +27,7 @@
 - 本轮思考：`color_converter.py`、`date_calculator.py`、`uuid_generator.py` 的 README 小节此前只列出命令示例与依赖说明，未写明输入取值范围、格式要求与失败退出码；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界说明，使示例与实际参数行为对应完整。
 - 改动：`tools/README.md` 颜色转换小节补充 RGB/HSL 通道区间、HEX 格式要求与越界报错退出码；日期计算小节补充日期格式、生日晚于参考日期与偏移天数非整数的失败边界；UUID 生成小节补充 `--count` 1 到 100 的取值范围与越界退出码；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`；`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`；`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；三个脚本 `py_compile` 通过；颜色越界、生日晚于参考日期与 `--count` 越界用例均以退出码 1 报错。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；三个脚本 `py_compile` 通过；颜色越界、生日晚于参考日期与 `--count` 越界用例均以退出码 1 报错。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本统计与行统计工具 README 文件读取边界说明补齐
