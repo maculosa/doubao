@@ -4,6 +4,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -58,6 +59,10 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=3, help="展示最近几条变更记录。")
     parser.add_argument("--json", action="store_true", help="以 JSON 格式输出报告。")
     args = parser.parse_args()
+
+    if args.limit < 1:
+        print("Error: --limit 必须大于 0", file=sys.stderr)
+        raise SystemExit(1)
 
     root = resolve_root(args.root)
     files = collect_files(root)
