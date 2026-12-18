@@ -1,3 +1,11 @@
+## 2026-12-18 README 桌面单元测试命令引用补齐
+
+- 本轮思考：复核仓库根 `README.md` 的桌面测试命令清单与 `desktop/` 实际测试文件后发现，README 只列出 `App.test.tsx`、`src/core/logic.test.ts` 与 `src/tools/all-tools.test.ts`，遗漏了桌面根目录的 `CommandPalette.test.tsx` 以及 `src/core/command-search.test.ts`、`src/core/fuzzy-match.test.ts` 三个既有单元测试文件；使用者无法从 README 直接看到完整可运行测试清单。本轮在不改动测试文件、桌面逻辑、页面与其他文档的前提下补齐命令引用。
+- 改动：`README.md` 桌面工具箱测试命令块按文件位置补入 `nsh test CommandPalette.test.tsx`、`nsh test src/core/command-search.test.ts` 与 `nsh test src/core/fuzzy-match.test.ts`；测试源码、桌面逻辑、页面、命令行脚本与其他文档未改动；README 提交 `0d45436516e72553f19998d2ba17c77598d1c9c1`。
+- 运行方式：`cd desktop` 后可按 `nsh test App.test.tsx`、`nsh test CommandPalette.test.tsx`、`nsh test src/core/logic.test.ts`、`nsh test src/core/command-search.test.ts`、`nsh test src/core/fuzzy-match.test.ts`、`nsh test src/tools/all-tools.test.ts` 逐项运行单元测试；e2e 视觉与 Python 集成巡测命令保持不变。
+- 校验：本轮在云端环境静态核对 `desktop/` 目录下六个单元测试文件路径与 README 命令一一对应；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善 README 测试命令文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 命令行工具失败退出边界文档补齐
 
 - 本轮思考：复核 `tools/` 各脚本错误分支与 `docs/usage-boundaries.md` 后发现，既有条目分散记录了文件不可读、参数越界与解析失败的退出行为，但未集中写明命令行工具在输入缺失、文件不可读、参数越界或格式非法时统一把错误输出到标准错误并以非零退出码结束；正常运行退出码为 0，不静默忽略非法输入。本轮在不改动脚本业务逻辑、测试、页面与 README 的前提下补齐该通用失败边界说明。
@@ -258,7 +266,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
@@ -266,7 +274,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
