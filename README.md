@@ -18,7 +18,10 @@ cd desktop
 nsh check                 # TypeScript 类型检查
 nsh build                 # 打包检查
 nsh test App.test.tsx
+nsh test CommandPalette.test.tsx
 nsh test src/core/logic.test.ts
+nsh test src/core/command-search.test.ts
+nsh test src/core/fuzzy-match.test.ts
 nsh test src/tools/all-tools.test.ts
 nsh run --target macos    # 运行 macOS 开发宿主
 ```
