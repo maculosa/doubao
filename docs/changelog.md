@@ -1,3 +1,11 @@
+## 2026-12-18 命令面板匹配等级顺序与拼音覆盖边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/core/command-search.ts`、`desktop/src/core/search-pinyin.ts` 与 `docs/usage-boundaries.md` 后发现，既有条目记录了命令面板分组顺序、收藏/最近展示数量与容错匹配限制，但未记录各搜索字段的匹配等级先后、同等级的排序依据，以及拼音派生字段的覆盖范围；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该检索边界说明。
+- 改动：`docs/usage-boundaries.md` 的“输入与输出限制”命令面板展示边界条目补充匹配等级顺序（同名精确、名称、关键词与别名、分类、描述、拼音、容错近似）、同等级按收藏/最近使用/注册表顺序排序、拼音字段仅覆盖内置静态拼音表内文案、查询规范化与拼音查询去空白规则；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `04cc8664551fced114070672342cec22e4b7532d`。
+- 运行方式：桌面端打开命令面板输入工具名称、英文关键词、中文别名或近似拼写，观察命中工具的排列顺序；收藏与最近使用工具在同等级下排在普通工具之前。
+- 校验：本轮在云端环境静态核对 `command-search.ts` 的字段等级 rank 0/1–7/8、`compareTools` 收藏→最近→注册表顺序排序、`addPinyinFields` 仅在拼音表命中时追加字段、`normalize` 与 compactQuery 去空白分支，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 颜色舍入与小写 HEX、单位四位小数及时间戳单位边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/tools/convert.ts`、`desktop/src/tools/time.ts` 与 `docs/usage-boundaries.md` 后发现，既有颜色、单位与时间戳条目记录了分量区间、有限数字要求、日期范围与 Date 表示范围，但未记录输出 HEX 的大小写形式、颜色分量的银行家舍入规则、单位换算结果的四位小数格式，以及时间戳转日期支持秒与毫秒两种单位；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该边界说明。
@@ -203,7 +211,7 @@
 - 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
 - 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 # 提交记录
@@ -306,7 +314,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`html_escape.py` 已支持 `escape` 与 `unescape` 两种模式，但 README 只给出了文件转义示例；补充文件还原示例，可让两种模式的本地文件用法对应完整。
 - 改动：更新 `tools/README.md` 中 HTML 实体工具的文件输入说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/html_escape.py escape --file tools/README.md`；`python3 tools/html_escape.py unescape --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、HTML 转义与还原 CLI 示例、空白检查通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、HTML 转义与还原 CLI 示例、空白检查通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 工具选项文档补充
@@ -321,5 +329,5 @@ banana" --literal-separator " | "`；`python3 tools/text_split.py --text "apple|
 
 - 本轮思考：此前文件写入误将本地绝对路径作为正文，导致 `tools/README.md` 与 `docs/changelog.md` 远程内容退化为路径字符串；本轮先恢复文档可读性，并核对脚本与 Web 文件未受影响。
 - 改动：README 已在提交 `a6f51f8575b4991e945944c60ae5cbc96941c3f1` 恢复；本文件恢复标题、近期变更记录与本轮校验说明。本次恢复前的早期历史可通过提交 `03243f973bddce1c0cf0762b536366d4bae17cdb` 及其父提交链查看。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、拆分 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、拆分 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅恢复并完善文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
