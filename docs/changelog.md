@@ -1,3 +1,11 @@
+## 2026-12-18 UUID 生成输出格式边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/tools/convert.ts` 的 `runUuid` 与 `docs/usage-boundaries.md` 后发现，既有条目只记录 UUID 生成数量 1–100，未记录默认输出形式与大写、去连字符两种格式开关；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该格式边界说明。
+- 改动：`docs/usage-boundaries.md` 的桌面数值条目补充 UUID 默认输出小写带连字符的 v4 标识，可切换为大写或移除连字符输出 32 位十六进制字符串；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `12433fcc57cf2117c603a05e00cce1d5357c9578`。
+- 运行方式：桌面端打开 UUID 生成工具，切换“使用大写”与“移除连字符”开关，观察每行标识的大小写与连字符形式。
+- 校验：本轮在云端环境静态核对 `convert.ts` `runUuid` 的 `randomUUID()` 默认小写带连字符、`noHyphens` 正则移除连字符得到 32 位十六进制、`uppercase` 转大写分支，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 账单分摊姓名拆分与尾差规则、Base64 空白拒绝边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/tools/number.ts` 的 `splitBill`、`desktop/src/tools/convert.ts` 的 `decodeBase64` 与 `docs/usage-boundaries.md` 后发现，既有条目记录了账单总额与小费非负、姓名数量一致以及 Base64 字母表与填充规则，但未记录姓名同时按英文与中文逗号拆分、份额到分取整与尾差归最后一人的分摊规则，也未记录 Base64 解码拒绝输入中的空格与换行；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐这些边界说明。
@@ -295,7 +303,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文件，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 随机选择与 JSON 工具文件输入文档补充
@@ -303,7 +311,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`choice_picker.py` 与 `json_formatter.py` 均支持本地文件输入，但 README 此前只给出命令行文本示例；补齐文件输入示例，并说明 `json_formatter.py` 的 `--indent` 缩进取值，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中随机选择与 JSON 格式化工具的示例和选项说明；新增 `tools/sample.json` 作为 JSON 文件输入示例数据；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 4`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不写入密钥或凭证。
 
 ## 2026-12-16 数值汇总工具选项文档补充
@@ -311,7 +319,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
@@ -331,7 +339,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
 
