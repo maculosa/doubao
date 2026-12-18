@@ -125,7 +125,8 @@
 - 统计直接输入文本：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`
 - 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
 - 选项：`--top` 控制展示数量，`--min-length` 过滤短片段长度，`--keep-case` 保留大小写，`--sort alpha` 按名称排序。
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--top` 须大于 0，`--min-length` 不能小于 0，越界时输出错误信息并以退出码 1 结束。
+- 片段定义：统计片段为连续的字母、数字或汉字序列；下划线与其他非字词字符作为分隔符，不并入片段；未开启 `--keep-case` 时片段先转小写再计数。
+- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--top` 须大于 0，`--min-length` 不能小于 0，越界时输出错误信息并以退出码 1 结束；过滤后没有符合长度条件的片段时输出“没有符合条件的文本片段。”，不以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
 
 ## Base64 编解码命令行工具
@@ -318,7 +319,7 @@
 - 文件输入：`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`
 - 统计内容：数量、总和、平均值、中位数、最小值和最大值。
 - 选项：`--delimiter` 选择逗号 `comma`、换行 `newline`、空白 `space`、分号 `semicolon` 或制表符 `tab`（默认逗号）；`--skip-invalid` 跳过无法解析的非数值内容；`--json` 输出 JSON 统计结果。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；输入为空或无法解析出任何数值时输出错误信息并以退出码 1 结束。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；未开启 `--skip-invalid` 时，存在无法解析的非数值条目会报错退出；开启 `--skip-invalid` 后无效条目被跳过、不计入统计，输入为空或无法解析出任何数值时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## Unicode 字符信息命令行工具
