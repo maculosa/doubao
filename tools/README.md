@@ -48,7 +48,7 @@
 - 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
-- 边界说明：输入须为可解析的十进制数字；计算变化率时旧值不能为 0，计算占比时整体数值不能为 0；参数不合法时输出错误信息并以非零退出码结束。
+- 边界说明：输入须为可解析的十进制数字；计算变化率时旧值不能为 0，计算占比时整体数值不能为 0；参数不合法时输出错误信息并以非零退出码结束；展示的数值与结果均按 ROUND_HALF_UP 四舍五入保留两位小数。
 - 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
 
 ## 整数分析命令行工具
@@ -212,7 +212,7 @@
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
-- 边界说明：时间戳须为可解析的数字；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误时以非零退出码结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析。
+- 边界说明：时间戳须为可解析的数字；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误时以非零退出码结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析；日期时间转时间戳返回整数秒，小数秒向零取整。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
 ## URL 百分号编解码命令行工具
