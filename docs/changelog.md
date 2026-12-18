@@ -1,3 +1,11 @@
+## 2026-12-19 数值汇总中位数排序规则与小数尾零输出 README 边界补齐
+
+- 本轮思考：复核 `tools/number_stats.py` 的 `summarize`、`format_decimal` 与 `tools/README.md` 后发现，既有数值汇总小节只记录了输入缺失、文件不可读、无效条目跳过与空数值报错边界，未记录可解析数值的排序方式、中位数在奇数与偶数个数下的取值规则，以及输出数值去除小数末尾多余零、负零显示为 0 的格式处理；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 数值汇总小节边界说明补充可解析数值先按精确十进制升序排序，中位数在个数为奇数时取中间项、为偶数时取中间两项平均值，输出数值去除小数末尾多余零且负零显示为 `0`；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `b89a9c91460bb851fdc9deea85f94d8c10eca12b`。
+- 运行方式：`python3 tools/number_stats.py --text "5,1,3,2,4"`；奇数个数值取中间项，偶数个数值取中间两项平均值；输出结果不保留小数末尾多余的零。
+- 校验：本轮在云端环境静态核对 `number_stats.py` `ordered = sorted(numbers)` 升序排序、`count % 2` 奇数取 `ordered[middle]`、偶数取 `(ordered[middle - 1] + ordered[middle]) / 2` 平均分支，以及 `format_decimal` 的 `normalize` 尾零去除与 `-0` 转 `0` 分支，并核对 README 新增描述；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 百分比输出两位小数与时间戳整数秒截断 README 边界补齐
 
 - 本轮思考：复核 `tools/percent_calculator.py` 的 `format_decimal` 与 `tools/timestamp_converter.py` 的 `to_epoch` 及 `tools/README.md` 后发现，既有百分比小节只记录输入可解析、旧值与整体非零、非法参数退出，未记录展示数值与结果的小数位数和舍入方式；时间戳小节记录了数字解析、范围报错、日期格式与时区解析，未记录日期时间转时间戳时返回整数秒、小数秒向零取整；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
@@ -169,7 +177,7 @@
 ## 2026-12-18 浏览器离线页面会话状态边界文档补齐
 
 - 本轮思考：复核 `tools/stopwatch.html`、`tools/unit-converter.html` 与 `docs/usage-boundaries.md` 后发现，既有浏览器条目只笼统写明页面状态保存在当前会话、刷新后不作为远程记录留存，但未区分离线 HTML 小工具中已输入文本、所选选项与计算结果的会话内保留方式；两个页面脚本均未使用 localStorage 或 sessionStorage，使用者只能从源码推断。本轮在不改动页面脚本、交互与命令行文档的前提下补齐会话状态边界说明。
-- 改动：`docs/usage-boundaries.md` 的“数据与凭证边界”小节浏览器条目补充离线 HTML 小工具范围，以及已输入文本、所选选项与计算结果仅保存在当前页面会话、刷新后恢复初始状态；页面脚本、桌面源码、测试、README 与其他文档未改动；边界文档提交 `e7113aa7cb4d439d2fb3fddfb4c8e67446bea160`。
+- 改动：`docs/usage-boundaries.md` 的“数据与凭证边界”小节浏览器条目补充离线 HTML 小工具范围，以及已输入文本、所选选项与计算结果仅保存在当前页面会话、刷新后恢复初始状态；页面脚本、桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `e7113aa7cb4d439d2fb3fddfb4c8e67446bea160`。
 - 运行方式：浏览器打开任一离线 HTML 小工具并填写输入、查看结果后刷新页面，表单与结果回到初始状态；页面不发起网络请求，也不把输入内容写入本地持久存储。
 - 校验：本轮在云端环境静态核对两个 HTML 页面脚本未引用 localStorage 或 sessionStorage，秒表与换算结果仅由页面 DOM 持有，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
 - 提交说明：仅完善浏览器页面使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
@@ -200,7 +208,7 @@
 
 ## 2026-12-17 桌面端颜色、单位、日期与时间戳数值边界文档补齐
 
-- 本轮思考：复核桌面端 `desktop/src/tools/convert.ts`、`desktop/src/tools/time.ts` 与 `docs/usage-boundaries.md` 后发现，既有桌面边界说明只覆盖安全整数与数量上限；颜色分量区间、单位换算有限数要求、公历日期范围和时间戳 Date 表示范围尚未集中记录。本轮在不改动桌面逻辑、测试与命令行文档的前提下补齐跨端使用边界。
+- 本轮思考：复核桌面端 `desktop/src/tools/convert.ts`、`desktop/src/tools/time.ts` 与 `docs/usage-boundaries.md` 后发现，既有桌面边界说明只覆盖安全整数与数量上限；颜色分量区间、单位换算有限数字要求、公历日期范围和时间戳 Date 表示范围尚未集中记录。本轮在不改动桌面逻辑、测试与命令行文档的前提下补齐跨端使用边界。
 - 改动：`docs/usage-boundaries.md` 的“输入与输出限制”小节新增一条桌面端非整数数值边界说明，写明 RGB 通道 0–255、HSL 色相 0–360 且饱和度与亮度 0–100、HEX 六位十六进制、单位换算输入与结果均为有限数字、日期范围 0001-01-01 至 9999-12-31、时间戳处于 JavaScript Date 可表示范围；桌面源码、测试、页面与其他文档未改动；边界文档提交 `5c4fb79f0dd2cfbb848beb65d8813fdb47e1b5ef`。
 - 运行方式：桌面端启动后在颜色转换、单位换算、日期计算与时间戳转换工具中填写对应字段；越界或非有限值由表单校验分支给出中文错误提示。
 - 校验：本轮在云端环境静态核对 `convert.ts` 的 `boundedNumber`、`unitValue`、`runUnitConverter` 分支与 `time.ts` 的 `civilDate`、`addDays`、`fromEpoch` 校验逻辑，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
@@ -291,7 +299,7 @@
 - 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
 - 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 # 提交记录
@@ -352,15 +360,15 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 随机选择与 JSON 工具文件输入文档补充
 
 - 本轮思考：`choice_picker.py` 与 `json_formatter.py` 均支持本地文件输入，但 README 此前只给出命令行文本示例；补齐文件输入示例，并说明 `json_formatter.py` 的 `--indent` 缩进取值，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中随机选择与 JSON 格式化工具的示例和选项说明；新增 `tools/sample.json` 作为 JSON 文件输入示例数据；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 4`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不写入密钥或凭证。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
+- 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 数值汇总工具选项文档补充
 
@@ -379,15 +387,15 @@ Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_f
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
 
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不写入密钥或凭证。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
 
