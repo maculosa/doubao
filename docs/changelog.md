@@ -1,3 +1,11 @@
+## 2026-12-19 词频片段定义与数值汇总无效条目展示 README 边界补齐
+
+- 本轮思考：复核 `tools/word_frequency.py` 的 `TOKEN_RE`、`count_tokens` 与 `tools/number_stats.py` 的 `parse_numbers` 及 `tools/README.md` 后发现，既有词频小节只记录了参数范围与缺省输入、文件不可读边界，未记录统计片段的字符定义（连续字母、数字或汉字，下划线与其他非字词字符作为分隔符）、忽略大小写前的处理顺序，以及过滤后无符合条件片段时的非报错输出；数值汇总小节只记录了空数值报错，未区分未开启 `--skip-invalid` 时无效条目报错退出、开启后无效条目被跳过且不计入统计这两种行为。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 词频统计小节新增片段定义说明，并补充无符合长度条件片段时输出提示文本、不以非零退出码结束；数值汇总小节边界说明补充 `--skip-invalid` 开启前后无效条目的不同处理方式；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `d19427d737757e1c1844c1b98ddead41e11fdb69`。
+- 运行方式：`python3 tools/word_frequency.py "apple banana apple" --top 3 --min-length 1`；`python3 tools/number_stats.py --text "10;20;abc" --delimiter semicolon --skip-invalid`；无效条目在跳过模式下不计入数量、总和与中位数等统计。
+- 校验：本轮在云端环境静态核对 `word_frequency.py` `TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)` 的片段字符集合、`keep_case` 关闭时先转小写、空结果 `print("没有符合条件的文本片段。")` 分支，以及 `number_stats.py` 无效条目收集、`skip_invalid` 报错与跳过分支；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 文本替换替换文本 `$` 字面量规则 README 边界补齐
 
 - 本轮思考：复核 `tools/text_replace.py` 的 `replace_text` 与 `tools/README.md` 后发现，既有文本字面量替换小节只说明查找内容按字面量处理、特殊字符不作为正则语法，未记录替换文本本身的处理方式；源码在 `re.subn` 中使用 `lambda _match: args.replace` 直接返回替换文本，替换字符串中的 `$`（如 `$1`、`$&`）不会展开为正则反向引用或匹配内容，使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
@@ -241,7 +249,7 @@
 ## 2026-12-17 随机选择、词频、重复、换行、编号与数值汇总工具 README 参数边界补齐
 
 - 本轮思考：上一轮已为账单分摊、进制转换、百分比、整数分析与摘要工具补齐参数取值范围说明；本轮复核其余命令行脚本，发现 `choice_picker.py`、`word_frequency.py`、`text_repeat.py`、`line_wrap.py`、`line_number.py`、`number_stats.py` 的 README 小节只记录了文件读取失败边界，未写明脚本内部已校验的数值参数范围（抽样数量、展示条数、最小片段长度、重复次数、换行宽度、起始编号、编号列宽度与空输入报错条件）。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐命令行文档边界，使 README 与脚本实际校验和退出行为对应完整。
-- 改动：`tools/README.md` 随机选择小节补充 `sample` 的 `--count` 须大于 0 且不超过候选项数量；词频统计小节补充 `--top` 须大于 0、`--min-length` 不能小于 0；文本重复小节补充 `--count` 须大于 0；文本行换行小节补充 `--width` 须大于 0；文本行编号小节补充 `--start` 须大于或等于 1、`--width` 不能小于 0；数值汇总小节补充输入为空或无法解析出任何数值时以退出码 1 报错；脚本参数、输出文案、页面与其他文档未改动。
+- 改动：`tools/README.md` 随机选择小节补充 `sample` 的 `--count` 须大于 0 且不超过候选项数量；词频统计小节补充 `--top` 须大于 0、`--min-length` 不能小于 0；文本重复小节补充 `--count` 须大于 0；文本行换行小节补充 `--width` 须大于 0；文本行编号小节补充 `--start` 须大于或等于 1、`--width` 编号列宽度不能小于 0；数值汇总小节补充输入为空或无法解析出任何数值时以退出码 1 报错；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；`python3 tools/word_frequency.py "apple banana apple" --top 3 --min-length 1`；`python3 tools/text_repeat.py text --text "ab" --count 2`；`python3 tools/line_wrap.py --text "long text here" --width 30`；`python3 tools/line_number.py --file tools/README.md --start 10`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；六个脚本 `py_compile` 通过；抽样数量为 0 或超过候选项数量、`--top` 为 0、`--min-length` 为负、重复次数为 0、换行宽度为 0、起始编号为 0、编号列宽度为负与空数值输入用例均按脚本既有行为以退出码 1 报错；`git diff --check` 通过。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
@@ -336,7 +344,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不写入密钥或凭证。
 
 ## 2026-12-16 随机选择与 JSON 工具文件输入文档补充
 
