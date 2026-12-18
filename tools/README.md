@@ -239,7 +239,7 @@
 - 数值排序：`python3 tools/line_sort.py --text "10\n2\n1" --numeric`
 - 去重逆序：`python3 tools/line_sort.py --file tools/README.md --unique --reverse`
 - 选项：`--reverse` 逆序，`--ignore-case` 忽略大小写，`--numeric` 按数值排序，`--unique` 排序前去重，`--trim` 去除首尾空白，`--keep-empty` 保留空行。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--numeric` 数值排序时，可解析为数值的行排在非数值行之前，数值之间按精确十进制比较，其余行按文本比较。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行换行命令行工具
