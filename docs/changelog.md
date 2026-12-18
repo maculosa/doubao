@@ -1,3 +1,11 @@
+## 2026-12-18 命令面板分组与侧栏列表数量边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/core/command-search.ts`、`desktop/src/ui/Sidebar.tsx` 与 `docs/usage-boundaries.md` 后发现，既有条目记录了命令面板容错匹配的查询与候选词限制、最近使用持久化上限，但未记录命令面板空查询与非空查询的分组顺序、空查询收藏/最近工具的展示数量，以及侧栏最近使用分组的展示上限；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该展示边界说明。
+- 改动：`docs/usage-boundaries.md` 的“输入与输出限制”小节新增一条命令面板与侧栏列表展示边界说明，写明命令面板空查询先展示全局页面与动作、再展示最多 5 个收藏或最近使用工具，非空查询先展示匹配工具再展示页面与动作，侧栏最近使用分组最多展示 4 个工具，收藏分组与全部分类列表按注册表顺序展示且不另设数量上限；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `2425eabe91a421954998e80f935aff1728651a05`。
+- 运行方式：桌面端打开命令面板查看空查询分组与收藏/最近工具条目，输入关键词查看匹配工具、页面与动作的排列顺序；侧栏展开查看最近使用分组条目数量。
+- 校验：本轮在云端环境静态核对 `command-search.ts` 空查询 `slice(0, 5)` 与分组映射、`Sidebar.tsx` 最近使用 `slice(0, 4)` 分支，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 README 桌面单元测试命令引用补齐
 
 - 本轮思考：复核仓库根 `README.md` 的桌面测试命令清单与 `desktop/` 实际测试文件后发现，README 只列出 `App.test.tsx`、`src/core/logic.test.ts` 与 `src/tools/all-tools.test.ts`，遗漏了桌面根目录的 `CommandPalette.test.tsx` 以及 `src/core/command-search.test.ts`、`src/core/fuzzy-match.test.ts` 三个既有单元测试文件；使用者无法从 README 直接看到完整可运行测试清单。本轮在不改动测试文件、桌面逻辑、页面与其他文档的前提下补齐命令引用。
@@ -255,7 +263,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
@@ -266,7 +274,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
@@ -274,7 +282,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件，失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
