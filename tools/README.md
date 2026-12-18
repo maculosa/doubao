@@ -267,7 +267,7 @@
 - 文件：`text_replace.py`
 - 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
 - 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
-- 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容按字面量处理，特殊字符不会作为正则语法。
+- 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容与替换文本均按字面量处理，特殊字符以及替换文本中的 `$` 不会作为正则语法或反向引用解析。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；`--find` 查找内容不能为空，`--max` 不能小于 0（0 表示替换全部匹配），参数不合法时以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
