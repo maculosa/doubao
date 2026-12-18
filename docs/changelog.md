@@ -1,3 +1,11 @@
+## 2026-12-18 日期差、年龄借位、时区解析与时间戳输出边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/tools/time.ts` 的 `diffDates`、`calculateAge`、`parseDateTime`、`toEpoch` 与 `fromEpoch` 及 `docs/usage-boundaries.md` 后发现，既有日期与时间戳条目只记录公历日期范围、Date 可表示范围和秒/毫秒单位，未记录日期差的周数与余数天输出、年龄年月日借位规则、ISO 时区偏移格式、微秒补齐、秒向零取整、无时区输入的本地时区处理，以及时间戳转日期的三行输出；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐这些边界说明。
+- 改动：`docs/usage-boundaries.md` 的桌面非整数条目补充日期差绝对天数与整周余数天说明、年龄借位计算与生日晚于参考日期报错、`Z`/`±HH:MM`/`±HHMM` 时区偏移解析、小数秒补齐 6 位微秒、BigInt 微秒计算与秒向零取整、无时区且关闭 UTC 时按本地时区解析、时间戳转日期三行输出；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `bda00e4b603be397369371cad5c5e171e192cdfc`。
+- 运行方式：桌面端打开日期计算分别查看日期差、日期偏移与年龄结果；打开时间戳转换填写带时区或不带时区的日期时间，以及秒/毫秒时间戳，观察输出行与时区处理。
+- 校验：本轮在云端环境静态核对 `time.ts` `diffDates` 的绝对天数与周余数分支、`calculateAge` 借位与生日先后校验、`parseDateTime` 偏移正则与小数秒补齐、`toEpoch` BigInt 微秒与除秒截断、`fromEpoch` 三行输出分支，并核对 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 UUID 生成输出格式边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/tools/convert.ts` 的 `runUuid` 与 `docs/usage-boundaries.md` 后发现，既有条目只记录 UUID 生成数量 1–100，未记录默认输出形式与大写、去连字符两种格式开关；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该格式边界说明。
@@ -311,7 +319,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`choice_picker.py` 与 `json_formatter.py` 均支持本地文件输入，但 README 此前只给出命令行文本示例；补齐文件输入示例，并说明 `json_formatter.py` 的 `--indent` 缩进取值，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中随机选择与 JSON 格式化工具的示例和选项说明；新增 `tools/sample.json` 作为 JSON 文件输入示例数据；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 4`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不写入密钥或凭证。
 
 ## 2026-12-16 数值汇总工具选项文档补充
@@ -330,7 +338,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
