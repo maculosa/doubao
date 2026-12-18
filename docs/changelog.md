@@ -1,3 +1,11 @@
+## 2026-12-19 文本替换替换文本 `$` 字面量规则 README 边界补齐
+
+- 本轮思考：复核 `tools/text_replace.py` 的 `replace_text` 与 `tools/README.md` 后发现，既有文本字面量替换小节只说明查找内容按字面量处理、特殊字符不作为正则语法，未记录替换文本本身的处理方式；源码在 `re.subn` 中使用 `lambda _match: args.replace` 直接返回替换文本，替换字符串中的 `$`（如 `$1`、`$&`）不会展开为正则反向引用或匹配内容，使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 文本字面量替换小节选项说明补充查找内容与替换文本均按字面量处理，特殊字符以及替换文本中的 `$` 不会作为正则语法或反向引用解析；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `7e2d049755cca6d62b3bf2a885761f867885699d`。
+- 运行方式：`python3 tools/text_replace.py --text "apple apple" --find apple --replace 'banana $1'`；替换文本中的 `$1` 按字面输出，不引用正则匹配分组。
+- 校验：本轮静态核对 `text_replace.py` `re.subn` 传入 `lambda` 返回 `args.replace`、未启用反向引用展开，并核对 README 新增描述；改动前本地 `docs/changelog.md` 与远端 blob `b5c15b29b1fe671ffc1cc37fc1105d1dd10e6996` 字节一致；未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 行排序数值分组与十进制比较规则 README 边界补齐
 
 - 本轮思考：复核 `tools/line_sort.py` 的 `sort_key` 与 `tools/README.md` 后发现，既有行排序小节只记录输入缺失、文件不可读等失败边界，未记录 `--numeric` 数值排序时数值行与非数值行的先后分组，以及数值之间的精确十进制比较方式；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
@@ -327,7 +335,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文件，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 随机选择与 JSON 工具文件输入文档补充
@@ -370,7 +378,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`html_escape.py` 已支持 `escape` 与 `unescape` 两种模式，但 README 只给出了文件转义示例；补充文件还原示例，可让两种模式的本地文件用法对应完整。
 - 改动：更新 `tools/README.md` 中 HTML 实体工具的文件输入说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/html_escape.py escape --file tools/README.md`；`python3 tools/html_escape.py unescape --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、HTML 转义与还原 CLI 示例、空白检查通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、HTML 转义与还原 CLI 示例、空白检查通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 工具选项文档补充
