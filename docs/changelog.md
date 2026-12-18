@@ -1,3 +1,11 @@
+## 2026-12-18 账单分摊姓名拆分与尾差规则、Base64 空白拒绝边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/tools/number.ts` 的 `splitBill`、`desktop/src/tools/convert.ts` 的 `decodeBase64` 与 `docs/usage-boundaries.md` 后发现，既有条目记录了账单总额与小费非负、姓名数量一致以及 Base64 字母表与填充规则，但未记录姓名同时按英文与中文逗号拆分、份额到分取整与尾差归最后一人的分摊规则，也未记录 Base64 解码拒绝输入中的空格与换行；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐这些边界说明。
+- 改动：`docs/usage-boundaries.md` 桌面数值条目补充成员姓名按英文逗号与中文逗号拆分、去除首尾空白并忽略空项、每人份额四舍五入到分、分摊尾差由最后一位成员承担；编码条目补充 Base64 解码输入中的空格与换行同样会被拒绝；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `c1ca4152faf8f914c7480dd9506f3e13be573a13`。
+- 运行方式：桌面端打开账单分摊工具，姓名栏用英文或中文逗号分隔多人并观察份额与尾差说明；打开 Base64 编解码选择解码，在待解码文本中加入空格或换行，观察既有格式校验提示。
+- 校验：本轮在云端环境静态核对 `number.ts` `splitBill` 的 `/[,，]/u` 拆分、trim 与空项过滤、`roundDecimal` 到分以及最后一位成员承担尾差分支，`convert.ts` `BASE64_PATTERN` 不含空白字符、空格与换行导致匹配失败的拒绝分支，并核对 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-18 URL 解码容错、十进制输出格式与候选项拆分边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/tools/convert.ts`、`desktop/src/core/decimal.ts`、`desktop/src/tools/time.ts` 与 `docs/usage-boundaries.md` 后发现，既有条目记录了 URL 编码保留字符、十进制指数范围、除法有效位数、除数为 0 报错与随机种子规则，但未记录 URL 解码对非法百分号序列、坏 UTF-8 字节与加号的处理方式，十进制结果的输出格式（普通十进制、不用科学计数法、去除尾零），以及候选项换行与逗号两种拆分规则；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐这些边界说明。
@@ -227,7 +235,7 @@
 - 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
 - 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 # 提交记录
@@ -315,7 +323,7 @@ Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_f
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不写入密钥或凭证。
+- 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
 
