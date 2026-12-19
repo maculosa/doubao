@@ -1,3 +1,11 @@
+## 2026-12-19 URL 解码容错行为 README 边界补齐
+
+- 本轮思考：复核 `tools/url_codec.py` 的 `decode` 与 `tools/README.md` 后发现，既有 URL 小节只记录缺省输入与文件不可读边界，未记录解码对无法解析的百分号序列、坏 UTF-8 字节与加号的处理方式；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` URL 百分号编解码小节边界说明补充无法解析的百分号序列原样保留、坏 UTF-8 字节使用替换字符、加号保持原样不转换为空格；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `2f9e4d44f87222f4089c00e1f10d848042f89cf8`。
+- 运行方式：`python3 tools/url_codec.py decode "%ZZ a+b"`；非法百分号序列与加号按字面保留，坏 UTF-8 字节显示为替换字符。
+- 校验：本轮在云端环境静态核对 `url_codec.py` `decode` 调用标准库 `unquote`（解码错误按替换字符处理、不把加号转为空格）分支，并核对 README 新增描述；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 数值汇总中位数排序规则与小数尾零输出 README 边界补齐
 
 - 本轮思考：复核 `tools/number_stats.py` 的 `summarize`、`format_decimal` 与 `tools/README.md` 后发现，既有数值汇总小节只记录了输入缺失、文件不可读、无效条目跳过与空数值报错边界，未记录可解析数值的排序方式、中位数在奇数与偶数个数下的取值规则，以及输出数值去除小数末尾多余零、负零显示为 0 的格式处理；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
@@ -340,9 +348,7 @@
 
 - 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读时会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下换行不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
 - 改动：`tools/text_count.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 更新多行示例引用写法与文件读取失败的边界说明；页面与其他文档未改动。
-- 运行方式：`python3 tools/text_count.py --text $'apple
-
-banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
+- 运行方式：`python3 tools/text_count.py --text $'apple\n\nbanana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
@@ -375,7 +381,7 @@ banana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
