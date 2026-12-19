@@ -1,3 +1,11 @@
+## 2026-12-19 数值汇总平均值 Decimal 精度 README 边界补齐
+
+- 本轮思考：复核 `tools/number_stats.py` 的 `summarize`、`format_decimal` 与 `tools/README.md` 后发现，既有数值汇总小节已记录数值排序、中位数奇偶取值、输出尾零去除与负零显示，但未区分总和、中位数、最值的精确 Decimal 计算与平均值除法的精度处理；源码中 `average = total / Decimal(count)` 走 Decimal 默认上下文 28 位有效数字精度，使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 数值汇总小节边界说明补充总和、中位数、最小值与最大值按 Decimal 精确计算，平均值除法按 Decimal 默认 28 位有效数字精度保留；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `f80010b5b206111edaf677e15ce0d0501b56ae38`。
+- 运行方式：`python3 tools/number_stats.py --text "1,2,3,4,5"`；平均值由总和除以条数得到，除法按默认 28 位有效数字精度计算，输出再去除小数末尾多余的零。
+- 校验：本轮在云端环境静态核对 `number_stats.py` `summarize` 的 `average = total / Decimal(count)` 除法分支与 `format_decimal` 尾零去除、负零转 0 分支，并核对 README 新增描述；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 URL 解码容错行为 README 边界补齐
 
 - 本轮思考：复核 `tools/url_codec.py` 的 `decode` 与 `tools/README.md` 后发现，既有 URL 小节只记录缺省输入与文件不可读边界，未记录解码对无法解析的百分号序列、坏 UTF-8 字节与加号的处理方式；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
