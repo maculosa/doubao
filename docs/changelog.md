@@ -1,3 +1,11 @@
+## 2026-12-19 日期差整周余数输出 README 说明补齐
+
+- 本轮思考：复核 `tools/date_calculator.py` 的 `diff_dates` 与 `tools/README.md` 后发现，既有日期计算小节记录了日期格式、生日晚于参考日期与偏移天数非整数等失败边界，但未记录日期差在相差天数满整周时额外输出的“约 X 周 Y 天”整周余数说明行；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 日期计算小节新增日期差输出说明，写明除相差天数外，相差天数满 7 天及以上时额外输出一行“约 X 周 Y 天”的整周余数说明，不足整周时只输出相差天数；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `7c0b9572e592788dffbf0400be1b6474c0287139`。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；相差天数达到整周时结果区除天数外另附整周余数说明行。
+- 校验：本轮在云端环境静态核对 `date_calculator.py` `diff_dates` 的 `divmod(delta, 7)` 与 `if weeks` 额外输出分支，并核对 README 新增描述；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档输出说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 数值汇总平均值 Decimal 精度 README 边界补齐
 
 - 本轮思考：复核 `tools/number_stats.py` 的 `summarize`、`format_decimal` 与 `tools/README.md` 后发现，既有数值汇总小节已记录数值排序、中位数奇偶取值、输出尾零去除与负零显示，但未区分总和、中位数、最值的精确 Decimal 计算与平均值除法的精度处理；源码中 `average = total / Decimal(count)` 走 Decimal 默认上下文 28 位有效数字精度，使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
@@ -389,7 +397,7 @@
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
