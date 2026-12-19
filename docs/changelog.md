@@ -1,3 +1,11 @@
+## 2026-12-19 行去重/排序/过滤忽略大小写 Unicode casefold 比较 README 边界补齐
+
+- 本轮思考：复核 `tools/line_dedupe.py` 的 `make_key`、`tools/line_sort.py` 的 `sort_key` 与去重键、`tools/line_filter.py` 的 `normalize` 及 `tools/README.md` 后发现，既有三个行工具小节只把 `--ignore-case` 描述为“忽略大小写”，未记录比较前使用 Unicode `casefold()` 规范化；源码在忽略大小写分支统一调用 `str.casefold()`，可覆盖非 ASCII 字符的 Unicode 大小写折叠（区别于仅转小写的 `lower()`），使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 文本行去重、文本行排序、文本行过滤三个小节的 `--ignore-case` 选项说明补充按 Unicode casefold 规范化后比较；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `048b9e587a723de63b1a46085087c8abcc038bcb`。
+- 运行方式：`python3 tools/line_dedupe.py --file tools/README.md --ignore-case`；`python3 tools/line_sort.py --text "banana\nApple\napple" --ignore-case`；`python3 tools/line_filter.py --file tools/README.md --find choice_picker --ignore-case`；忽略大小写比较以 Unicode casefold 结果为准。
+- 校验：本轮在云端环境静态核对 `line_dedupe.py` `make_key` 的 `key.casefold()`、`line_sort.py` `sort_key` 与去重 `key` 的 `casefold()`、`line_filter.py` `normalize` 的 `value.casefold()` 分支，并核对 README 新增描述；本地无仓库克隆副本，未运行 `check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 日期差整周余数输出 README 说明补齐
 
 - 本轮思考：复核 `tools/date_calculator.py` 的 `diff_dates` 与 `tools/README.md` 后发现，既有日期计算小节记录了日期格式、生日晚于参考日期与偏移天数非整数等失败边界，但未记录日期差在相差天数满整周时额外输出的“约 X 周 Y 天”整周余数说明行；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
