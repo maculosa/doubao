@@ -221,7 +221,7 @@
 - 编码文本：`python3 tools/url_codec.py encode "中文 空格"`
 - 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%20%E7%A9%BA%E6%A0%BC"`
 - 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；解码时无法解析的百分号序列原样保留，坏 UTF-8 字节使用替换字符，加号 `+` 保持原样、不转换为空格。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
 
 ## HTML 实体转义命令行工具
