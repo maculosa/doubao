@@ -89,6 +89,7 @@
 - 计算日期差：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`
 - 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
 - 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`
+- 日期差输出：除相差天数外，相差天数满 7 天及以上时额外输出一行“约 X 周 Y 天”的整周余数说明；不足整周时只输出相差天数。
 - 边界说明：日期必须为 `YYYY-MM-DD` 格式；生日晚于参考日期、偏移天数非整数时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
 
