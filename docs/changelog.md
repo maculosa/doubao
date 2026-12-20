@@ -1,3 +1,11 @@
+## 2026-12-20 账单分摊默认命名与尾差归属 README 边界记录
+
+- 本轮思考：复核 `tools/amount-splitter.py` 与 `tools/README.md` 后发现，账单分摊小节此前只记录总额与小费非负、人数至少为 1、姓名数量须与人数一致等校验边界，未记录未提供姓名时的默认命名规则，以及总额加小费先按分取整、每人份额四舍五入到分、分摊尾差由最后一位成员承担的归属规则；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下，把上一轮 README 改动补记到变更记录。
+- 改动：`docs/changelog.md` 顶部新增本轮条目，记录 README 提交 `f68b920489a41050d34c7dfc71bfc3becf80d11d`；脚本源码、桌面逻辑、测试、页面与其他文档未改动。
+- 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`；未提供 `--names` 时成员按“成员 1”“成员 2”……顺序命名，最后一位成员承担分摊尾差。
+- 校验：本轮在本地克隆中运行 `python3 tools/check_tools.py`（39 个工具引用、48 个 HTML 本地链接可解析，Python 语法检查通过）与 `python3 tools/cleanup_report.py`（42 个候选文件、失效链接 0）；静态核对 `amount-splitter.py` 的默认命名列表、份额取整与尾差归末位成员分支，README 描述与源码一致。
+- 提交说明：仅完善变更记录文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-19 行去重/排序/过滤忽略大小写 Unicode casefold 比较 README 边界补齐
 
 - 本轮思考：复核 `tools/line_dedupe.py` 的 `make_key`、`tools/line_sort.py` 的 `sort_key` 与去重键、`tools/line_filter.py` 的 `normalize` 及 `tools/README.md` 后发现，既有三个行工具小节只把 `--ignore-case` 描述为“忽略大小写”，未记录比较前使用 Unicode `casefold()` 规范化；源码在忽略大小写分支统一调用 `str.casefold()`，可覆盖非 ASCII 字符的 Unicode 大小写折叠（区别于仅转小写的 `lower()`），使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
@@ -424,7 +432,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
