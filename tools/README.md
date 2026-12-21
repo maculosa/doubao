@@ -309,7 +309,7 @@
 - 按表头筛选行：`python3 tools/table_row_filter.py --file tools/sample.csv --header --column age --operator gte --value 25`
 - 按表头筛选管道分隔文本：`python3 tools/table_row_filter.py --text "name|age\nAlice|30\nBob|22" --delimiter pipe --header --column name --operator contains --value ob`
 - 选项：`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--ignore-case` 忽略大小写，`--invert` 反向排除满足条件的行，`--keep-empty` 保留空行；数值比较使用 `gt`、`gte`、`lt`、`lte`。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；数值比较单元格无法解析为十进制数、输入表格为空时输出错误信息，并以退出码 1 结束。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；数值比较单元格无法解析为十进制数、输入表格为空时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 数值汇总命令行工具
@@ -339,7 +339,7 @@
 - 逗号合并多行文本：`python3 tools/text_join.py --text "apple\nbanana\ncherry"`
 - 管道分隔合并：`python3 tools/text_join.py --text "apple\nbanana" --separator-name pipe --trim`
 - 文件输入：`python3 tools/text_join.py --file tools/README.md --literal-separator " | "`
-- 选项：`--separator-name` 选择逗号、空格、管道、制表符、换行或分号；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 合并前去除行首尾空白；`--keep-empty` 保留空行。
+- 选项：`--separator-name` 选择逗号 `comma`、空格 `space`、管道 `pipe`、制表符 `tab`、换行 `newline` 或分号 `semicolon`（默认逗号）；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 合并前去除行首尾空白；`--keep-empty` 保留空行。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
@@ -349,7 +349,7 @@
 - 逗号拆分直接输入文本：`python3 tools/text_split.py --text "apple,banana,cherry"`
 - 管道拆分并输出 JSON：`python3 tools/text_split.py --text "apple|banana" --separator-name pipe --json`
 - 文件输入：`python3 tools/text_split.py --file tools/README.md --literal-separator " | " --trim`
-- 选项：`--separator-name` 选择逗号、空格、管道、制表符、换行或分号；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 拆分后去除条目首尾空白；`--keep-empty` 保留空条目；`--json` 输出 JSON 数组。
+- 选项：`--separator-name` 选择逗号 `comma`、空格 `space`、管道 `pipe`、制表符 `tab`、换行 `newline` 或分号 `semicolon`（默认逗号）；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 拆分后去除条目首尾空白；`--keep-empty` 保留空条目；`--json` 输出 JSON 数组。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
