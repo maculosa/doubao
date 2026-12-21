@@ -1,3 +1,11 @@
+## 2026-12-21 命令行工具 argparse 默认值 README 边界补齐
+
+- 本轮思考：逐脚本复核 argparse `default=` 与 `tools/README.md` 选项说明后发现，进制转换、时间戳转换、账单分摊、词频统计与文本行换行五个小节此前只记录参数取值范围与失败边界，未写明若干选项的缺省取值；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐这些默认值说明。
+- 改动：`tools/README.md` 进制转换小节补充 `--from` 缺省十进制 `decimal`、`--to` 缺省二进制 `binary`；时间戳转换小节补充 `--unit` 缺省秒 `seconds`；账单分摊小节补充 `--tip` 缺省 `0`；词频统计小节补充 `--top` 缺省 `10`、`--min-length` 缺省 `1`、`--sort` 缺省按词频 `count`；文本行换行小节补充 `--width` 缺省 `80`、`--indent` 缺省为空串；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `a1f07c145c4877f8f0464e4c29e21d828daa6639`。
+- 运行方式：`python3 tools/number_base_converter.py 255`；`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/amount-splitter.py --total 128.60 --people 4`；`python3 tools/word_frequency.py "apple banana apple" --top 3`；`python3 tools/line_wrap.py --text "long text here"`；缺省选项按上述默认值生效。
+- 校验：本轮在本地克隆（与 origin/main 一致，HEAD `6f42009`）静态核对各脚本 argparse 默认值声明与 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档默认值边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-21 随机选择命令行种子可复现边界 README 补齐
 
 - 本轮思考：复核 `tools/choice_picker.py` 的 `--seed` 参数与 `tools/README.md` 后发现，既有随机选择小节记录了候选项输入、文件读取与抽样数量边界，但未说明种子参数的取值类型、留空行为与非法种子的退出方式；源码中 `--seed` 声明为 `type=int`，填写整数种子后同一候选项集合与同一子命令结果可复现，留空时由 `random.Random()` 使用系统随机源，种子非整数时由 argparse 报错并以退出码 2 结束；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该边界说明。
@@ -421,7 +429,7 @@
 - 本轮思考：`choice_picker.py` 与 `json_formatter.py` 均支持本地文件输入，但 README 此前只给出命令行文本示例；补齐文件输入示例，并说明 `json_formatter.py` 的 `--indent` 缩进取值，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中随机选择与 JSON 格式化工具的示例和选项说明；新增 `tools/sample.json` 作为 JSON 文件输入示例数据；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/json_formatter.py format --file tools/sample.json --indent 4`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例与示例数据，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 数值汇总工具选项文档补充
@@ -429,7 +437,7 @@
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
@@ -440,7 +448,7 @@
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
@@ -448,7 +456,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`char_inspector.py` 按 Unicode 码位逐个输出字符，README 此前只展示普通字母、空格与汉字；补充组合字符示例，可说明基础字符与组合重音符号会分别列出码位，避免把显示成一个字形的序列误读为单个字符。
 - 改动：更新 `tools/README.md` 中 Unicode 字符工具的示例与输出边界说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/char_inspector.py --text "é"`；文件输入：`python3 tools/char_inspector.py --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、组合字符 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 HTML 还原文件示例补充
@@ -456,7 +464,7 @@ Bob|22" --delimiter pipe --header --column name --operator contains --value ob`�
 - 本轮思考：`html_escape.py` 已支持 `escape` 与 `unescape` 两种模式，但 README 只给出了文件转义示例；补充文件还原示例，可让两种模式的本地文件用法对应完整。
 - 改动：更新 `tools/README.md` 中 HTML 实体工具的文件输入说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/html_escape.py escape --file tools/README.md`；`python3 tools/html_escape.py unescape --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、HTML 转义与还原 CLI 示例、空白检查通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、HTML 转义与还原 CLI 示例、空白检查通过。
 - 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 工具选项文档补充
