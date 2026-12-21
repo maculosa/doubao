@@ -20,7 +20,7 @@
 
 - 文件：`amount-splitter.py`
 - 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
-- 可选参数：`--tip` 表示小费或服务费，`--names` 按顺序指定分摊人员。
+- 可选参数：`--tip` 表示小费或服务费（缺省为 `0`），`--names` 按顺序指定分摊人员。
 - 边界说明：账单总额与小费不能为负数，分摊人数至少为 1；`--names` 提供时数量须与人数一致；未提供姓名时自动按“成员 1”“成员 2”……顺序命名；总额加小费后先按分取整，每人份额四舍五入到分，分摊尾差由最后一位成员承担；参数不合法时输出错误信息并以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
@@ -28,7 +28,7 @@
 
 - 文件：`number_base_converter.py`
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
-- 支持基数：二进制、八进制、十进制、十六进制。
+- 支持基数：二进制、八进制、十进制、十六进制；`--from` 缺省为十进制 `decimal`，`--to` 缺省为二进制 `binary`。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
 - 边界说明：`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名；数字字符须与源基数匹配，非法基数或非法字符时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
@@ -125,7 +125,7 @@
 - 文件：`word_frequency.py`
 - 统计直接输入文本：`python3 tools/word_frequency.py "apple banana apple orange banana apple" --top 3`
 - 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
-- 选项：`--top` 控制展示数量，`--min-length` 过滤短片段长度，`--keep-case` 保留大小写，`--sort alpha` 按名称排序。
+- 选项：`--top` 控制展示数量（缺省 `10`），`--min-length` 过滤短片段长度（缺省 `1`），`--keep-case` 保留大小写，`--sort` 选择排序方式（缺省按词频 `count`，`alpha` 按名称排序）。
 - 片段定义：统计片段为连续的字母、数字或汉字序列；下划线与其他非字词字符作为分隔符，不并入片段；未开启 `--keep-case` 时片段先转小写再计数。
 - 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--top` 须大于 0，`--min-length` 不能小于 0，越界时输出错误信息并以退出码 1 结束；过滤后没有符合长度条件的片段时输出“没有符合条件的文本片段。”，不以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
@@ -212,7 +212,7 @@
 - 文件：`timestamp_converter.py`
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
-- 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`
+- 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`；`--unit` 缺省为秒 `seconds`。
 - 边界说明：时间戳须为可解析的数字；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误时以非零退出码结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析；日期时间转时间戳返回整数秒，小数秒向零取整。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
@@ -250,7 +250,7 @@
 - 按宽度换行：`python3 tools/line_wrap.py --text "long text here" --width 30`
 - 缩进输出：`python3 tools/line_wrap.py --text "long text here" --width 30 --indent "  "`
 - 文件输入：`python3 tools/line_wrap.py --file tools/README.md --width 80`
-- 选项：`--keep-empty` 保留空行；默认跳过空行。
+- 选项：`--width` 每行最大字符宽度（缺省 `80`），`--indent` 每行开头缩进文本（缺省为空串），`--keep-empty` 保留空行；默认跳过空行。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--width` 换行宽度须大于 0，`--indent` 缩进长度不能达到或超过行宽，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
