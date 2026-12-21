@@ -80,7 +80,7 @@
 - 文件：`dev_summary.py`
 - 运行方式：`python3 tools/dev_summary.py`
 - 报告内容：统计 `tools/` 与 `web/` 下的脚本和页面文件，并展示 `docs/changelog.md` 中最近几条变更记录。
-- 可选参数：`--limit 5` 调整记录条数；`--json` 输出结构化结果；`--root` 指定其他仓库根目录。
+- 可选参数：`--limit` 调整记录条数（缺省 `3`）；`--json` 输出结构化结果；`--root` 指定其他仓库根目录。
 - 边界说明：`--limit` 须为大于 0 的整数；仓库根目录、`tools/`、`web/` 或 changelog 文件不存在时脚本仅跳过对应统计，不报错退出；只读取文件和变更记录，不修改文档、不删除文件；仅使用 Python 标准库。
 
 ## 日期计算命令行工具
@@ -88,7 +88,7 @@
 - 文件：`date_calculator.py`
 - 计算日期差：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`
 - 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
-- 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`
+- 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`；`--today` 留空时默认使用系统当天日期。
 - 日期差输出：除相差天数外，相差天数满 7 天及以上时额外输出一行“约 X 周 Y 天”的整周余数说明；不足整周时只输出相差天数。
 - 边界说明：日期必须为 `YYYY-MM-DD` 格式；生日晚于参考日期、偏移天数非整数时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
@@ -221,7 +221,7 @@
 - 文件：`url_codec.py`
 - 编码文本：`python3 tools/url_codec.py encode "中文 空格"`
 - 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%20%E7%A9%BA%E6%A0%BC"`
-- 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`
+- 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`；`--safe` 缺省为空字符串，仅保留默认不转义字符。
 - 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；解码时无法解析的百分号序列原样保留，坏 UTF-8 字节使用替换字符，加号 `+` 保持原样、不转换为空格。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
 
@@ -269,7 +269,7 @@
 - 文件：`text_replace.py`
 - 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
 - 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
-- 选项：`--ignore-case` 忽略大小写，`--max` 限制最大替换次数；查找内容与替换文本均按字面量处理，特殊字符以及替换文本中的 `$` 不会作为正则语法或反向引用解析。
+- 选项：`--replace` 指定替换文本（缺省为空字符串，即删除匹配片段），`--ignore-case` 忽略大小写，`--max` 限制最大替换次数（缺省 `0`，表示替换全部匹配）；查找内容与替换文本均按字面量处理，特殊字符以及替换文本中的 `$` 不会作为正则语法或反向引用解析。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；`--find` 查找内容不能为空，`--max` 不能小于 0（0 表示替换全部匹配），参数不合法时以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
@@ -289,7 +289,7 @@
 - 去除行首尾空白：`python3 tools/text_normalize.py --text "  apple  " --trim`
 - 压缩连续空白：`python3 tools/text_normalize.py --text "apple   banana" --trim --collapse-spaces`
 - 文件输入：`python3 tools/text_normalize.py --file tools/README.md --trim --keep-empty`
-- 选项：`--trim` 去除行首尾空白，`--collapse-spaces` 将连续空白压缩为单个空格，`--keep-empty` 保留空行。
+- 选项：`--trim` 去除行首尾空白（缺省关闭），`--collapse-spaces` 将连续空白压缩为单个空格（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
