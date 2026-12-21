@@ -1,3 +1,11 @@
+## 2026-12-21 随机选择命令行种子可复现边界 README 补齐
+
+- 本轮思考：复核 `tools/choice_picker.py` 的 `--seed` 参数与 `tools/README.md` 后发现，既有随机选择小节记录了候选项输入、文件读取与抽样数量边界，但未说明种子参数的取值类型、留空行为与非法种子的退出方式；源码中 `--seed` 声明为 `type=int`，填写整数种子后同一候选项集合与同一子命令结果可复现，留空时由 `random.Random()` 使用系统随机源，种子非整数时由 argparse 报错并以退出码 2 结束；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该边界说明。
+- 改动：`tools/README.md` 随机选择小节边界说明补充 `--seed` 接受整数种子、填写后结果可复现、留空使用系统随机源，以及种子不是整数时 argparse 报错并以退出码 2 结束；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `d31d759e87cfb43fbdb98e05ee3dbb9c1267fff0`。
+- 运行方式：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；同一候选项集合与子命令重复填写相同整数种子时结果一致；种子填非整数时由 argparse 报错退出。
+- 校验：本轮在本地克隆（与 origin/main 一致）静态核对 `choice_picker.py` 的 `--seed` `type=int` 声明、`random.Random(args.seed)` 构造与留空默认随机源分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-21 侧栏搜索匹配方式与命令面板检索边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/ui/Sidebar.tsx` 的 `matches` 与 `docs/usage-boundaries.md` 后发现，既有命令面板条目已记录匹配等级顺序、拼音覆盖与容错限制，但侧栏搜索的匹配方式未单独说明；源码中侧栏查询去除首尾空白并转小写后，仅在工具名称、描述与关键词中做纯文本包含判断，不匹配分类名称，也不走拼音派生或容错近似，与命令面板的多级检索相互独立；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该检索边界说明。
@@ -220,7 +228,7 @@
 - 改动：`docs/usage-boundaries.md` 的“数据与凭证边界”小节桌面应用条目补充所选本地文件原始字节、离线秒表计时进度与计圈记录、命令面板查询词只保留在本次运行内存、不写入本地持久存储；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `5961e8629c0da1a7893b707d0eb4cdf2ad36dae4`。
 - 运行方式：桌面端选择本地文件后运行工具、开始秒表并计圈，或在命令面板输入查询词；重启应用后这些附件字节、计时与计圈记录、面板查询词均不恢复。
 - 校验：本轮在云端环境静态核对 `ToolWorkspace` 的 `attachments` 信号未进入 store 持久化、`Stopwatch` 的 `elapsed`/`running`/`laps` 为页面局部信号、`CommandPalette` 关闭即清空查询、`store.ts` 仅持久化 `favorites` 与 `recents`，以及 usage-boundaries 新增描述；本地无仓库克隆副本，未运行 `nsh check`、`nsh test`、`check_tools.py`、`cleanup_report.py` 与 `py_compile`。历史基线为 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0。
-- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 提交说明：仅完善桌面端持久化使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-18 浏览器离线页面会话状态边界文档补齐
 
@@ -405,8 +413,8 @@
 - 本轮思考：`text_case.py` 已支持 `--file` 读取本地 UTF-8 文件，但 README 此前只列出命令行文本示例；补齐文件输入命令，可让两种输入方式的用法对应完整。
 - 改动：更新 `tools/README.md` 中文本大小写转换工具的文件输入示例；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
-- 提交说明：仅完善命令行文档示例，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、大小写 CLI 示例与 `git diff --check` 通过。
+- 提交说明：仅完善命令行文档示例，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 随机选择与 JSON 工具文件输入文档补充
 
@@ -421,7 +429,7 @@
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
@@ -432,7 +440,7 @@
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
