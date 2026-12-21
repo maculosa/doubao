@@ -117,7 +117,7 @@
 - 文件：`uuid_generator.py`
 - 生成普通 UUID：`python3 tools/uuid_generator.py --count 3`
 - 大写并去掉连字符：`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`
-- 边界说明：`--count` 取值范围为 1 到 100；超出范围时输出错误信息并以退出码 1 结束。
+- 边界说明：默认输出小写带连字符的 UUID v4；`--uppercase` 转为大写，`--no-hyphens` 移除连字符输出 32 位十六进制字符串；`--count` 取值范围为 1 到 100；超出范围时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `uuid`；随机标识在本地生成，不发起网络请求。
 
 ## 词频统计命令行工具
