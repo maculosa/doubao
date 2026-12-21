@@ -1,3 +1,11 @@
+## 2026-12-21 五个命令行工具 argparse 默认值 README 边界补齐
+
+- 本轮思考：逐脚本复核 argparse `default=` 与 `tools/README.md` 选项说明后发现，日期计算、开发记录汇总、URL 编解码、字面量替换与空白规范化五个小节此前只记录参数取值范围与失败边界，未写明若干选项的缺省取值；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐这些默认值说明。
+- 改动：`tools/README.md` 日期计算小节补充 `--today` 留空时默认使用系统当天日期；开发记录汇总小节补充 `--limit` 缺省 `3`；URL 编解码小节补充 `--safe` 缺省为空字符串；字面量替换小节补充 `--replace` 缺省为空字符串（即删除匹配片段）、`--max` 缺省 `0`（替换全部匹配）；空白规范化小节补充 `--trim`、`--collapse-spaces`、`--keep-empty` 缺省关闭；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `e30ff70907a0eeb67726beead93a804b1bf6795b`。
+- 运行方式：`python3 tools/date_calculator.py age 2024-02-29`；`python3 tools/dev_summary.py`；`python3 tools/url_codec.py encode "中文 空格"`；`python3 tools/text_replace.py --text "apple apple" --find apple`；`python3 tools/text_normalize.py --text "  apple  "`；缺省选项按上述默认值生效。
+- 校验：本轮在本地克隆（与 origin/main 一致，HEAD `addfad42`）静态核对各脚本 argparse 默认值声明与 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0。
+- 提交说明：仅完善命令行文档默认值边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-21 命令行工具 argparse 默认值 README 边界补齐
 
 - 本轮思考：逐脚本复核 argparse `default=` 与 `tools/README.md` 选项说明后发现，进制转换、时间戳转换、账单分摊、词频统计与文本行换行五个小节此前只记录参数取值范围与失败边界，未写明若干选项的缺省取值；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐这些默认值说明。
@@ -363,7 +371,7 @@
 - 本轮思考：`timestamp_converter.py` 与 `dev_summary.py` 的 README 小节此前只列出命令示例、报告内容与依赖说明，未写明输入取值范围、格式要求与缺失资源时的行为；本轮在不改动脚本业务逻辑的前提下补齐命令行文档边界，使示例与实际校验和退出行为对应完整。
 - 改动：`tools/README.md` 时间戳转换小节补充时间戳须为可解析数字、超出可表示范围退出码 1、日期格式与无时区按本地时区解析的边界；开发记录汇总小节补充 `--limit` 须为大于 0 的整数，以及根目录、`tools/`、`web/` 或 changelog 缺失时跳过对应统计且不报错退出；脚本参数、输出文案、页面与其他文档未改动。
 - 运行方式：`python3 tools/timestamp_converter.py from-time 1796917404`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`；`python3 tools/dev_summary.py --limit 2 --json`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；时间戳脚本 `py_compile` 通过；越界时间戳以退出码 1 报错，非法日期格式以非零退出码结束；`dev_summary.py` 正常输出且 `--limit 0` 不报错退出。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 # 提交记录
@@ -397,7 +405,7 @@
 - 本轮思考：`text_case.py` 与 `text_case_convert.py` 读取本地文件时此前未捕获 `OSError`，文件不存在或不可理会直接抛出未处理回溯；README 也未说明该失败边界。补齐错误处理并在文档中注明退出码，可与上一轮 `text_count.py` 的错误处理方式保持一致。
 - 改动：`tools/text_case.py`、`tools/text_case_convert.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 在两个大小写工具小节各补一条文件不可读边界说明；页面与其他文档未改动。
 - 运行方式：`python3 tools/text_case.py upper --file tools/README.md`；`python3 tools/text_case_convert.py upper --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、两条大小写 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本行统计工具文件读取错误处理与示例补充
@@ -405,7 +413,7 @@
 - 本轮思考：`text_count.py` 此前读取本地文件时未捕获 `OSError`，文件不存在或不可读时会直接抛出未处理异常；同时 README 多行文本示例使用普通双引号，Shell 下换行不会被解释为换行。补齐错误处理并改用 ANSI-C 引用写法，可让示例与实际行为一致。
 - 改动：`tools/text_count.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/README.md` 更新多行示例引用写法与文件读取失败的边界说明；页面与其他文档未改动。
 - 运行方式：`python3 tools/text_count.py --text $'apple\n\nbanana'`；`python3 tools/text_count.py --file tools/README.md --trim`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、文本行统计 CLI 示例、缺失文件退出码与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 清理报告根目录参数文档补充
@@ -413,7 +421,7 @@
 - 本轮思考：`cleanup_report.py` 支持 `--root` 指定仓库根目录，README 此前只说明默认按脚本位置推断；补齐参数说明，可与其他检查脚本的根目录用法对应。
 - 改动：更新 `tools/README.md` 中清理报告工具的选项说明；脚本业务逻辑、页面与其他文档未改动。
 - 运行方式：`python3 tools/cleanup_report.py --root .`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、清理报告 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、清理报告 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 文本大小写工具文件输入示例补充
