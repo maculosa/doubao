@@ -1,3 +1,11 @@
+## 2026-12-21 侧栏搜索匹配方式与命令面板检索边界文档补齐
+
+- 本轮思考：复核桌面端 `desktop/src/ui/Sidebar.tsx` 的 `matches` 与 `docs/usage-boundaries.md` 后发现，既有命令面板条目已记录匹配等级顺序、拼音覆盖与容错限制，但侧栏搜索的匹配方式未单独说明；源码中侧栏查询去除首尾空白并转小写后，仅在工具名称、描述与关键词中做纯文本包含判断，不匹配分类名称，也不走拼音派生或容错近似，与命令面板的多级检索相互独立；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该检索边界说明。
+- 改动：`docs/usage-boundaries.md` 命令面板与侧栏列表展示边界条目末尾补充侧栏纯文本包含匹配范围，以及不匹配分类名称、不使用拼音派生或容错近似的说明；桌面源码、测试、页面、README 与其他文档未改动；边界文档提交 `674fb2ced96fdfc4d3756de919f43537b15a52e0`。
+- 运行方式：桌面端在侧栏搜索框输入工具名称、描述片段或关键词，观察命中工具；分类名称、拼音拼写或近似拼写不会触发侧栏匹配。
+- 校验：本轮在本地克隆（与 origin/main 一致，HEAD `20f1391`）静态核对 `Sidebar.tsx` `matches` 的名称、描述、关键词包含匹配与小写、去空白分支，并核对 usage-boundaries 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0。
+- 提交说明：仅完善桌面端使用边界文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-20 账单分摊默认命名与尾差归属 README 边界记录
 
 - 本轮思考：复核 `tools/amount-splitter.py` 与 `tools/README.md` 后发现，账单分摊小节此前只记录总额与小费非负、人数至少为 1、姓名数量须与人数一致等校验边界，未记录未提供姓名时的默认命名规则，以及总额加小费先按分取整、每人份额四舍五入到分、分摊尾差由最后一位成员承担的归属规则；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下，把上一轮 README 改动补记到变更记录。
@@ -424,7 +432,7 @@
 Alice|30" --delimiter pipe --header --columns name`；`python3 tools/table_row_filter.py --text "name|age
 Alice|30
 Bob|22" --delimiter pipe --header --column name --operator contains --value ob`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、表格 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 Unicode 组合字符文档示例补充
@@ -455,5 +463,5 @@ banana" --literal-separator " | "`；`python3 tools/text_split.py --text "apple|
 
 - 本轮思考：此前文件写入误将本地绝对路径作为正文，导致 `tools/README.md` 与 `docs/changelog.md` 远程内容退化为路径字符串；本轮先恢复文档可读性，并核对脚本与 Web 文件未受影响。
 - 改动：README 已在提交 `a6f51f8575b4991e945944c60ae5cbc96941c3f1` 恢复；本文件恢复标题、近期变更记录与本轮校验说明。本次恢复前的早期历史可通过提交 `03243f973bddce1c0cf0762b536366d4bae17cdb` 及其父提交链查看。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、拆分 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、拆分 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅恢复并完善文档，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
