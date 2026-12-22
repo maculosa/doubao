@@ -5,5 +5,3 @@
 - 运行方式：`python3 tools/number_base_converter.py -10 --from decimal --to binary`；`python3 tools/number_base_converter.py +10 --from decimal --to binary`；带前导正负号的整数按源基数解析并输出目标进制结果。
 - 校验：本轮在本地克隆（与 origin/main 一致，HEAD `e79f876`）静态核对 `number_base_converter.py` 的符号剥离与 `int(..., base)` 解析分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
 - 提交说明：仅完善命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
-
-PLACEHOLDER_CHANGELOG_HISTORY_MARKER
