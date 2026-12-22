@@ -261,7 +261,7 @@
 - 编号直接输入文本：`python3 tools/line_number.py --text "banana\napple\ncherry"`
 - 指定起始编号：`python3 tools/line_number.py --file tools/README.md --start 10`
 - 跳过空行：`python3 tools/line_number.py --file tools/README.md --skip-empty`
-- 选项：`--width` 指定编号列宽度；默认按编号位数自动适配。
+- 选项：`--start` 起始编号（缺省 `1`）；`--width` 指定编号列宽度（缺省 `0`，按编号位数自动适配）；`--skip-empty` 跳过空行（缺省关闭，默认保留并编号空行）。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--start` 起始编号须大于或等于 1，`--width` 编号列宽度不能小于 0，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
