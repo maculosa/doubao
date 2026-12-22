@@ -1,3 +1,11 @@
+## 2026-12-22 文本统计工具单词/行/字符计数规则 README 补齐
+
+- 本轮思考：复核 `tools/text_stats.py` 的 `count_stats` 与 `tools/README.md` 后发现，既有文本统计小节只列出五项统计内容与输入冲突、文件不可读边界，未记录行数切分方式、单词的空白切分规则、空文本单词数，以及字符数按 Unicode 码点、UTF-8 字节数按编码后字节长度的计数口径；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该计数规则说明。
+- 改动：`tools/README.md` 文本统计小节统计内容说明补充行数按 `splitlines()` 切分、单词按任意连续空白切分且连续空白只计为一个分隔符、空文本单词数为 0、字符数按 Unicode 码点计数、UTF-8 字节数按编码后字节长度统计；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `2fad8acd1054126eb4854674140df917d8f9f4e0`。
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`；`python3 tools/text_stats.py "a b  c"`；空文本 `python3 tools/text_stats.py ""` 单词数为 0。
+- 校验：本轮在本地克隆静态核对 `text_stats.py` 的 `splitlines()`、`str.split()`、`len(str)` 与 `len(text.encode("utf-8"))` 计数分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档计数规则说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-22 桌面端忽略大小写 foldCase 比较边界文档补齐
 
 - 本轮思考：复核桌面端 `desktop/src/core/text.ts` 的 `foldCase`、行去重、行排序、行过滤、字面量替换与表格行筛选分支后发现，既有 usage-boundaries 条目记录了命令行侧 Unicode `casefold()` 折叠，但桌面端开启“比较时忽略大小写”后的比较规范化方式尚未单独说明；源码中比较双方先经 `foldCase`（`toLocaleLowerCase` 本地化小写，作为 Python `casefold` 的桌面近似）处理，规范化只作用于比较键、不改变输出文本；使用者只能从源码推断。本轮在不改动桌面逻辑、测试、页面与命令行文档的前提下补齐该边界说明。
@@ -397,7 +405,7 @@
 - 本轮思考：`number_inspector.py` 的 `lcm` 子命令先计算 `a * b` 再除以最大公约数；两个较大的整数相乘会先放大中间结果，改为先除以公约数再乘另一数，可在保持相同数学结果的同时降低中间乘积规模。
 - 改动：`tools/number_inspector.py` 最小公倍数输出由 `args.a * args.b // common` 调整为 `args.a // common * args.b`；命令行参数、输出文案、README 示例与页面均未改动。
 - 运行方式：`python3 tools/number_inspector.py lcm 12 18`；大整数用例：`python3 tools/number_inspector.py lcm 1000000007 999999937`。
-- 校验：`python3 -m py_compile tools/number_inspector.py` 通过；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；普通与大整数 LCM 结果一致；`git diff --check` 通过。
+- 校验：`python3 -m py_compile tools/number_inspector.py` 通过；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；普通与大整数 LCM 结果一致；`git diff --check` 通过。
 - 提交说明：仅优化脚本内部计算顺序，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 文本与表格工具文件读取错误处理批量补齐
@@ -405,7 +413,7 @@
 - 本轮思考：此前 `text_case.py`、`text_case_convert.py`、`text_count.py` 已对本地文件读取的 `OSError` 做捕获并以退出码 1 结束；其余带 `--file` 输入的文本、表格与随机选择脚本读取文件时会直接抛出未处理回溯，README 也未说明该失败边界。本轮沿用既有模式，为这一批脚本补齐错误处理，并在命令行文档中注明退出码行为。
 - 改动：`tools/` 下 `line_sort.py`、`line_wrap.py`、`line_number.py`、`text_replace.py`、`line_filter.py`、`text_normalize.py`、`text_join.py`、`text_split.py`、`text_reverse.py`、`text_repeat.py`、`table_columns.py`、`table_row_filter.py`、`number_stats.py`、`choice_picker.py`、`char_inspector.py`、`word_frequency.py`、`html_escape.py`、`url_codec.py`、`line_dedupe.py`、`json_formatter.py` 在文件读取失败时输出错误信息并以退出码 1 结束；`tools/base64_codec.py` 将文件读取 `OSError` 纳入既有异常捕获；`tools/README.md` 在对应工具小节补充文件不可读边界说明；页面与其他脚本未改动。
 - 运行方式：`python3 tools/line_sort.py --file tools/README.md --unique`；`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；`python3 tools/base64_codec.py encode --file tools/README.md`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 页面本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译通过；缺失文件用例下各脚本均以退出码 1 报错；`git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译通过；缺失文件用例下各脚本均以退出码 1 报错；`git diff --check` 通过。
 - 提交说明：仅完善脚本错误处理与命令行文档边界说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-17 大小写转换工具文件读取错误处理补充
@@ -453,7 +461,7 @@
 - 本轮思考：`number_stats.py` 支持 `--delimiter`、`--skip-invalid` 与 `--json`，README 示例已展示这些参数，但选项说明此前只列出统计内容；补齐参数含义与分隔符取值，可避免使用者不清楚非数值内容的处理方式。
 - 改动：更新 `tools/README.md` 中数值汇总工具的选项说明；脚本业务逻辑未改动。
 - 运行方式：`python3 tools/number_stats.py --text "10;20;30" --delimiter semicolon --json`；`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`。
-- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接、42 个候选文件、失效链接 0；Python 编译、数值汇总 CLI 示例与 `git diff --check` 通过。
 - 提交说明：仅完善命令行文档选项说明，不删除文件，不发起网络请求，不写入密钥或凭证。
 
 ## 2026-12-16 表格工具分隔符选项文档补充
