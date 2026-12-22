@@ -1,4 +1,4 @@
-# 可运行工具
+## 可运行工具
 
 ## 单位换算器
 
@@ -38,7 +38,7 @@
 - 文件：`text_stats.py`
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
-- 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。
+- 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。行数按 `splitlines()` 切分；单词按任意连续空白（空格、制表符等）切分，连续空白只计为一个分隔符，空文本单词数为 0；字符数按 Unicode 码点计数，UTF-8 字节数按编码后字节长度统计。
 - 边界说明：位置参数文本与 `--file` 不能同时提供；文件不存在或不可读时输出错误信息，并以退出码 1 结束；输入方式冲突时由 argparse 报错退出。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
@@ -136,7 +136,7 @@
 - 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
 - 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
 - 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误信息，并以退出码 1 结束。
+- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 颜色转换命令行工具
@@ -195,7 +195,7 @@
 - 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
 - 校验合法性：`python3 tools/json_formatter.py validate --text '{"a":1}'`
 - 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；JSON 文本存在语法解析错误时同样输出错误信息，并以退出码 1 结束。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；JSON 文本存在语法解析错误时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行去重命令行工具
