@@ -204,7 +204,7 @@
 - 文件：`line_dedupe.py`
 - 去重直接输入文本：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`
 - 去重本地文件：`python3 tools/line_dedupe.py --file tools/README.md --ignore-case`
-- 选项：`--ignore-case` 比较时忽略大小写（按 Unicode casefold 规范化后比较，覆盖非 ASCII 字符的大小写折叠），`--trim` 去除行首尾空白，`--keep-empty` 保留空行。
+- 选项：`--ignore-case` 比较时忽略大小写（按 Unicode casefold 规范化后比较，覆盖非 ASCII 字符的大小写折叠，缺省关闭），`--trim` 去除行首尾空白（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
@@ -241,7 +241,7 @@
 - 普通排序：`python3 tools/line_sort.py --text "banana\napple\ncherry" --ignore-case`
 - 数值排序：`python3 tools/line_sort.py --text "10\n2\n1" --numeric`
 - 去重逆序：`python3 tools/line_sort.py --file tools/README.md --unique --reverse`
-- 选项：`--reverse` 逆序，`--ignore-case` 忽略大小写（按 Unicode casefold 规范化后比较），`--numeric` 按数值排序，`--unique` 排序前去重，`--trim` 去除首尾空白，`--keep-empty` 保留空行。
+- 选项：`--reverse` 逆序（缺省关闭），`--ignore-case` 忽略大小写（按 Unicode casefold 规范化后比较，缺省关闭），`--numeric` 按数值排序（缺省关闭），`--unique` 排序前去重（缺省关闭），`--trim` 去除首尾空白（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`--numeric` 数值排序时，可解析为数值的行排在非数值行之前，数值之间按精确十进制比较，其余行按文本比较。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
@@ -280,7 +280,7 @@
 - 保留包含指定字面量的行：`python3 tools/line_filter.py --file tools/README.md --find choice_picker`
 - 反向排除不匹配的行：`python3 tools/line_filter.py --file tools/README.md --find choice_picker --invert`
 - 前缀匹配：`python3 tools/line_filter.py --file tools/README.md --find "##" --starts-with`；后缀匹配使用 `--ends-with`。
-- 选项：`--ignore-case`（按 Unicode casefold 规范化后比较）、`--trim`、`--keep-empty`；查找内容按字面量处理。
+- 选项：`--ignore-case`（按 Unicode casefold 规范化后比较，缺省关闭）、`--trim`（缺省关闭）、`--invert` 反向排除匹配行（缺省关闭）、`--keep-empty` 保留空行（缺省关闭，默认跳过空行）；查找内容按字面量处理。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
