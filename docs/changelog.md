@@ -1,3 +1,11 @@
+## 2026-12-24 JSON 格式化 --sort-keys 适用范围 README 补齐
+
+- 本轮思考：复核 `tools/json_formatter.py` 的 `format`、`minify`、`validate` 子命令与 `tools/README.md` 后发现，既有示例使用 `--sort-keys`，但 README 未说明该选项开启后按对象键名排序输出，且仅 `format` 与 `minify` 支持；`validate` 只校验合法性，不输出排序后的 JSON。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
+- 改动：`tools/README.md` JSON 小节选项行补充 `--sort-keys` 适用范围；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `b581584a0f80b2c18da0b9365b78bc4df9ecda6d`。
+- 运行方式：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`；`minify` 子命令同样支持；`validate` 仅校验合法性，不输出排序结果。
+- 校验：本轮在本地克隆静态核对 `json_formatter.py` 的 `sort_keys` 传参与子命令分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-23 UUID 生成工具 --count 缺省值 README 补齐
 
 - 本轮思考：复核 `tools/uuid_generator.py` 的 `--count` 参数（`type=int, default=1`，`MAX_COUNT=100`）与 `tools/README.md` 后发现，既有 UUID 小节只记录取值范围 1 到 100，未写明缺省值 `1`；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
