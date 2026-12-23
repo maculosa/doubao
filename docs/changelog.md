@@ -1,3 +1,11 @@
+## 2026-12-23 UUID 生成工具 --count 缺省值 README 补齐
+
+- 本轮思考：复核 `tools/uuid_generator.py` 的 `--count` 参数（`type=int, default=1`，`MAX_COUNT=100`）与 `tools/README.md` 后发现，既有 UUID 小节只记录取值范围 1 到 100，未写明缺省值 `1`；使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
+- 改动：`tools/README.md` UUID 小节边界说明补充 `--count` 缺省为 `1`；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `4f737effdb8a71b1a22bb8df6c5065998b2c9fe3`。
+- 运行方式：`python3 tools/uuid_generator.py`（缺省生成 1 个 UUID v4）；`python3 tools/uuid_generator.py --count 3`；`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`。
+- 校验：本轮在本地克隆静态核对 `uuid_generator.py` 的 `default=1` 与 `MAX_COUNT=100`，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-23 表格行筛选文本比较运算符 README 补齐
 
 - 本轮思考：复核 `tools/table_row_filter.py` 的 `TEXT_OPERATORS`、`NUMERIC_OPERATORS` 与 `tools/README.md` 后发现，既有行筛选小节只列出数值比较运算符 `gt`、`gte`、`lt`、`lte`，未说明源码同时支持的文本比较运算符 `equals`、`contains`、`starts-with`、`ends-with`；桌面端工具定义的比较方式选项与命令行一致，使用者只能从源码推断文本分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
