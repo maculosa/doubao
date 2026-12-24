@@ -26,7 +26,7 @@
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
 - 支持基数：二进制、八进制、十进制、十六进制；`--from` 缺省为十进制 `decimal`，`--to` 缺省为二进制 `binary`。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
-- 边界说明：`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名；数字字符须与源基数匹配，位置参数可带前导正负号；非法基数或非法字符时输出错误信息并以退出码 1 结束。
+- 边界说明：`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名（`bin`、`oct`、`dec`、`hex`）；数字字符须与源基数匹配，位置参数可带前导正负号；非法基数或非法字符时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 文本统计命令行工具
