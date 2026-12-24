@@ -1,3 +1,11 @@
+## 2026-12-25 参数校验退出码与姓名分隔方式 README 补齐
+
+- 本轮思考：复核 `amount-splitter.py`、`percent_calculator.py`、`number_inspector.py`、`date_calculator.py` 的 argparse 校验分支与运行时错误分支后发现，既有 README 统一写作“非零退出码”，未区分 argparse 类型或校验失败的退出码 2，以及日期年龄反向等运行时错误的退出码 1；账单分摊 `--names` 也未说明命令行按空格接收多个姓名、逗号保持为整体。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
+- 改动：`tools/README.md` 账单分摊、百分比、整数分析、日期计算四个小节边界说明拆分退出码 2 与运行时非零退出，并补充姓名空格分隔、逗号不拆分；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `1d6b1d42a1ae5606dea46aed6f33f427d6a41f34`。
+- 运行方式：`python3 tools/amount-splitter.py --total 10 --people 2 --names 张三 李四`；`python3 tools/number_inspector.py gcd 12 18`；`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
+- 校验：本地克隆与 `origin/main` 一致；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-24 文本行换行超长单词字符拆分 README 补齐
 
 - 本轮思考：复核 `tools/line_wrap.py` 的 `wrap_line`、`split_long_word` 与 `tools/README.md` 后发现，既有换行小节记录了宽度、缩进、空行选项与宽度/缩进校验，未说明长度超过行宽的单个单词无法在空格处断开时会按字符拆成多行；该行为只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
