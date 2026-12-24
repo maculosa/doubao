@@ -1,6 +1,14 @@
+## 2026-12-24 行过滤前后缀匹配互斥模式 README 补齐
+
+- 本轮思考：复核 `tools/line_filter.py` 的 `add_mutually_exclusive_group`（`--starts-with`、`--ends-with`）与 `tools/README.md` 后发现，既有行过滤小节分别给出前缀与后缀匹配示例，但未说明两个匹配模式互斥；源码将二者放入同一互斥组，同时传入时 argparse 报错退出，两者均不指定时按包含匹配。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
+- 改动：`tools/README.md` 文本行过滤小节选项行补充前后缀匹配互斥关系与缺省包含匹配；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `ebd77facdd165025e634cbbfd615a101338e630b`。
+- 运行方式：`python3 tools/line_filter.py --file tools/README.md --find "##" --starts-with`；`python3 tools/line_filter.py --file tools/README.md --find "##" --ends-with`；两个标志同时传入时 argparse 以退出码 2 报错退出。
+- 校验：本轮在本地克隆静态核对 `line_filter.py` 的互斥参数组定义与 `line_matches` 分支，并实测同时传入两个标志被 argparse 拒绝；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-24 Base64 解码 --file 用法与空白字符拒绝边界 README 补齐
 
-- 本轮思考：复核 `tools/base64_codec.py` 的 `encode`、`decode` 子命令与 `tools/README.md` 后发现，既有文件输入示例只展示 `encode --file`，未说明 `decode` 同样支持 `--file` 读取本地 Base64 文本文件；边界说明也未记录解码经严格校验、输入中的空格与换行等空白字符会被拒绝。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
+- 本轮思考：复核 `tools/base64_codec.py` 的 `encode`、`decode` 子命令与 `tools/README.md` 后发现，既有文件输入示例只展示 `encode --file`，未说明 `decode` 同样支持 `--file` 读取本地 Base64 文本文件；边界说明也未记录解码经严格校验，输入中的空格与换行等空白字符会被拒绝。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
 - 改动：`tools/README.md` Base64 小节补充解码文件输入示例，并在边界说明中补充空白字符拒绝；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `53467d8756f1111a72387cf18e2dd13e0d42e333`，变更记录随本轮提交追加。
 - 运行方式：`python3 tools/base64_codec.py decode --file encoded.b64`；`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`；解码输入中的空格、换行等空白字符按非法 Base64 报错并以退出码 1 结束。
 - 校验：本轮在本地克隆静态核对 `base64_codec.py` 的 `decode_parser` `--file` 参数与 `b64decode(..., validate=True)` 严格校验分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
@@ -24,7 +32,7 @@
 
 ## 2026-12-23 表格行筛选文本比较运算符 README 补齐
 
-- 本轮思考：复核 `tools/table_row_filter.py` 的 `TEXT_OPERATORS`、`NUMERIC_OPERATORS` 与 `tools/README.md` 后发现，既有行筛选小节只列出数值比较运算符 `gt`、`gte`、`lt`、`lte`，未说明源码同时支持的文本比较运算符 `equals`、`contains`、`starts-with`、`ends-with`；桌面端工具定义的比较方式选项与命令行一致，使用者只能从源码推断文本分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
+- 本轮思考：复核 `tools/table_row_filter.py` 的 `TEXT_OPERATORS`、`NUMERIC_OPERATORS` 与 `tools/README.md` 后发现，既有行过滤小节只列出数值比较运算符 `gt`、`gte`、`lt`、`lte`，未说明源码同时支持的文本比较运算符 `equals`、`contains`、`starts-with`、`ends-with`；桌面端工具定义的比较方式选项与命令行一致，使用者只能从源码推断文本分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
 - 改动：`tools/README.md` 表格行筛选小节选项行补充文本比较运算符；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `33264df94b06f6d4bfd7618b1b54c7c3d6da112d`。
 - 运行方式：`python3 tools/table_row_filter.py --file tools/sample.csv --header --column name --operator equals --value Bob`；`python3 tools/table_row_filter.py --file tools/sample.csv --header --column age --operator gte --value 25`；文本运算符按字符串比较，数值运算符按 Decimal 比较。
 - 校验：本轮在本地克隆静态核对 `table_row_filter.py` 的运算符集合与 `matches` 分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
