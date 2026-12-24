@@ -1,3 +1,11 @@
+## 2026-12-24 进制转换基数别名 README 补齐
+
+- 本轮思考：复核 `tools/number_base_converter.py` 的 `BASE_ALIASES` 与 `tools/README.md` 后发现，既有边界说明只写“及其别名”，未列出脚本实际接受的短别名；源码将 `bin`、`oct`、`dec`、`hex` 分别映射到二进制、八进制、十进制、十六进制，使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐别名名称。
+- 改动：`tools/README.md` 进制转换小节边界说明补充别名 `bin`、`oct`、`dec`、`hex`；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `337efcb732e091bf47d74259dcc8df6dc312c055`。
+- 运行方式：`python3 tools/number_base_converter.py 1010 --from bin --to dec`；`python3 tools/number_base_converter.py ff --from hex --to oct`；短别名与全称等价，比较时忽略大小写。
+- 校验：本地克隆静态核对 `BASE_ALIASES` 映射并实测短别名被接受；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-24 行过滤前后缀匹配互斥模式 README 补齐
 
 - 本轮思考：复核 `tools/line_filter.py` 的 `add_mutually_exclusive_group`（`--starts-with`、`--ends-with`）与 `tools/README.md` 后发现，既有行过滤小节分别给出前缀与后缀匹配示例，但未说明两个匹配模式互斥；源码将二者放入同一互斥组，同时传入时 argparse 报错退出，两者均不指定时按包含匹配。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
