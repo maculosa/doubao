@@ -1,3 +1,11 @@
+## 2026-12-25 颜色与时间戳工具退出码边界 README 补齐
+
+- 本轮思考：复核 `tools/color_converter.py`、`tools/timestamp_converter.py` 的 argparse 类型校验分支与运行时错误分支后发现，颜色小节既有 README 将格式错误统一记为退出码 1，但通道值不是数字时由 argparse 类型校验报错、退出码为 2；时间戳小节对非数字时间戳与非法日期格式只写非零退出码，未区分同样由 argparse 报错的退出码 2。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐退出码区分。
+- 改动：`tools/README.md` 颜色转换、Unix 时间戳转换两个小节边界说明拆分 argparse 校验失败退出码 2 与运行时错误退出码 1；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `a394302777319318edb297ded9b89b2213d3a876`。
+- 运行方式：`python3 tools/color_converter.py rgb --r abc --g 58 --b 237`（非数字通道退出码 2）；`python3 tools/color_converter.py rgb --r 300 --g 58 --b 237`（通道越界退出码 1）；`python3 tools/timestamp_converter.py from-time abc`（非数字时间戳退出码 2）；`python3 tools/timestamp_converter.py to-time 2026-13-01`（非法日期退出码 2）。
+- 校验：本地克隆与 `origin/main` 一致；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 参数校验退出码与姓名分隔方式 README 补齐
 
 - 本轮思考：复核 `amount-splitter.py`、`percent_calculator.py`、`number_inspector.py`、`date_calculator.py` 的 argparse 校验分支与运行时错误分支后发现，既有 README 统一写作“非零退出码”，未区分 argparse 类型或校验失败的退出码 2，以及日期年龄反向等运行时错误的退出码 1；账单分摊 `--names` 也未说明命令行按空格接收多个姓名、逗号保持为整体。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐文档说明。
