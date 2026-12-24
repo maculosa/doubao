@@ -1,3 +1,11 @@
+## 2026-12-24 Base64 解码 --file 用法与空白字符拒绝边界 README 补齐
+
+- 本轮思考：复核 `tools/base64_codec.py` 的 `encode`、`decode` 子命令与 `tools/README.md` 后发现，既有文件输入示例只展示 `encode --file`，未说明 `decode` 同样支持 `--file` 读取本地 Base64 文本文件；边界说明也未记录解码经严格校验、输入中的空格与换行等空白字符会被拒绝。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
+- 改动：`tools/README.md` Base64 小节补充解码文件输入示例，并在边界说明中补充空白字符拒绝；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `53467d8756f1111a72387cf18e2dd13e0d42e333`，变更记录随本轮提交追加。
+- 运行方式：`python3 tools/base64_codec.py decode --file encoded.b64`；`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`；解码输入中的空格、换行等空白字符按非法 Base64 报错并以退出码 1 结束。
+- 校验：本轮在本地克隆静态核对 `base64_codec.py` 的 `decode_parser` `--file` 参数与 `b64decode(..., validate=True)` 严格校验分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-24 JSON 格式化 --sort-keys 适用范围 README 补齐
 
 - 本轮思考：复核 `tools/json_formatter.py` 的 `format`、`minify`、`validate` 子命令与 `tools/README.md` 后发现，既有示例使用 `--sort-keys`，但 README 未说明该选项开启后按对象键名排序输出，且仅 `format` 与 `minify` 支持；`validate` 只校验合法性，不输出排序后的 JSON。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
