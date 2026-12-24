@@ -1,3 +1,11 @@
+## 2026-12-25 文本与文件输入同时提供时文件优先边界 README 补齐
+
+- 本轮思考：复核各文本、编码与表格 CLI 的 `read_text` / `read_source` 分支后发现，既有 README 只记录缺失输入与文件不可读时的退出码，未说明命令行文本与 `--file` 同时提供时的取值顺序；多数脚本先判 `args.file`，文件内容优先、命令行文本被忽略。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该优先级说明；`text_stats.py` 两者同时提供时仍由 argparse 报错退出码 2，`choice_picker.py` 为候选项合并而非文件优先，两者保持原有说明未改动。
+- 改动：`tools/README.md` 词频统计、Base64、JSON 格式化、大小写转换、文本反转、文本重复、行去重、URL 编解码、HTML 转义、行排序、行换行、行编号、字面量替换、行过滤、空白规范化、表格列提取、表格行筛选、数值汇总、字符信息、行合并、行拆分、行数统计等小节补充“同时提供两者时以 `--file` 内容为准，`--text`（或命令行文本）被忽略”；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `bc9b8c12c14ba549d4bd320413d3ef227a0426d1`。
+- 运行方式：`python3 tools/word_frequency.py "CLI_ONLY" --file tools/sample.csv`（按文件内容统计，命令行文本被忽略）；`python3 tools/base64_codec.py encode "CLI_ONLY" --file tools/sample.csv`；`python3 tools/line_dedupe.py --text "CLI_ONLY" --file tools/sample.csv`。
+- 校验：本地克隆与 `origin/main` 一致；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 文本统计工具输入校验退出码边界 README 补齐
 
 - 本轮思考：复核 `tools/text_stats.py` 的 `parse_args` 与文件读取分支后发现，既有 README 将输入方式冲突记为“由 argparse 报错退出”，未区分退出码 2；缺失输入（既无位置参数文本也无 `--file`）同样走 `parser.error`、退出码 2，而文件不存在或不可读为运行时错误、退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐退出码区分。
