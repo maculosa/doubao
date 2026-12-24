@@ -1,3 +1,11 @@
+## 2026-12-24 文本行换行超长单词字符拆分 README 补齐
+
+- 本轮思考：复核 `tools/line_wrap.py` 的 `wrap_line`、`split_long_word` 与 `tools/README.md` 后发现，既有换行小节记录了宽度、缩进、空行选项与宽度/缩进校验，未说明长度超过行宽的单个单词无法在空格处断开时会按字符拆成多行；该行为只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
+- 改动：`tools/README.md` 文本行换行小节边界说明补充超长单词按字符拆分多行的行为；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `d872fa912ff57203336bf37f921295056cb98f92`。
+- 运行方式：`python3 tools/line_wrap.py --text "abcdefghijklmnopqrstuvwxyz" --width 8`；超长单词在扣除缩进后的行宽内按字符分段输出。
+- 校验：本地克隆静态核对 `split_long_word` 分段逻辑并实测超长单词按字符换行；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-24 路线图标注大小写重复脚本待确认范围
 
 - 本轮思考：复核 `docs/roadmap.md` 阶段四待办与 `tools/text_case.py`、`tools/text_case_convert.py` 后确认，两个脚本的大小写转换逻辑等价，差异仅在模块文档字符串与 argparse 帮助文案；路线图原有条目只写“重复内容”，未标出具体候选，也未明确自动轮次不能执行删除或合并。本轮仅补充人工确认范围说明，不改动源码、测试或页面。
