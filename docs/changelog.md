@@ -1,3 +1,11 @@
+## 2026-12-24 路线图标注大小写重复脚本待确认范围
+
+- 本轮思考：复核 `docs/roadmap.md` 阶段四待办与 `tools/text_case.py`、`tools/text_case_convert.py` 后确认，两个脚本的大小写转换逻辑等价，差异仅在模块文档字符串与 argparse 帮助文案；路线图原有条目只写“重复内容”，未标出具体候选，也未明确自动轮次不能执行删除或合并。本轮仅补充人工确认范围说明，不改动源码、测试或页面。
+- 改动：`docs/roadmap.md` 阶段四待办项补充重复候选文件名、等价依据与“自动轮次不执行删除或合并”的边界；脚本源码、桌面逻辑、测试、页面与其他文档未改动；路线图提交 `f0eddc14f4c7dd51a34787a05bbf79b30158d48e`。
+- 运行方式：本地使用 `diff -u tools/text_case.py tools/text_case_convert.py` 复核差异；两个脚本的 `transform`、输入读取与参数分支保持一致。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善路线图文档说明，不删除文件，不合并重复脚本，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-24 进制转换基数别名 README 补齐
 
 - 本轮思考：复核 `tools/number_base_converter.py` 的 `BASE_ALIASES` 与 `tools/README.md` 后发现，既有边界说明只写“及其别名”，未列出脚本实际接受的短别名；源码将 `bin`、`oct`、`dec`、`hex` 分别映射到二进制、八进制、十进制、十六进制，使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐别名名称。
