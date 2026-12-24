@@ -1,3 +1,11 @@
+## 2026-12-25 汇总、日期、摘要与文本统计工具退出码边界 README 补齐
+
+- 本轮思考：复核 `tools/dev_summary.py`、`tools/date_calculator.py`、`tools/hash_digest.py`、`tools/text_count.py` 的 argparse 校验分支与运行时错误分支后发现，既有 README 对 `--limit` 非整数与小于 1 未区分退出码，日期偏移超出 `datetime` 可表示范围、摘要工具缺少子命令或位置参数的退出码未记录，行数统计依赖行把文件读取失败笼统写作非零退出码。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐退出码区分。
+- 改动：`tools/README.md` 开发记录汇总、日期计算、摘要计算、文本行统计四个小节边界与依赖说明补齐退出码 2（argparse 校验失败）与退出码 1（运行时错误）口径；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `013c44052d6ed3c9eee596b769a84043ffda6346`。
+- 运行方式：`python3 tools/dev_summary.py --limit abc`（非整数退出码 2）；`python3 tools/dev_summary.py --limit 0`（小于 1 退出码 1）；`python3 tools/hash_digest.py text`（缺少位置参数退出码 2）；`python3 tools/date_calculator.py add 2026-12-10 -999999999`（偏移超范围退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 文本与文件输入同时提供时文件优先边界 README 补齐
 
 - 本轮思考：复核各文本、编码与表格 CLI 的 `read_text` / `read_source` 分支后发现，既有 README 只记录缺失输入与文件不可读时的退出码，未说明命令行文本与 `--file` 同时提供时的取值顺序；多数脚本先判 `args.file`，文件内容优先、命令行文本被忽略。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该优先级说明；`text_stats.py` 两者同时提供时仍由 argparse 报错退出码 2，`choice_picker.py` 为候选项合并而非文件优先，两者保持原有说明未改动。
