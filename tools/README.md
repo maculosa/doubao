@@ -132,8 +132,8 @@
 - 文件：`base64_codec.py`
 - 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
 - 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
-- 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
+- 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`；解码文件：`python3 tools/base64_codec.py decode --file encoded.b64`
+- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错；解码按标准字母表与末尾 `=` 填充严格校验，输入中的空格、换行等空白字符会被拒绝；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 颜色转换命令行工具
