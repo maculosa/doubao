@@ -1,3 +1,11 @@
+## 2026-12-25 文本统计工具输入校验退出码边界 README 补齐
+
+- 本轮思考：复核 `tools/text_stats.py` 的 `parse_args` 与文件读取分支后发现，既有 README 将输入方式冲突记为“由 argparse 报错退出”，未区分退出码 2；缺失输入（既无位置参数文本也无 `--file`）同样走 `parser.error`、退出码 2，而文件不存在或不可读为运行时错误、退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐退出码区分。
+- 改动：`tools/README.md` 文本统计小节边界说明拆分 argparse 校验失败退出码 2 与文件读取运行时错误退出码 1；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `4a94af39af05b04fac4306102923550fc4e023c3`。
+- 运行方式：`python3 tools/text_stats.py`（缺失输入退出码 2）；`python3 tools/text_stats.py --text "a" --file tools/README.md`（输入冲突退出码 2）；`python3 tools/text_stats.py --file no-such-file.md`（文件不可读退出码 1）。
+- 校验：本地克隆与 `origin/main` 一致；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 颜色与时间戳工具退出码边界 README 补齐
 
 - 本轮思考：复核 `tools/color_converter.py`、`tools/timestamp_converter.py` 的 argparse 类型校验分支与运行时错误分支后发现，颜色小节既有 README 将格式错误统一记为退出码 1，但通道值不是数字时由 argparse 类型校验报错、退出码为 2；时间戳小节对非数字时间戳与非法日期格式只写非零退出码，未区分同样由 argparse 报错的退出码 2。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐退出码区分。
