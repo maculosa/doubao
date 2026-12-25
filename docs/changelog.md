@@ -1,3 +1,11 @@
+## 2026-12-26 检查与清理脚本退出码 README 口径补齐
+
+- 本轮思考：复核 `tools/check_tools.py` 与 `tools/cleanup_report.py` 的 main 分支后确认，既有 README 只记录检查与报告内容以及 `--root` 参数，未写明退出码；源码中两脚本全部通过时返回退出码 0，存在校验错误或失效本地链接时错误信息输出到标准错误并返回退出码 1；清理报告未被入口文档引用的候选文件仅作为人工复核候选列出，不影响退出码。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
+- 改动：`tools/README.md` 工具一致性检查小节补充检查通过退出码 0、校验失败退出码 1 的边界说明；清理报告小节补充失效链接退出码 1、无失效链接退出码 0 及候选列出不影响退出码；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `dbab00c9834f092e7f78c711c1a83cf3de56b258`。
+- 运行方式：`python3 tools/check_tools.py`（全部检查通过退出码 0）；`python3 tools/cleanup_report.py`（无失效链接退出码 0）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 枚举选项非法取值退出码 2 README 口径补齐
 
 - 本轮思考：复核 10 个 argparse `choices=` 参数（`hash_digest.py --algorithm`、`json_formatter.py --indent`、`word_frequency.py --sort`、`timestamp_converter.py --unit`、`number_stats.py --delimiter`、`table_columns.py --delimiter`、`table_row_filter.py --operator` 与 `--delimiter`、`text_join.py --separator-name`、`text_split.py --separator-name`）后实测确认，非法枚举取值均由 argparse 打印 invalid choice 并以退出码 2 结束；既有 README 只记录缺子命令、必需参数、整数类型校验失败退出码 2 与运行时越界退出码 1，未覆盖枚举取值校验分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
