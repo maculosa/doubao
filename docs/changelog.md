@@ -1,3 +1,11 @@
+## 2026-12-26 枚举选项非法取值退出码 2 README 口径补齐
+
+- 本轮思考：复核 10 个 argparse `choices=` 参数（`hash_digest.py --algorithm`、`json_formatter.py --indent`、`word_frequency.py --sort`、`timestamp_converter.py --unit`、`number_stats.py --delimiter`、`table_columns.py --delimiter`、`table_row_filter.py --operator` 与 `--delimiter`、`text_join.py --separator-name`、`text_split.py --separator-name`）后实测确认，非法枚举取值均由 argparse 打印 invalid choice 并以退出码 2 结束；既有 README 只记录缺子命令、必需参数、整数类型校验失败退出码 2 与运行时越界退出码 1，未覆盖枚举取值校验分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
+- 改动：`tools/README.md` 摘要计算、词频统计、JSON 格式化、时间戳转换、数值汇总、表格列提取、表格行筛选、文本行合并、文本拆分九个小节边界说明补充枚举非法值退出码 2；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `4cd1adb32152b4f2a2da7503f2df360d8d80b959`。
+- 运行方式：`python3 tools/hash_digest.py file tools/README.md --algorithm sha512`（非法枚举退出码 2）；`python3 tools/word_frequency.py "a b" --sort size`（非法枚举退出码 2）；`python3 tools/number_stats.py --text "1;2" --delimiter colon`（非法枚举退出码 2）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 六个整数选项非整数退出码 2 README 口径补齐
 
 - 本轮思考：复核剩余 `type=int` 参数后实测确认，既有 README 边界说明只记录取值越界退出码 1，未区分非整数输入由 argparse 报错退出码 2。本轮覆盖 `amount-splitter.py` 的 `--people`、`choice_picker.py` 的 `--count` 与 `--seed`、`uuid_generator.py` 的 `--count`、`text_repeat.py` 的 `--count`、`json_formatter.py` 的 `--indent`、`text_replace.py` 的 `--max`；源码中非整数走 argparse 退出码 2，取值越界、空查找内容等运行时错误走退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
