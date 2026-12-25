@@ -1,3 +1,11 @@
+## 2026-12-26 换行与编号工具空输入措辞 README 修正
+
+- 本轮思考：复核 `tools/line_wrap.py` 的 `wrap_text`/`wrap_line` 与 `tools/line_number.py` 的 `number_lines` 后发现，既有 README 换行小节把空输入输出误称为“编号行”（换行工具并无编号概念），且两处空输入子句把 `--keep-empty`/`--skip-empty` 作为前提；源码中换行工具即使开启 `--keep-empty`，空行也不产生换行内容，编号工具开启 `--skip-empty` 且全部为空行时同样无输出，两种情形退出码均为 0。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正措辞。
+- 改动：`tools/README.md` 文本行换行小节空输入子句改为“换行输出为空”并去掉 `--keep-empty` 前提；文本行编号小节空输入子句补充 `--skip-empty` 全部为空行时同样无输出；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `aaf619b98c910350786dfb287c5b49f3e52d571e`。
+- 运行方式：`python3 tools/line_wrap.py --text "" --width 10`（空输入无换行内容，退出码 0）；`python3 tools/line_number.py --text ""`（空输入无编号行，退出码 0）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 行级与拆分统计工具空输入零输出退出码 0 README 补齐
 
 - 本轮思考：复核 `tools/line_dedupe.py`、`tools/line_sort.py`、`tools/line_filter.py`、`tools/text_normalize.py`、`tools/text_join.py`、`tools/text_split.py`、`tools/text_count.py` 的输入读取与过滤分支后实测确认：空字符串或仅含空行（空条目）输入在未开启 `--keep-empty` 时输出为空、退出码仍为 0；`text_count.py` 空输入仍输出三项零值统计、退出码 0。既有 README 边界说明只记录缺失输入退出码 1，未记录该空输入行为，本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
