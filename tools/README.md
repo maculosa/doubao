@@ -17,7 +17,7 @@
 - 文件：`amount-splitter.py`
 - 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
 - 可选参数：`--tip` 表示小费或服务费（缺省为 `0`），`--names` 按顺序指定分摊人员，多个姓名以空格分隔（逗号不会被拆分）。
-- 边界说明：账单总额与小费不能为负数，分摊人数至少为 1；`--people` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；未提供姓名时自动按“成员 1”“成员 2”……顺序命名；`--names` 提供时数量须与人数一致；总额加小费后先按分取整，每人份额四舍五入到分，分摊尾差由最后一位成员承担；负数总额、负数小费、人数不足或姓名数量不符由 `parser.error` 以退出码 2 结束，其余运行错误以非零退出码结束。
+- 边界说明：账单总额与小费不能为负数，分摊人数至少为 1；`--people` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；未提供姓名时自动按“成员 1”“成员 2”……顺序命名；`--names` 提供时数量须与人数一致；总额加小费后先按分取整，每人份额四舍五入到分，分摊尾差由最后一位成员承担；负数总额、负数小费、人数不足或姓名数量不符由 `parser.error` 以退出码 2 结束；`--total`、`--tip` 无法解析为 Decimal 时属于运行时错误，以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 进制转换命令行工具
@@ -44,7 +44,7 @@
 - 计算百分比：`python3 tools/percent_calculator.py of --number 240 --percent 15`
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
-- 边界说明：输入须为可解析的十进制数字；计算变化率时旧值不能为 0，计算占比时整体数值不能为 0；argparse 校验失败（无效数字、旧值为 0、整体为 0）以退出码 2 结束，其余运行错误以非零退出码结束；展示的数值与结果均按 ROUND_HALF_UP 四舍五入保留两位小数。
+- 边界说明：输入须为可解析的十进制数字；计算变化率时旧值不能为 0，计算占比时整体数值不能为 0；无效数字、旧值为 0、整体为 0 均经 `argparse.ArgumentTypeError` 后由 `parser.error` 以退出码 2 结束；展示的数值与结果均按 ROUND_HALF_UP 四舍五入保留两位小数。
 - 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
 
 ## 整数分析命令行工具
@@ -53,7 +53,7 @@
 - 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
-- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`inspect`、`gcd`、`lcm` 的输入均须为大于 0 的整数；非整数或非正数由 argparse 类型校验报错，以退出码 2 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`inspect`、`gcd`、`lcm` 的位置参数均须为大于 0 的整数；非整数（无法解析为整数）与非正数（小于或等于 0）都经 `argparse.ArgumentTypeError` 由 argparse 报错，以退出码 2 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
 
 ## 工具一致性检查命令行工具
@@ -88,7 +88,7 @@
 - 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
 - 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`；`--today` 留空时默认使用系统当天日期。
 - 日期差输出：除相差天数外，相差天数满 7 天及以上时额外输出一行“约 X 周 Y 天”的整周余数说明；不足整周时只输出相差天数。
-- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；日期必须为 `YYYY-MM-DD` 格式；日期格式错误或偏移天数非整数由 argparse 报错，以退出码 2 结束；生日晚于参考日期、日期偏移结果超出 `datetime` 可表示范围为运行时错误，以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；日期必须为 `YYYY-MM-DD` 格式；日期格式错误、偏移天数非整数由 `argparse.ArgumentTypeError` 经 argparse 报错，以退出码 2 结束；生日晚于参考日期、日期偏移结果超出 `datetime` 可表示范围（`OverflowError`）为运行时错误，以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
 
 ## 随机选择命令行工具
