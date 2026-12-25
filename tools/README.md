@@ -17,7 +17,7 @@
 - 文件：`amount-splitter.py`
 - 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`
 - 可选参数：`--tip` 表示小费或服务费（缺省为 `0`），`--names` 按顺序指定分摊人员，多个姓名以空格分隔（逗号不会被拆分）。
-- 边界说明：账单总额与小费不能为负数，分摊人数至少为 1；`--names` 提供时数量须与人数一致；未提供姓名时自动按“成员 1”“成员 2”……顺序命名；总额加小费后先按分取整，每人份额四舍五入到分，分摊尾差由最后一位成员承担；argparse 校验失败（负数、人数不足、姓名数量不符）以退出码 2 结束，其余运行错误以非零退出码结束。
+- 边界说明：账单总额与小费不能为负数，分摊人数至少为 1；`--people` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；未提供姓名时自动按“成员 1”“成员 2”……顺序命名；`--names` 提供时数量须与人数一致；总额加小费后先按分取整，每人份额四舍五入到分，分摊尾差由最后一位成员承担；负数总额、负数小费、人数不足或姓名数量不符由 `parser.error` 以退出码 2 结束，其余运行错误以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 进制转换命令行工具
@@ -98,7 +98,7 @@
 - 打乱顺序：`python3 tools/choice_picker.py shuffle --items 早饭,午饭,晚饭 --seed 42`
 - 文件候选项：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；每行一个候选项，去除首尾空白，空白行被忽略。
 - 候选项拆分：`--items` 仅按英文逗号拆分，去除首尾空白并忽略空项；候选项字符串内的换行符不会按行拆分（桌面端优先按换行拆分，两侧规则不同）；`--items` 与 `--file` 同时提供时候选项合并，文件候选项在前、命令行候选项在后。
-- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`sample` 子命令缺少必需的 `--count` 时同样以退出码 2 结束；未提供 `--items` 也未提供 `--file`，或两者解析后均无有效候选项时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`sample` 子命令的 `--count` 须大于 0 且不能超过候选项数量，越界时输出错误信息并以退出码 1 结束；`--seed` 接受整数种子，填写后同一候选项集合与同一子命令的结果可复现，留空时使用系统随机源；种子不是整数时由 argparse 报错并以退出码 2 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`sample` 子命令缺少必需的 `--count` 时同样以退出码 2 结束；未提供 `--items` 也未提供 `--file`，或两者解析后均无有效候选项时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`sample` 子命令的 `--count` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；`--count` 须大于 0 且不能超过候选项数量，越界时输出错误信息并以退出码 1 结束；`--seed` 接受整数种子，填写后同一候选项集合与同一子命令的结果可复现，留空时使用系统随机源；种子不是整数时由 argparse 报错并以退出码 2 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
 
 ## 摘要计算命令行工具
@@ -115,7 +115,7 @@
 - 文件：`uuid_generator.py`
 - 生成普通 UUID：`python3 tools/uuid_generator.py --count 3`
 - 大写并去掉连字符：`python3 tools/uuid_generator.py --count 2 --uppercase --no-hyphens`
-- 边界说明：默认输出小写带连字符的 UUID v4；`--uppercase` 转为大写，`--no-hyphens` 移除连字符输出 32 位十六进制字符串；`--count` 缺省为 `1`，取值范围为 1 到 100；超出范围时输出错误信息并以退出码 1 结束。
+- 边界说明：默认输出小写带连字符的 UUID v4；`--uppercase` 转为大写，`--no-hyphens` 移除连字符输出 32 位十六进制字符串；`--count` 缺省为 `1`，为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；取值范围为 1 到 100，超出范围时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `uuid`；随机标识在本地生成，不发起网络请求。
 
 ## 词频统计命令行工具
@@ -183,7 +183,7 @@
 - 文件：`text_repeat.py`
 - 重复整段文本：`python3 tools/text_repeat.py text --text "ab" --count 3`
 - 逐行重复：`python3 tools/text_repeat.py lines --file tools/README.md --count 2`
-- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--count` 重复次数须大于 0，越界时输出错误信息并以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--count` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；重复次数须大于 0，取值越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## JSON 格式化命令行工具
@@ -192,7 +192,7 @@
 - 格式化输出：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`
 - 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
 - 校验合法性：`python3 tools/json_formatter.py validate --text '{"a":1}'`
-- 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`。
+- 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`；`--indent` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束。
 - 选项：`--sort-keys` 开启后按对象键名排序输出，`format` 与 `minify` 子命令均支持；`validate` 仅校验合法性，不输出排序后的 JSON。
 - 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；JSON 文本存在语法解析错误时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
@@ -269,7 +269,7 @@
 - 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
 - 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
 - 选项：`--replace` 指定替换文本（缺省为空字符串，即删除匹配片段），`--ignore-case` 忽略大小写，`--max` 限制最大替换次数（缺省 `0`，表示替换全部匹配）；查找内容与替换文本均按字面量处理，特殊字符以及替换文本中的 `$` 不会作为正则语法或反向引用解析。
-- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--find` 查找内容不能为空，`--max` 不能小于 0（0 表示替换全部匹配），参数不合法时以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--find` 查找内容不能为空；`--max` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；`--max` 不能小于 0（0 表示替换全部匹配），取值越界或查找内容为空时以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行过滤命令行工具
