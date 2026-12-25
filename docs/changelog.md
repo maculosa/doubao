@@ -1,3 +1,11 @@
+## 2026-12-25 行级与拆分统计工具空输入零输出退出码 0 README 补齐
+
+- 本轮思考：复核 `tools/line_dedupe.py`、`tools/line_sort.py`、`tools/line_filter.py`、`tools/text_normalize.py`、`tools/text_join.py`、`tools/text_split.py`、`tools/text_count.py` 的输入读取与过滤分支后实测确认：空字符串或仅含空行（空条目）输入在未开启 `--keep-empty` 时输出为空、退出码仍为 0；`text_count.py` 空输入仍输出三项零值统计、退出码 0。既有 README 边界说明只记录缺失输入退出码 1，未记录该空输入行为，本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
+- 改动：`tools/README.md` 行去重、行排序、行过滤、空白规范化、行合并、文本拆分、行统计七个小节边界说明补充空输入零输出与退出码 0 口径；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `bde6efe76bd6093aa47d416222836047186a2429`。
+- 运行方式：`python3 tools/line_dedupe.py --text ""`（空输入无输出，退出码 0）；`python3 tools/text_split.py --text ""`（空拆分结果，退出码 0）；`python3 tools/text_count.py --text ""`（输出三项零值统计，退出码 0）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 恢复 tools/README.md 全部工具小节文档
 
 - 本轮思考：复核 `docs/roadmap.md` 后确认阶段四唯一待办“清理重复内容与未使用文件”标注为人工确认后执行，自动轮次不做删除或合并；远端 `tools/README.md` 自基线恢复后仅剩 5 个小节，其余 33 个 CLI 工具的命令行说明缺失，与 `tools/` 目录下脚本和 `web/index.html` 入口链接不对应。本轮从本地完整历史副本恢复 README 全部小节，参数、子命令与退出码口径以对应脚本源码为准复核；未改动任何脚本源码、桌面逻辑、测试与页面。
