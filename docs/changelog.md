@@ -1,3 +1,11 @@
+## 2026-12-26 行过滤与表格工具必需选项 README 选项行补齐
+
+- 本轮思考：复核 `tools/line_filter.py`、`tools/table_columns.py`、`tools/table_row_filter.py` 的 argparse `required=True` 参数后发现，既有 README 选项行只列出开关类选项，必需的 `--find`、`--columns`、`--column`、`--operator`、`--value` 仅出现在示例或边界说明中；使用者从选项行无法看出这些参数必填。本轮在不改动脚本业务逻辑、参数与输出文案的前提下，把必需选项补入对应选项行。
+- 改动：`tools/README.md` 文本行过滤小节选项行补入 `--find`；表格列提取小节补入 `--columns`；表格行筛选小节补入 `--column`、`--operator`、`--value`；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `433893f8943d959362372d6b47b81eadaa27aba6`。
+- 运行方式：`python3 tools/line_filter.py --file tools/sample.csv --find Alice`；`python3 tools/table_columns.py --file tools/sample.csv --header --columns name,age`；`python3 tools/table_row_filter.py --file tools/sample.csv --header --column age --operator gte --value 25`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 换行与编号工具空输入措辞 README 修正
 
 - 本轮思考：复核 `tools/line_wrap.py` 的 `wrap_text`/`wrap_line` 与 `tools/line_number.py` 的 `number_lines` 后发现，既有 README 换行小节把空输入输出误称为“编号行”（换行工具并无编号概念），且两处空输入子句把 `--keep-empty`/`--skip-empty` 作为前提；源码中换行工具即使开启 `--keep-empty`，空行也不产生换行内容，编号工具开启 `--skip-empty` 且全部为空行时同样无输出，两种情形退出码均为 0。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正措辞。
