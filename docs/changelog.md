@@ -1,3 +1,11 @@
+## 2026-12-26 六个整数选项非整数退出码 2 README 口径补齐
+
+- 本轮思考：复核剩余 `type=int` 参数后实测确认，既有 README 边界说明只记录取值越界退出码 1，未区分非整数输入由 argparse 报错退出码 2。本轮覆盖 `amount-splitter.py` 的 `--people`、`choice_picker.py` 的 `--count` 与 `--seed`、`uuid_generator.py` 的 `--count`、`text_repeat.py` 的 `--count`、`json_formatter.py` 的 `--indent`、`text_replace.py` 的 `--max`；源码中非整数走 argparse 退出码 2，取值越界、空查找内容等运行时错误走退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
+- 改动：`tools/README.md` 账单分摊、随机选择、UUID 生成、文本重复、JSON 格式化、字面量替换六个小节边界说明拆分整数类型校验退出码 2 与运行时越界退出码 1；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `5691d21d253da87a053e1456b274eb8a87850539`。
+- 运行方式：`python3 tools/amount-splitter.py --total 10 --people abc`（非整数退出码 2）；`python3 tools/choice_picker.py sample --items 一,二 --count abc`（非整数退出码 2）；`python3 tools/uuid_generator.py --count 0`（越界退出码 1）；`python3 tools/text_repeat.py text --text ab --count abc`（非整数退出码 2）；`python3 tools/json_formatter.py format --text '{"a":1}' --indent abc`（非整数退出码 2）；`python3 tools/text_replace.py --text a --find x --max -1`（越界退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 词频统计整数选项退出码 2 README 口径补齐
 
 - 本轮思考：复核 `tools/word_frequency.py` 的 argparse 定义与运行时校验分支后发现，既有 README 只记录 `--top`、`--min-length` 取值越界退出码 1，未区分两者为 `type=int`、非整数输入由 argparse 报错退出码 2；源码中 `--top` 小于 1、`--min-length` 小于 0 才进入运行时错误退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
