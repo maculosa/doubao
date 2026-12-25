@@ -1,3 +1,11 @@
+## 2026-12-25 text_count --trim 输出口径 README 说明修正
+
+- 本轮思考：复核 `tools/text_count.py` 的 `count_lines` 与 `tools/README.md` 后发现，既有选项说明称 `--trim` 会“输出去除首尾空白后的行”，但源码只返回 `total=`、`non_empty=`、`empty=` 三行统计键值，裁剪后的文本行并不回显；该表述与 CLI 实际输出不符。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正说明。
+- 改动：`tools/README.md` 文本行统计小节选项行改为说明 `--trim` 仅作用于空行判断、统计输出不回显裁剪后的文本行；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `c3022b1b4a1f0d420a41e8d6cf4c51d4774395f6`。
+- 运行方式：`python3 tools/text_count.py --text $'apple\n   \nbanana' --trim`；仅输出 total、non_empty、empty 三行统计键值。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 缺失子命令与必需参数退出码 2 README 补齐
 
 - 本轮思考：复核 18 个 CLI 脚本的 argparse 定义与 `tools/README.md` 边界说明后发现，既有说明对缺少子命令或缺少必需选项、位置参数的情形未记录退出码；实测这些缺失参数场景均由 argparse 报错并以退出码 2 结束，与运行时校验错误的退出码 1 属于不同分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
