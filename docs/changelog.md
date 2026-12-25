@@ -1,3 +1,11 @@
+## 2026-12-26 金额解析与参数校验退出码 README 口径细化
+
+- 本轮思考：复核 `tools/amount-splitter.py`、`tools/percent_calculator.py`、`tools/number_inspector.py`、`tools/date_calculator.py` 的参数校验分支并实测退出码后确认，既有 README 把 Decimal 解析失败、非正数等情形笼统归入“非零退出码”或“类型校验退出码 2”，未区分 argparse 类型错误（退出码 2）与运行时错误（退出码 1）。源码中 `percent_calculator.py`、`number_inspector.py`、`date_calculator.py` 的自定义类型校验器抛出 `argparse.ArgumentTypeError`，最终由 argparse 以退出码 2 结束；`amount-splitter.py` 的 `--total`、`--tip` 无法解析为 Decimal 时未经过 parser.error，属于运行时错误、退出码 1；日期偏移超出 `datetime` 范围抛出 `OverflowError`，同样为退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下细化说明。
+- 改动：`tools/README.md` 账单分摊、百分比计算、整数分析、日期计算四个小节边界说明区分 argparse 类型错误退出码 2 与运行时错误退出码 1；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `79883bd1578b7189008b44b00b4c9e3f1d5307a8`。
+- 运行方式：`python3 tools/amount-splitter.py --total abc --people 4`（Decimal 解析失败退出码 1）；`python3 tools/number_inspector.py gcd -5 18`（非正数退出码 2）；`python3 tools/date_calculator.py age 2027-01-01`（生日晚于参考日期退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 检查与清理脚本退出码 README 口径补齐
 
 - 本轮思考：复核 `tools/check_tools.py` 与 `tools/cleanup_report.py` 的 main 分支后确认，既有 README 只记录检查与报告内容以及 `--root` 参数，未写明退出码；源码中两脚本全部通过时返回退出码 0，存在校验错误或失效本地链接时错误信息输出到标准错误并返回退出码 1；清理报告未被入口文档引用的候选文件仅作为人工复核候选列出，不影响退出码。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
@@ -148,7 +156,7 @@ Alice,
 ## 2026-12-25 文本与文件输入同时提供时文件优先边界 README 补齐
 
 - 本轮思考：复核各文本、编码与表格 CLI 的 `read_text` / `read_source` 分支后发现，既有 README 只记录缺失输入与文件不可读时的退出码，未说明命令行文本与 `--file` 同时提供时的取值顺序；多数脚本先判 `args.file`，文件内容优先、命令行文本被忽略。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该优先级说明；`text_stats.py` 两者同时提供时仍由 argparse 报错退出码 2，`choice_picker.py` 为候选项合并而非文件优先，两者保持原有说明未改动。
-- 改动：`tools/README.md` 词频统计、Base64、JSON 格式化、大小写转换、文本反转、文本重复、行去重、URL 编解码、HTML 转义、行排序、行换行、行编号、字面量替换、行过滤、空白规范化、表格列提取、表格行筛选、数值汇总、字符信息、行合并、行拆分、行数统计等小节补充“同时提供两者时以 `--file` 内容为准，`--text`（或命令行文本）被忽略”；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `bc9b8c12c14ba549d4bd320413d3ef227a0426d1`。
+- 改动：`tools/README.md` 词频统计、Base64、JSON 格式化、大小写转换、文本反转、文本重复、行去重、URL 编解码、HTML 转义、行排序、行换行、行编号、字面量替换、行过滤、空白规范化、表格列提取、表格行筛选、数值汇总、字符信息、行合并、拆分与行数统计等小节补充“同时提供两者时以 `--file` 内容为准，`--text`（或命令行文本）被忽略”；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `bc9b8c12c14ba549d4bd320413d3ef227a0426d1`。
 - 运行方式：`python3 tools/word_frequency.py "CLI_ONLY" --file tools/sample.csv`（按文件内容统计，命令行文本被忽略）；`python3 tools/base64_codec.py encode "CLI_ONLY" --file tools/sample.csv`；`python3 tools/line_dedupe.py --text "CLI_ONLY" --file tools/sample.csv`。
 - 校验：本地克隆与 `origin/main` 一致；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
 - 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
