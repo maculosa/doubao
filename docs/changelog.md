@@ -1,3 +1,11 @@
+## 2026-12-25 行编号与换行工具整数校验及空输入输出口径 README 补齐
+
+- 本轮思考：复核 `tools/line_number.py`、`tools/line_wrap.py` 的 argparse 定义与运行时校验分支后发现，既有 README 只记录了越界运行时错误退出码 1，未区分 `--start`、`--width`（换行工具为 `--width`、`--indent`）由 argparse 整数类型校验失败时的退出码 2；同时未说明输入为空或仅含空行且未开启保留空行选项时不输出任何编号/换行内容、退出码仍为 0。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
+- 改动：`tools/README.md` 文本行编号、文本行换行两个小节边界说明补充整数类型校验退出码 2 与空输入零退出码行为；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `efc0a5b190806083fae9493f509dde1261d59832`。
+- 运行方式：`python3 tools/line_number.py --start abc`（非整数退出码 2）；`python3 tools/line_wrap.py --width abc`（非整数退出码 2）；`python3 tools/line_number.py --text ""`（空输入无输出，退出码 0）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 text_count --trim 输出口径 README 说明修正
 
 - 本轮思考：复核 `tools/text_count.py` 的 `count_lines` 与 `tools/README.md` 后发现，既有选项说明称 `--trim` 会“输出去除首尾空白后的行”，但源码只返回 `total=`、`non_empty=`、`empty=` 三行统计键值，裁剪后的文本行并不回显；该表述与 CLI 实际输出不符。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正说明。
