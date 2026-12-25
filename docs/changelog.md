@@ -1,3 +1,11 @@
+## 2026-12-25 行换行 --indent 参数类型口径 README 说明修正
+
+- 本轮思考：复核 `tools/line_wrap.py` 的 argparse 定义与运行时校验分支后发现，既有 README 将 `--width`、`--indent` 一并写作整数类型校验；源码中 `--width` 为 `type=int`，而 `--indent` 是普通字符串参数，不经过整数类型校验，只在缩进长度达到或超过行宽时进入运行时错误分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正该文档表述。
+- 改动：`tools/README.md` 文本行换行小节边界说明拆分 `--width` 整数类型校验与 `--indent` 字符串参数口径；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `ed11d598061213a813a287fe8a4c304ab7977fbf`。
+- 运行方式：`python3 tools/line_wrap.py --text abc --width abc`（宽度非整数退出码 2）；`python3 tools/line_wrap.py --text abc --width 2 --indent "  "`（缩进长度达到或超过行宽退出码 1）；`--indent` 可接受任意字符串，不做整数类型校验。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 随机选择候选项拆分与合并口径 README 补齐
 
 - 本轮思考：复核 `tools/choice_picker.py` 的 `load_items` 与 `tools/README.md` 后发现，既有说明只记录文件候选项按行读取、空白行忽略，未写明 `--items` 仅按英文逗号拆分、候选项字符串内的换行不按行拆分，也未说明 `--items` 与 `--file` 同时提供时候选项合并及先后顺序；桌面端 `readCandidates` 优先按换行拆分，两侧规则存在差异，README 需区分记录。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
@@ -18,7 +26,9 @@
 
 - 本轮思考：复核 `tools/text_count.py` 的 `count_lines` 与 `tools/README.md` 后发现，既有选项说明称 `--trim` 会“输出去除首尾空白后的行”，但源码只返回 `total=`、`non_empty=`、`empty=` 三行统计键值，裁剪后的文本行并不回显；该表述与 CLI 实际输出不符。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正说明。
 - 改动：`tools/README.md` 文本行统计小节选项行改为说明 `--trim` 仅作用于空行判断、统计输出不回显裁剪后的文本行；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `c3022b1b4a1f0d420a41e8d6cf4c51d4774395f6`。
-- 运行方式：`python3 tools/text_count.py --text $'apple\n   \nbanana' --trim`；仅输出 total、non_empty、empty 三行统计键值。
+- 运行方式：`python3 tools/text_count.py --text $'apple
+   
+banana' --trim`；仅输出 total、non_empty、empty 三行统计键值。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
 - 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
@@ -34,7 +44,9 @@
 
 - 本轮思考：复核 `tools/number_stats.py`、`tools/table_columns.py`、`tools/table_row_filter.py` 源码与 `tools/README.md` 后发现，既有 README 对 `space` 分隔符只写“空白”，未说明按任意连续空白（空格、制表符、换行等）切分、连续空白只计为一个分隔符；两个表格工具的 `--keep-empty` 缺省关闭口径只记录“输入表格为空时报错退出码 1”，未说明仅排除无单元格的空行、一行各单元格均为空时仍保留，以及选中列缺失单元格输出空字符串、尾随多余单元格不进入选中列。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
 - 改动：`tools/README.md` 数值汇总、表格列提取、表格行筛选三个小节补充分隔符语义与空单元格保留口径；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `6a28db7ccbd50872e5c516e6907ed8f274eff499`。
-- 运行方式：`python3 tools/number_stats.py --text "1  2\t3" --delimiter space`（连续空白解析为 3 个数值）；`python3 tools/table_columns.py --text "name,age\nAlice,\n,Bob" --columns 1,2`（全空单元格行保留、缺失单元格输出空字符串）。
+- 运行方式：`python3 tools/number_stats.py --text "1  2	3" --delimiter space`（连续空白解析为 3 个数值）；`python3 tools/table_columns.py --text "name,age
+Alice,
+,Bob" --columns 1,2`（全空单元格行保留、缺失单元格输出空字符串）。
 - 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
 - 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
