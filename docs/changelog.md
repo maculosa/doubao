@@ -1,3 +1,10 @@
+## 2026-12-25 恢复被占位文本覆盖的 tools/README.md 正式内容
+
+- 本轮思考：上一轮写通道受限导致 `tools/README.md` 被写成占位文本（提交 `dac8f90`），本轮先从基线提交 `013c440` 恢复完整 368 行正式内容，核对各小节退出码、输入优先级与缺省值说明与 CLI 源码一致，再通过文件接口分段写回 main。
+- 改动：`tools/README.md` 恢复全部命令行工具小节说明；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 恢复提交 `a50a9653d297ef33314b497b67d94fb0993be095`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅恢复命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 汇总、日期、摘要与文本统计工具退出码边界 README 补齐
 
 - 本轮思考：复核 `tools/dev_summary.py`、`tools/date_calculator.py`、`tools/hash_digest.py`、`tools/text_count.py` 的 argparse 校验分支与运行时错误分支后发现，既有 README 对 `--limit` 非整数与小于 1 未区分退出码，日期偏移超出 `datetime` 可表示范围、摘要工具缺少子命令或位置参数的退出码未记录，行数统计依赖行把文件读取失败笼统写作非零退出码。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐退出码区分。
@@ -82,7 +89,7 @@
 
 - 本轮思考：复核 `tools/json_formatter.py` 的 `format`、`minify`、`validate` 子命令与 `tools/README.md` 后发现，既有示例使用 `--sort-keys`，但 README 未说明该选项开启后按对象键名排序输出，且仅 `format` 与 `minify` 支持；`validate` 只校验合法性，不输出排序后的 JSON。使用者只能从源码推断。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐该说明。
 - 改动：`tools/README.md` JSON 小节选项行补充 `--sort-keys` 适用范围；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `b581584a0f80b2c18da0b9365b78bc4df9ecda6d`。
-- 运行方式：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`；`minify` 子命令同样支持；`validate` 仅校验合法性，不输出排序结果。
+- 运行方式：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`；`minify` 子命令同样支持；`validate` 仅校验合法性，不输出排序后的 JSON。
 - 校验：本轮在本地克隆静态核对 `json_formatter.py` 的 `sort_keys` 传参与子命令分支，并核对 README 新增描述；`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
 - 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
 
