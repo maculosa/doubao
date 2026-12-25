@@ -1,3 +1,11 @@
+## 2026-12-25 整数计数与上限选项非整数退出码 2 README 口径补齐
+
+- 本轮思考：复核 `tools/choice_picker.py`、`tools/uuid_generator.py`、`tools/word_frequency.py`、`tools/text_repeat.py`、`tools/text_replace.py` 的 argparse 定义与运行时校验分支后发现，既有 README 把整数选项的越界运行时错误统一记为退出码 1，未区分 `type=int` 类型校验失败时由 argparse 报错退出码 2；源码中 `--count`（choice_picker、uuid_generator、text_repeat）、`--top` 与 `--min-length`（word_frequency）、`--max`（text_replace）均为 `type=int`，非整数输入走 argparse 退出码 2，取值越界或空查找内容等才进入运行时错误退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
+- 改动：`tools/README.md` 随机选择、UUID 生成、词频统计、文本重复、字面量替换五个小节边界说明补充整数类型校验退出码 2 与运行时越界退出码 1 的区分；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `e9e44542f8d93d28a7973b44079e261e36c7d11b`。
+- 运行方式：`python3 tools/text_repeat.py text --text ab --count abc`（非整数退出码 2）；`python3 tools/uuid_generator.py --count 0`（越界退出码 1）；`python3 tools/text_replace.py --text a --find "" --max -1`（空查找内容或负次数退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 行换行 --indent 参数类型口径 README 说明修正
 
 - 本轮思考：复核 `tools/line_wrap.py` 的 argparse 定义与运行时校验分支后发现，既有 README 将 `--width`、`--indent` 一并写作整数类型校验；源码中 `--width` 为 `type=int`，而 `--indent` 是普通字符串参数，不经过整数类型校验，只在缩进长度达到或超过行宽时进入运行时错误分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下修正该文档表述。
