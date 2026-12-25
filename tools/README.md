@@ -203,7 +203,7 @@
 - 去重直接输入文本：`python3 tools/line_dedupe.py --text "apple\nbanana\napple" --trim`
 - 去重本地文件：`python3 tools/line_dedupe.py --file tools/README.md --ignore-case`
 - 选项：`--ignore-case` 比较时忽略大小写（按 Unicode casefold 规范化后比较，覆盖非 ASCII 字符的大小写折叠，缺省关闭），`--trim` 去除行首尾空白（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空行且未开启 `--keep-empty` 时不输出任何内容，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## Unix 时间戳转换命令行工具
@@ -240,7 +240,7 @@
 - 数值排序：`python3 tools/line_sort.py --text "10\n2\n1" --numeric`
 - 去重逆序：`python3 tools/line_sort.py --file tools/README.md --unique --reverse`
 - 选项：`--reverse` 逆序（缺省关闭），`--ignore-case` 忽略大小写（按 Unicode casefold 规范化后比较，缺省关闭），`--numeric` 按数值排序（缺省关闭），`--unique` 排序前去重（缺省关闭），`--trim` 去除首尾空白（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--numeric` 数值排序时，可解析为数值的行排在非数值行之前，数值之间按精确十进制比较，其余行按文本比较。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--numeric` 数值排序时，可解析为数值的行排在非数值行之前，数值之间按精确十进制比较，其余行按文本比较；输入为空字符串或仅含空行且未开启 `--keep-empty` 时不输出任何内容，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行换行命令行工具
@@ -279,7 +279,7 @@
 - 反向排除不匹配的行：`python3 tools/line_filter.py --file tools/README.md --find choice_picker --invert`
 - 前缀匹配：`python3 tools/line_filter.py --file tools/README.md --find "##" --starts-with`；后缀匹配使用 `--ends-with`。
 - 选项：`--ignore-case`（按 Unicode casefold 规范化后比较，缺省关闭）、`--trim`（缺省关闭）、`--invert` 反向排除匹配行（缺省关闭）、`--keep-empty` 保留空行（缺省关闭，默认跳过空行）；查找内容按字面量处理。`--starts-with` 与 `--ends-with` 为互斥匹配模式，同时指定时由 argparse 报错退出；两者均不指定时按包含匹配。
-- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空行且未开启 `--keep-empty` 时不输出任何内容，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本空白规范化命令行工具
@@ -289,7 +289,7 @@
 - 压缩连续空白：`python3 tools/text_normalize.py --text "apple   banana" --trim --collapse-spaces`
 - 文件输入：`python3 tools/text_normalize.py --file tools/README.md --trim --keep-empty`
 - 选项：`--trim` 去除行首尾空白（缺省关闭），`--collapse-spaces` 将连续空白压缩为单个空格（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空行且未开启 `--keep-empty` 时不输出任何内容，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 表格列提取命令行工具
@@ -339,7 +339,7 @@
 - 管道分隔合并：`python3 tools/text_join.py --text "apple\nbanana" --separator-name pipe --trim`
 - 文件输入：`python3 tools/text_join.py --file tools/README.md --literal-separator " | "`
 - 选项：`--separator-name` 选择逗号 `comma`、空格 `space`、管道 `pipe`、制表符 `tab`、换行 `newline` 或分号 `semicolon`（默认逗号）；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 合并前去除行首尾空白（缺省关闭）；`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空行且未开启 `--keep-empty` 时合并结果为空字符串，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本拆分命令行工具
@@ -349,7 +349,7 @@
 - 管道拆分并输出 JSON：`python3 tools/text_split.py --text "apple|banana" --separator-name pipe --json`
 - 文件输入：`python3 tools/text_split.py --file tools/README.md --literal-separator " | " --trim`
 - 选项：`--separator-name` 选择逗号 `comma`、空格 `space`、管道 `pipe`、制表符 `tab`、换行 `newline` 或分号 `semicolon`（默认逗号）；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 拆分后去除条目首尾空白（缺省关闭）；`--keep-empty` 保留空条目（缺省关闭，默认跳过空条目）；`--json` 输出 JSON 数组（缺省关闭）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空条目且未开启 `--keep-empty` 时拆分结果为空、不输出任何条目，退出码仍为 0；开启 `--keep-empty` 时空条目保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行统计命令行工具
@@ -360,7 +360,7 @@
 - 文件输入：`python3 tools/text_count.py --file tools/README.md --trim`
 - 选项：`--trim` 判断空行前去除行首尾空白；统计输出仅含三行键值，不回显去除首尾空白后的文本行。
 - 输出内容：三行 `total=`、`non_empty=`、`empty=` 键值，分别对应总行数、非空行数与空行数。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；空字符串输入仍输出 `total=`、`non_empty=`、`empty=` 三项零值统计，退出码为 0。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，文件不存在或不可读时以退出码 1 报错，不发起网络请求。
 
 ## 示例输入数据
