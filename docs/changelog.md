@@ -1,3 +1,11 @@
+## 2026-12-25 缺失子命令与必需参数退出码 2 README 补齐
+
+- 本轮思考：复核 18 个 CLI 脚本的 argparse 定义与 `tools/README.md` 边界说明后发现，既有说明对缺少子命令或缺少必需选项、位置参数的情形未记录退出码；实测这些缺失参数场景均由 argparse 报错并以退出码 2 结束，与运行时校验错误的退出码 1 属于不同分支。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
+- 改动：`tools/README.md` 进制转换、整数分析、日期计算、随机选择、Base64、颜色转换、大小写转换（两个脚本）、文本反转、文本重复、JSON 格式化、时间戳转换、URL 编解码、HTML 转义、字面量替换、行过滤、表格列提取、表格行筛选小节补充缺失子命令或必需参数退出码 2 口径；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `dd7e0c0476e0718a128d1b42679d85122d449f83`。
+- 运行方式：`python3 tools/number_inspector.py`（缺少子命令退出码 2）；`python3 tools/table_columns.py --text "a"`（缺少 `--columns` 退出码 2）；`python3 tools/choice_picker.py sample --items 一,二`（缺少 `--count` 退出码 2）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 数值汇总空白分隔符与表格空单元格边界 README 补齐
 
 - 本轮思考：复核 `tools/number_stats.py`、`tools/table_columns.py`、`tools/table_row_filter.py` 源码与 `tools/README.md` 后发现，既有 README 对 `space` 分隔符只写“空白”，未说明按任意连续空白（空格、制表符、换行等）切分、连续空白只计为一个分隔符；两个表格工具的 `--keep-empty` 缺省关闭口径只记录“输入表格为空时报错退出码 1”，未说明仅排除无单元格的空行、一行各单元格均为空时仍保留，以及选中列缺失单元格输出空字符串、尾随多余单元格不进入选中列。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
