@@ -1,3 +1,11 @@
+## 2026-12-25 数值汇总空白分隔符与表格空单元格边界 README 补齐
+
+- 本轮思考：复核 `tools/number_stats.py`、`tools/table_columns.py`、`tools/table_row_filter.py` 源码与 `tools/README.md` 后发现，既有 README 对 `space` 分隔符只写“空白”，未说明按任意连续空白（空格、制表符、换行等）切分、连续空白只计为一个分隔符；两个表格工具的 `--keep-empty` 缺省关闭口径只记录“输入表格为空时报错退出码 1”，未说明仅排除无单元格的空行、一行各单元格均为空时仍保留，以及选中列缺失单元格输出空字符串、尾随多余单元格不进入选中列。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐说明。
+- 改动：`tools/README.md` 数值汇总、表格列提取、表格行筛选三个小节补充分隔符语义与空单元格保留口径；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `6a28db7ccbd50872e5c516e6907ed8f274eff499`。
+- 运行方式：`python3 tools/number_stats.py --text "1  2\t3" --delimiter space`（连续空白解析为 3 个数值）；`python3 tools/table_columns.py --text "name,age\nAlice,\n,Bob" --columns 1,2`（全空单元格行保留、缺失单元格输出空字符串）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 恢复被占位文本覆盖的 tools/README.md 正式内容
 
 - 本轮思考：上一轮写通道受限导致 `tools/README.md` 被写成占位文本（提交 `dac8f90`），本轮先从基线提交 `013c440` 恢复完整 368 行正式内容，核对各小节退出码、输入优先级与缺省值说明与 CLI 源码一致，再通过文件接口分段写回 main。
