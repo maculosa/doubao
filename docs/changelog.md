@@ -1,3 +1,11 @@
+## 2026-12-26 词频统计整数选项退出码 2 README 口径补齐
+
+- 本轮思考：复核 `tools/word_frequency.py` 的 argparse 定义与运行时校验分支后发现，既有 README 只记录 `--top`、`--min-length` 取值越界退出码 1，未区分两者为 `type=int`、非整数输入由 argparse 报错退出码 2；源码中 `--top` 小于 1、`--min-length` 小于 0 才进入运行时错误退出码 1。本轮在不改动脚本业务逻辑、参数与输出文案的前提下补齐区分。
+- 改动：`tools/README.md` 词频统计小节边界说明拆分整数类型校验退出码 2 与取值越界退出码 1；脚本源码、桌面逻辑、测试、页面与其他文档未改动；README 提交 `680a495a2ff76561c2461500bb2829822860a723`。
+- 运行方式：`python3 tools/word_frequency.py "a b" --top abc`（非整数退出码 2）；`python3 tools/word_frequency.py "a b" --top 0`（越界退出码 1）；`python3 tools/word_frequency.py "a b" --min-length -1`（越界退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 行过滤与表格工具必需选项 README 选项行补齐
 
 - 本轮思考：复核 `tools/line_filter.py`、`tools/table_columns.py`、`tools/table_row_filter.py` 的 argparse `required=True` 参数后发现，既有 README 选项行只列出开关类选项，必需的 `--find`、`--columns`、`--column`、`--operator`、`--value` 仅出现在示例或边界说明中；使用者从选项行无法看出这些参数必填。本轮在不改动脚本业务逻辑、参数与输出文案的前提下，把必需选项补入对应选项行。
