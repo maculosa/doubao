@@ -1,1 +1,13 @@
-- 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 仅 `format` 子命令持有，选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`；`--indent` 为整数类型校验，非整数或取值不在 `0`、`2`、`4` 枚举内，均由 argparse 报错并以退出码 2 结束；`minify` 与 `validate` 子命令不接受 `--indent`。
+## 可运行工具
+
+## 单位换算器
+
+- 文件：`unit-converter.html`
+- 运行方式：用浏览器直接打开 `tools/unit-converter.html`，无需安装依赖、无需构建。
+- 支持类别：长度、重量、温度。
+
+## 离线秒表
+
+- 文件：`stopwatch.html`
+- 运行方式：用浏览器直接打开 `tools/stopwatch.html`，无需安装依赖、无需构建。
+- 功能：开始、暂停、继续、重置与计圈记录。
