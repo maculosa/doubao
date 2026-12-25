@@ -1,3 +1,11 @@
+## 2026-12-25 恢复 tools/README.md 全部工具小节文档
+
+- 本轮思考：复核 `docs/roadmap.md` 后确认阶段四唯一待办“清理重复内容与未使用文件”标注为人工确认后执行，自动轮次不做删除或合并；远端 `tools/README.md` 自基线恢复后仅剩 5 个小节，其余 33 个 CLI 工具的命令行说明缺失，与 `tools/` 目录下脚本和 `web/index.html` 入口链接不对应。本轮从本地完整历史副本恢复 README 全部小节，参数、子命令与退出码口径以对应脚本源码为准复核；未改动任何脚本源码、桌面逻辑、测试与页面。
+- 改动：`tools/README.md` 补回百分比计算、整数分析、检查与清理脚本、开发记录汇总、日期计算、随机选择、摘要计算、UUID、词频、Base64、颜色转换、大小写转换（两个脚本）、文本反转、文本重复、JSON 格式化、行去重、时间戳、URL 编解码、HTML 转义、行排序、行换行、行编号、字面量替换、行过滤、空白规范化、表格列提取、表格行筛选、数值汇总、字符信息、行合并、拆分与行数统计共 33 个小节及示例数据说明；`docs/changelog.md` 追加本轮记录。
+- 运行方式：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`；`python3 tools/text_join.py --text "apple\nbanana" --separator-name pipe --trim`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅恢复命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-25 恢复 README/changelog 完整正文并修正两个工具子命令口径
 
 - 本轮思考：远端 main 上 `tools/README.md` 与 `docs/changelog.md` 此前被误写为占位正文；本轮先从本地完整副本恢复两份文件的历史正文，再复核 `tools/html_escape.py` 与 `tools/char_inspector.py` 的 argparse 定义：`html_escape.py` 使用 `escape`/`unescape` 子命令，缺少子命令由 argparse 报错退出码 2；`char_inspector.py` 无子命令，README 原“缺少子命令”表述与源码不符，已改为“本工具无子命令”。脚本源码、桌面逻辑、测试与页面均未改动。
