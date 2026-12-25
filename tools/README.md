@@ -107,7 +107,7 @@
 - 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
 - 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
 - 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
-- 边界说明：缺少子命令或位置参数由 argparse 报错并以退出码 2 结束；文件不存在、不是普通文件或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：缺少子命令或位置参数由 argparse 报错并以退出码 2 结束；`--algorithm` 取值不在 `sha256`、`sha1`、`md5` 枚举内时同样由 argparse 报错并以退出码 2 结束；文件不存在、不是普通文件或不可读时输出错误信息，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib` 和 `pathlib`；摘要用于完整性核对，不作为密码存储方案。
 
 ## UUID 生成命令行工具
@@ -125,7 +125,7 @@
 - 统计本地文件：`python3 tools/word_frequency.py --file tools/README.md --min-length 4`
 - 选项：`--top` 控制展示数量（缺省 `10`），`--min-length` 过滤短片段长度（缺省 `1`），`--keep-case` 保留大小写，`--sort` 选择排序方式（缺省按词频 `count`，`alpha` 按名称排序）。
 - 片段定义：统计片段为连续的字母、数字或汉字序列；下划线与其他非字词字符作为分隔符，不并入片段；未开启 `--keep-case` 时片段先转小写再计数。
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，命令行文本被忽略；文件不存在或不可读时同样报错退出；`--top`、`--min-length` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；`--top` 须大于 0，`--min-length` 不能小于 0，取值越界时输出错误信息并以退出码 1 结束；过滤后没有符合长度条件的片段时输出“没有符合条件的文本片段。”，不以非零退出码结束。
+- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，命令行文本被忽略；文件不存在或不可读时同样报错退出；`--top`、`--min-length` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束；`--sort` 取值不在 `count`、`alpha` 枚举内时同样由 argparse 报错并以退出码 2 结束；`--top` 须大于 0，`--min-length` 不能小于 0，取值越界时输出错误信息并以退出码 1 结束；过滤后没有符合长度条件的片段时输出“没有符合条件的文本片段。”，不以非零退出码结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`collections.Counter`、`pathlib` 和 `re`；只读本地输入，不发起网络请求。
 
 ## Base64 编解码命令行工具
@@ -192,7 +192,7 @@
 - 格式化输出：`python3 tools/json_formatter.py format --text '{"b":2,"a":1}' --sort-keys`
 - 压缩单行：`python3 tools/json_formatter.py minify --text '{"b":2,"a":1}' --sort-keys`
 - 校验合法性：`python3 tools/json_formatter.py validate --text '{"a":1}'`
-- 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`；`--indent` 为整数类型校验，非整数由 argparse 报错并以退出码 2 结束。
+- 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`；`--indent` 为整数类型校验，非整数或取值不在 `0`、`2`、`4` 枚举内，均由 argparse 报错并以退出码 2 结束。
 - 选项：`--sort-keys` 开启后按对象键名排序输出，`format` 与 `minify` 子命令均支持；`validate` 仅校验合法性，不输出排序后的 JSON。
 - 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；JSON 文本存在语法解析错误时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
@@ -212,7 +212,7 @@
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`；`--unit` 缺省为秒 `seconds`。
-- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；时间戳须为可解析的数字，非数字由 argparse 类型校验报错并以退出码 2 结束；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误同样由 argparse 报错并以退出码 2 结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析；日期时间转时间戳返回整数秒，小数秒向零取整。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`--unit` 取值不在 `seconds`、`milliseconds` 枚举内时同样由 argparse 报错并以退出码 2 结束；时间戳须为可解析的数字，非数字由 argparse 类型校验报错并以退出码 2 结束；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误同样由 argparse 报错并以退出码 2 结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析；日期时间转时间戳返回整数秒，小数秒向零取整。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
 ## URL 百分号编解码命令行工具
@@ -299,7 +299,7 @@
 - 按列号提取列：`python3 tools/table_columns.py --file tools/sample.csv --columns 1,3 --tsv`
 - 管道分隔输入：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --header --columns name`
 - 选项：`--columns` 要提取的列（必需；表头模式填写列名，否则填写从 1 开始的列号，逗号分隔），`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--tsv` 输出制表符分隔（缺省关闭，默认沿用输入分隔符），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--columns` 至少提供一个列名或列号，表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数，输入表格为空时输出错误信息，并以退出码 1 结束；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；选中列在某行缺失对应单元格时，输出为空字符串，行内多余的尾随单元格不进入选中列。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--delimiter` 取值不在允许枚举内时由 argparse 报错并以退出码 2 结束；`--columns` 至少提供一个列名或列号，表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数，输入表格为空时输出错误信息，并以退出码 1 结束；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；选中列在某行缺失对应单元格时，输出为空字符串，行内多余的尾随单元格不进入选中列。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 表格行筛选命令行工具
@@ -308,7 +308,7 @@
 - 按表头筛选行：`python3 tools/table_row_filter.py --file tools/sample.csv --header --column age --operator gte --value 25`
 - 按表头筛选管道分隔文本：`python3 tools/table_row_filter.py --text "name|age\nAlice|30\nBob|22" --delimiter pipe --header --column name --operator contains --value ob`
 - 选项：`--column` 指定待比较列（必需；表头模式填写列名，否则填写从 1 开始的列号），`--operator` 指定比较运算符（必需），`--value` 指定比较目标值（必需），`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--ignore-case` 忽略大小写（缺省关闭），`--invert` 反向排除满足条件的行（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）；文本比较使用 `equals`、`contains`、`starts-with`、`ends-with`，数值比较使用 `gt`、`gte`、`lt`、`lte`。
-- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；数值比较单元格无法解析为十进制数、输入表格为空时输出错误，并以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--operator`、`--delimiter` 取值不在允许枚举内时由 argparse 报错并以退出码 2 结束；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；数值比较单元格无法解析为十进制数、输入表格为空时输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 数值汇总命令行工具
@@ -319,7 +319,7 @@
 - 文件输入：`python3 tools/number_stats.py --file tools/sample.csv --skip-invalid`
 - 统计内容：数量、总和、平均值、中位数、最小值和最大值。
 - 选项：`--delimiter` 选择逗号 `comma`、换行 `newline`、空白 `space`、分号 `semicolon` 或制表符 `tab`（默认逗号）；`space` 按任意连续空白（空格、制表符、换行等）切分，连续空白只计为一个分隔符；`--skip-invalid` 跳过无法解析的非数值内容；`--json` 输出 JSON 统计结果。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；数值条目先去除首尾空白，末尾百分号（`%`）去除后再解析为 Decimal；未开启 `--skip-invalid` 时，存在无法解析的非数值条目会报错退出；开启 `--skip-invalid` 后无效条目被跳过、不计入统计，输入为空或无法解析出任何数值时输出错误并以退出码 1 结束；可解析数值先按精确十进制升序排序，中位数在数值个数为奇数时取中间项、为偶数时取中间两项的平均值；总和、中位数、最小值与最大值按 Decimal 精确计算，平均值除法按 Decimal 默认 28 位有效数字精度保留；输出数值去除小数末尾多余的零，负零显示为 `0`。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--delimiter` 取值不在允许枚举内时由 argparse 报错并以退出码 2 结束；数值条目先去除首尾空白，末尾百分号（`%`）去除后再解析为 Decimal；未开启 `--skip-invalid` 时，存在无法解析的非数值条目会报错退出；开启 `--skip-invalid` 后无效条目被跳过、不计入统计，输入为空或无法解析出任何数值时输出错误并以退出码 1 结束；可解析数值先按精确十进制升序排序，中位数在数值个数为奇数时取中间项、为偶数时取中间两项的平均值；总和、中位数、最小值与最大值按 Decimal 精确计算，平均值除法按 Decimal 默认 28 位有效数字精度保留；输出数值去除小数末尾多余的零，负零显示为 `0`。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## Unicode 字符信息命令行工具
@@ -339,7 +339,7 @@
 - 管道分隔合并：`python3 tools/text_join.py --text "apple\nbanana" --separator-name pipe --trim`
 - 文件输入：`python3 tools/text_join.py --file tools/README.md --literal-separator " | "`
 - 选项：`--separator-name` 选择逗号 `comma`、空格 `space`、管道 `pipe`、制表符 `tab`、换行 `newline` 或分号 `semicolon`（默认逗号）；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 合并前去除行首尾空白（缺省关闭）；`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空行且未开启 `--keep-empty` 时合并结果为空字符串，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--separator-name` 取值不在允许枚举内时由 argparse 报错并以退出码 2 结束；输入为空字符串或仅含空行且未开启 `--keep-empty` 时合并结果为空字符串，退出码仍为 0；开启 `--keep-empty` 时空行保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本拆分命令行工具
@@ -349,7 +349,7 @@
 - 管道拆分并输出 JSON：`python3 tools/text_split.py --text "apple|banana" --separator-name pipe --json`
 - 文件输入：`python3 tools/text_split.py --file tools/README.md --literal-separator " | " --trim`
 - 选项：`--separator-name` 选择逗号 `comma`、空格 `space`、管道 `pipe`、制表符 `tab`、换行 `newline` 或分号 `semicolon`（默认逗号）；`--literal-separator` 指定字面量分隔符并覆盖命名分隔符；`--trim` 拆分后去除条目首尾空白（缺省关闭）；`--keep-empty` 保留空条目（缺省关闭，默认跳过空条目）；`--json` 输出 JSON 数组（缺省关闭）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；输入为空字符串或仅含空条目且未开启 `--keep-empty` 时拆分结果为空、不输出任何条目，退出码仍为 0；开启 `--keep-empty` 时空条目保留并正常输出。
+- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--separator-name` 取值不在允许枚举内时由 argparse 报错并以退出码 2 结束；输入为空字符串或仅含空条目且未开启 `--keep-empty` 时拆分结果为空、不输出任何条目，退出码仍为 0；开启 `--keep-empty` 时空条目保留并正常输出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行统计命令行工具
