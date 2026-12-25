@@ -96,7 +96,8 @@
 - 随机选择一项：`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`
 - 抽取不重复多项：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`
 - 打乱顺序：`python3 tools/choice_picker.py shuffle --items 早饭,午饭,晚饭 --seed 42`
-- 文件候选项：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；每行一个候选项，空白行被忽略。
+- 文件候选项：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；每行一个候选项，去除首尾空白，空白行被忽略。
+- 候选项拆分：`--items` 仅按英文逗号拆分，去除首尾空白并忽略空项；候选项字符串内的换行符不会按行拆分（桌面端优先按换行拆分，两侧规则不同）；`--items` 与 `--file` 同时提供时候选项合并，文件候选项在前、命令行候选项在后。
 - 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`sample` 子命令缺少必需的 `--count` 时同样以退出码 2 结束；未提供 `--items` 也未提供 `--file`，或两者解析后均无有效候选项时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`sample` 子命令的 `--count` 须大于 0 且不能超过候选项数量，越界时输出错误信息并以退出码 1 结束；`--seed` 接受整数种子，填写后同一候选项集合与同一子命令的结果可复现，留空时使用系统随机源；种子不是整数时由 argparse 报错并以退出码 2 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
 
