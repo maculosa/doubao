@@ -26,7 +26,7 @@
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
 - 支持基数：二进制、八进制、十进制、十六进制；`--from` 缺省为十进制 `decimal`，`--to` 缺省为二进制 `binary`。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
-- 边界说明：`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名（`bin`、`oct`、`dec`、`hex`）；数字字符须与源基数匹配，位置参数可带前导正负号；非法基数或非法字符时输出错误信息并以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名（`bin`、`oct`、`dec`、`hex`）；数字字符须与源基数匹配，位置参数可带前导正负号；非法基数或非法字符时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 文本统计命令行工具
@@ -53,7 +53,7 @@
 - 分析因数、质数与质因数分解：`python3 tools/number_inspector.py inspect 24`
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
-- 边界说明：`inspect`、`gcd`、`lcm` 的输入均须为大于 0 的整数；非整数或非正数由 argparse 类型校验报错，以退出码 2 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`inspect`、`gcd`、`lcm` 的输入均须为大于 0 的整数；非整数或非正数由 argparse 类型校验报错，以退出码 2 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
 
 ## 工具一致性检查命令行工具
@@ -87,7 +87,7 @@
 - 日期偏移：`python3 tools/date_calculator.py add 2026-12-10 14`；负数表示向前偏移。
 - 计算年龄：`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`；`--today` 留空时默认使用系统当天日期。
 - 日期差输出：除相差天数外，相差天数满 7 天及以上时额外输出一行“约 X 周 Y 天”的整周余数说明；不足整周时只输出相差天数。
-- 边界说明：日期必须为 `YYYY-MM-DD` 格式；日期格式错误或偏移天数非整数由 argparse 报错，以退出码 2 结束；生日晚于参考日期、日期偏移结果超出 `datetime` 可表示范围为运行时错误，以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；日期必须为 `YYYY-MM-DD` 格式；日期格式错误或偏移天数非整数由 argparse 报错，以退出码 2 结束；生日晚于参考日期、日期偏移结果超出 `datetime` 可表示范围为运行时错误，以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`calendar` 和 `datetime`，不发起网络请求。
 
 ## 随机选择命令行工具
@@ -97,7 +97,7 @@
 - 抽取不重复多项：`python3 tools/choice_picker.py sample --items 一,二,三,四 --count 2 --seed 42`
 - 打乱顺序：`python3 tools/choice_picker.py shuffle --items 早饭,午饭,晚饭 --seed 42`
 - 文件候选项：`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；每行一个候选项，空白行被忽略。
-- 边界说明：未提供 `--items` 也未提供 `--file`，或两者解析后均无有效候选项时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`sample` 子命令的 `--count` 须大于 0 且不能超过候选项数量，越界时输出错误信息并以退出码 1 结束；`--seed` 接受整数种子，填写后同一候选项集合与同一子命令的结果可复现，留空时使用系统随机源；种子不是整数时由 argparse 报错并以退出码 2 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`sample` 子命令缺少必需的 `--count` 时同样以退出码 2 结束；未提供 `--items` 也未提供 `--file`，或两者解析后均无有效候选项时输出错误信息并以退出码 1 结束；文件不存在或不可读时同样报错退出；`sample` 子命令的 `--count` 须大于 0 且不能超过候选项数量，越界时输出错误信息并以退出码 1 结束；`--seed` 接受整数种子，填写后同一候选项集合与同一子命令的结果可复现，留空时使用系统随机源；种子不是整数时由 argparse 报错并以退出码 2 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `random`；指定 `--seed` 后结果可复现，不发起网络请求。
 
 ## 摘要计算命令行工具
@@ -133,7 +133,7 @@
 - 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
 - 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
 - 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`；解码文件：`python3 tools/base64_codec.py decode --file encoded.b64`
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 原始字节为准，命令行文本被忽略；文件不存在或不可读时同样报错；解码按标准字母表与末尾 `=` 填充严格校验，输入中的空格、换行等空白字符会被拒绝；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 原始字节为准，命令行文本被忽略；文件不存在或不可读时同样报错；解码按标准字母表与末尾 `=` 填充严格校验，输入中的空格、换行等空白字符会被拒绝；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 颜色转换命令行工具
@@ -142,7 +142,7 @@
 - HEX 转 RGB/HSL：`python3 tools/color_converter.py hex "#7c3aed"`
 - RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
 - HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
-- 边界说明：RGB 通道须在 0–255、HSL 的 H 须在 0–360、S 与 L 须在 0–100；HEX 须为六位 `#RRGGBB` 或 `RRGGBB`；通道值不是数字由 argparse 类型校验报错，以退出码 2 结束；通道越界或 HEX 格式非法等运行时错误输出错误信息并以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；RGB 通道须在 0–255、HSL 的 H 须在 0–360、S 与 L 须在 0–100；HEX 须为六位 `#RRGGBB` 或 `RRGGBB`；通道值不是数字由 argparse 类型校验报错，以退出码 2 结束；通道越界或 HEX 格式非法等运行时错误输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不发起网络请求。
 
 ## 文本大小写转换命令行工具
@@ -154,7 +154,7 @@
 - 句首大写：`python3 tools/text_case.py capitalize --text "HELLO doubao"`
 - 大小写互换：`python3 tools/text_case.py swap --text "Hello Doubao"`
 - 文件输入：`python3 tools/text_case.py upper --file tools/README.md`
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；支持本地 UTF-8 文件输入，不发起网络请求。
 
 ## 大小写转换命令行工具（子命令形式）
@@ -166,7 +166,7 @@
 - 句首大写：`python3 tools/text_case_convert.py capitalize --text "HELLO doubao"`
 - 大小写互换：`python3 tools/text_case_convert.py swap --text "Hello Doubao"`
 - 文件输入：`python3 tools/text_case_convert.py upper --file tools/README.md`
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本反转命令行工具
@@ -174,7 +174,7 @@
 - 文件：`text_reverse.py`
 - 反转字符顺序：`python3 tools/text_reverse.py characters --text "abc"`
 - 反转行顺序：`python3 tools/text_reverse.py lines --file tools/README.md`
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本重复命令行工具
@@ -182,7 +182,7 @@
 - 文件：`text_repeat.py`
 - 重复整段文本：`python3 tools/text_repeat.py text --text "ab" --count 3`
 - 逐行重复：`python3 tools/text_repeat.py lines --file tools/README.md --count 2`
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--count` 重复次数须大于 0，越界时输出错误信息并以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；`--count` 重复次数须大于 0，越界时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## JSON 格式化命令行工具
@@ -193,7 +193,7 @@
 - 校验合法性：`python3 tools/json_formatter.py validate --text '{"a":1}'`
 - 文件输入：`python3 tools/json_formatter.py format --file tools/sample.json`；`--indent` 选择缩进空格数，取值 `0`、`2` 或 `4`，默认 `2`。
 - 选项：`--sort-keys` 开启后按对象键名排序输出，`format` 与 `minify` 子命令均支持；`validate` 仅校验合法性，不输出排序后的 JSON。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；JSON 文本存在语法解析错误时同样输出错误，并以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；JSON 文本存在语法解析错误时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行去重命令行工具
@@ -211,7 +211,7 @@
 - 时间戳转日期时间：`python3 tools/timestamp_converter.py from-time 1796917404`
 - 日期时间转时间戳：`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`
 - 毫秒时间戳：`python3 tools/timestamp_converter.py from-time 1796917404000 --unit milliseconds`；`--unit` 缺省为秒 `seconds`。
-- 边界说明：时间戳须为可解析的数字，非数字由 argparse 类型校验报错并以退出码 2 结束；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误同样由 argparse 报错并以退出码 2 结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析；日期时间转时间戳返回整数秒，小数秒向零取整。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；时间戳须为可解析的数字，非数字由 argparse 类型校验报错并以退出码 2 结束；超出 `datetime` 可表示范围时输出错误信息并以退出码 1 结束；日期须为 `YYYY-MM-DD` 或 ISO 日期时间格式，格式错误同样由 argparse 报错并以退出码 2 结束；不带时区的时间按系统本地时区解析，`--utc` 时按 UTC 解析；日期时间转时间戳返回整数秒，小数秒向零取整。
 - 依赖说明：仅使用 Python 标准库 `argparse` 和 `datetime`；本地时区由系统提供，不发起网络请求。
 
 ## URL 百分号编解码命令行工具
@@ -220,7 +220,7 @@
 - 编码文本：`python3 tools/url_codec.py encode "中文 空格"`
 - 解码文本：`python3 tools/url_codec.py decode "%E4%B8%AD%E6%96%87%20%20%E7%A9%BA%E6%A0%BC"`
 - 文件输入：`python3 tools/url_codec.py encode --file tools/README.md --safe /`；`--safe` 缺省为空字符串，仅保留默认不转义字符。
-- 边界说明：未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，命令行文本被忽略；文件不存在或不可读时同样报错退出；解码时无法解析的百分号序列原样保留，坏 UTF-8 字节使用替换字符，加号 `+` 保持原样、不转换为空格。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，命令行文本被忽略；文件不存在或不可读时同样报错退出；解码时无法解析的百分号序列原样保留，坏 UTF-8 字节使用替换字符，加号 `+` 保持原样、不转换为空格。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib`、`sys` 和 `urllib.parse`；只读本地输入，不发起网络请求。
 
 ## HTML 实体转义命令行工具
@@ -229,7 +229,7 @@
 - 转义文本：`python3 tools/html_escape.py escape --text "<a>&"`
 - 还原实体：`python3 tools/html_escape.py unescape --text "&lt;a&gt;&amp;"`
 - 文件输入：`python3 tools/html_escape.py escape --file tools/README.md`
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`html`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行排序命令行工具
@@ -268,7 +268,7 @@
 - 替换直接输入文本：`python3 tools/text_replace.py --text "apple apple" --find apple --replace banana`
 - 替换本地文件：`python3 tools/text_replace.py --file tools/README.md --find old --replace new --ignore-case`
 - 选项：`--replace` 指定替换文本（缺省为空字符串，即删除匹配片段），`--ignore-case` 忽略大小写，`--max` 限制最大替换次数（缺省 `0`，表示替换全部匹配）；查找内容与替换文本均按字面量处理，特殊字符以及替换文本中的 `$` 不会作为正则语法或反向引用解析。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--find` 查找内容不能为空，`--max` 不能小于 0（0 表示替换全部匹配），参数不合法时以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--find` 查找内容不能为空，`--max` 不能小于 0（0 表示替换全部匹配），参数不合法时以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`re`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本行过滤命令行工具
@@ -278,7 +278,7 @@
 - 反向排除不匹配的行：`python3 tools/line_filter.py --file tools/README.md --find choice_picker --invert`
 - 前缀匹配：`python3 tools/line_filter.py --file tools/README.md --find "##" --starts-with`；后缀匹配使用 `--ends-with`。
 - 选项：`--ignore-case`（按 Unicode casefold 规范化后比较，缺省关闭）、`--trim`（缺省关闭）、`--invert` 反向排除匹配行（缺省关闭）、`--keep-empty` 保留空行（缺省关闭，默认跳过空行）；查找内容按字面量处理。`--starts-with` 与 `--ends-with` 为互斥匹配模式，同时指定时由 argparse 报错退出；两者均不指定时按包含匹配。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 文本空白规范化命令行工具
@@ -298,7 +298,7 @@
 - 按列号提取列：`python3 tools/table_columns.py --file tools/sample.csv --columns 1,3 --tsv`
 - 管道分隔输入：`python3 tools/table_columns.py --text "name|age\nAlice|30" --delimiter pipe --header --columns name`
 - 选项：`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--tsv` 输出制表符分隔（缺省关闭，默认沿用输入分隔符），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--columns` 至少提供一个列名或列号，表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数，输入表格为空时输出错误信息，并以退出码 1 结束；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；选中列在某行缺失对应单元格时，输出为空字符串，行内多余的尾随单元格不进入选中列。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--columns` 至少提供一个列名或列号，表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数，输入表格为空时输出错误信息，并以退出码 1 结束；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；选中列在某行缺失对应单元格时，输出为空字符串，行内多余的尾随单元格不进入选中列。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 表格行筛选命令行工具
@@ -307,7 +307,7 @@
 - 按表头筛选行：`python3 tools/table_row_filter.py --file tools/sample.csv --header --column age --operator gte --value 25`
 - 按表头筛选管道分隔文本：`python3 tools/table_row_filter.py --text "name|age\nAlice|30\nBob|22" --delimiter pipe --header --column name --operator contains --value ob`
 - 选项：`--header` 将首行作为表头，`--delimiter` 选择逗号 `comma`、制表符 `tab` 或管道 `pipe`（默认逗号），`--ignore-case` 忽略大小写（缺省关闭），`--invert` 反向排除满足条件的行（缺省关闭），`--keep-empty` 保留空行（缺省关闭，默认跳过空行）；文本比较使用 `equals`、`contains`、`starts-with`、`ends-with`，数值比较使用 `gt`、`gte`、`lt`、`lte`。
-- 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；数值比较单元格无法解析为十进制数、输入表格为空时输出错误，并以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；表头模式下列名须存在于表头，非表头模式下列号须为从 1 开始的正整数；`--keep-empty` 缺省关闭时仅排除空行（无单元格的行），一行各单元格均为空时仍保留；数值比较单元格无法解析为十进制数、输入表格为空时输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`csv`、`io`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 数值汇总命令行工具
