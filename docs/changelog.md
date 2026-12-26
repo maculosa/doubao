@@ -1,3 +1,11 @@
+## 2026-12-26 README 工具小节依赖说明补齐与标准库模块口径校正
+
+- 本轮思考：逐个比对 37 个 CLI 脚本源码的 `import` 与 `tools/README.md` 各小节「依赖说明」后确认，`cleanup_report.py`、`dev_summary.py` 两个小节缺少依赖说明行；`check_tools.py` 依赖说明漏列 `html`、`sys`，`color_converter.py` 漏列 `typing`。其余小节沿用既有「通用标准库可省略模块名」写法，本轮不做扩大改写。本轮仅完善文档说明，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 为清理报告、开发记录汇总两个小节补齐依赖说明行；工具一致性检查小节补列 `html`、`sys`，颜色转换小节补列 `typing`；脚本源码、桌面逻辑、测试、web/ 页面与其他文档未改动。
+- 运行方式：`python3 tools/cleanup_report.py`；`python3 tools/dev_summary.py --limit 3`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 互斥选项退出码与 CLI/桌面分摊规则边界文档补充
 
 - 本轮思考：逐一复核 33 个 CLI 脚本与 `tools/README.md` 边界说明后确认，`line_filter.py` 的 `--starts-with` 与 `--ends-with` 挂在 argparse 互斥组上，同时指定时报错退出码 2，既有 README 选项段未标注退出码；另经实测，CLI `amount-splitter.py` 的 `--people` 无桌面端 1–1000 上限，`--names` 按空格拆分、逗号不拆分，该两侧差异在 `docs/usage-boundaries.md` 缺少专门对照。本轮仅完善文档说明，不改脚本业务逻辑、参数与输出文案。
