@@ -1,3 +1,11 @@
+## 2026-12-26 字符信息工具空字符串输入 README 口径补充
+
+- 本轮思考：复核 `tools/char_inspector.py` 的 `read_text` 与 `inspect_characters` 路径后确认，`--text ""` 空字符串进入 `inspect_characters` 后字符列表为空，`"\n".join([])` 得到空串，标准输出无字符行、进程退出码 0；未提供 `--text` 与 `--file` 时才以退出码 1 报错。既有 README 只写明缺失输入与文件读取失败的退出表现，未补齐空字符串零输出口径，与行去重、排序等小节的空输入说明不一致。本轮仅补充文档措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` Unicode 字符信息小节补充空字符串输入不输出字符行、退出码仍为 0 的说明；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/char_inspector.py --text ""`（无字符行输出，退出码 0）；`python3 tools/char_inspector.py`（缺少输入，退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 进制转换大整数位数边界 README 口径补充
 
 - 本轮思考：复核 `tools/number_base_converter.py` 的解析路径后确认，位置参数经 `int(args.number, source_base)` 解析，Python `int` 不设位数上限，可处理超出 Number 安全整数范围的大整数；既有 README 只说明了基数别名、字符匹配与退出码来源，未写明 CLI 一侧的整数位数边界，与 `docs/usage-boundaries.md` 中桌面端 BigInt 说明缺少 CLI 对照。本轮仅补充文档措辞，不改脚本业务逻辑、参数与输出文案。
