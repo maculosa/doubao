@@ -54,3 +54,4 @@ nsh test e2e/repo-macos.test.tsx --target macos
 - `docs/design-notes.md`：项目判断、动机与本轮选择记录。
 - `docs/round-2026-12-10.md`：2026-12-10 勾选示例页面与共享脚本的早期记录。
 - `docs/offline-check-notes.md`：离线检查器覆盖范围与不在范围内事项说明。
+- `docs/superpowers/specs/2026-12-12-command-palette-design.md`：命令面板与快捷搜索设计规格留档（2026-12-13 已实施）。
