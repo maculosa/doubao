@@ -1,3 +1,11 @@
+## 2026-12-26 文本统计工具 README 依赖说明补齐
+
+- 本轮思考：按 AST 解析核对 `tools/text_stats.py` 的导入后确认，脚本使用 `argparse`、`pathlib` 与 `sys`，既有 README 依赖行仅写“Python 标准库”，未列明模块名称，与其余命令行小节的依赖说明口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 文本统计小节依赖说明补充 `argparse`、`pathlib` 和 `sys`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`；`python3 tools/text_stats.py --file tools/README.md`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 字符信息工具空字符串输入 README 口径补充
 
 - 本轮思考：复核 `tools/char_inspector.py` 的 `read_text` 与 `inspect_characters` 路径后确认，`--text ""` 空字符串进入 `inspect_characters` 后字符列表为空，`"\n".join([])` 得到空串，标准输出无字符行、进程退出码 0；未提供 `--text` 与 `--file` 时才以退出码 1 报错。既有 README 只写明缺失输入与文件读取失败的退出表现，未补齐空字符串零输出口径，与行去重、排序等小节的空输入说明不一致。本轮仅补充文档措辞，不改脚本业务逻辑、参数与输出文案。
