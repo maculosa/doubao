@@ -1,3 +1,11 @@
+## 2026-12-26 开发记录汇总条数 CLI/桌面端边界对照补充
+
+- 本轮思考：复核 `desktop/src/tools/repo.ts` 的 dev-summary 字段校验与 `tools/dev_summary.py` 的 argparse 参数后确认，桌面端 `limit` 条数限制为 1–50，CLI `--limit` 仅要求大于 0、无 50 上限；`docs/usage-boundaries.md` 既有桌面边界描述了 1–50，但缺少与命令行一侧的对照说明，与账单分摊 CLI/桌面差异段落口径不一致。本轮仅完善文档说明，不改脚本业务逻辑、参数与输出文案。
+- 改动：`docs/usage-boundaries.md` 新增开发记录汇总条数的 CLI 与桌面端规则对照；脚本源码、桌面逻辑、测试、`tools/README.md`、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/dev_summary.py --limit 3`（CLI 无 1–50 条数上限）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善边界文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 命令面板设计规格纳入 README 目录索引
 
 - 本轮思考：复核 `docs/` 目录与根 README 目录清单后确认，`docs/superpowers/specs/2026-12-12-command-palette-design.md`（命令面板与快捷搜索设计规格，2026-12-13 已实施）未被根 README 目录条目收录，归档规格在入口文档中不可见。本轮仅补充文档索引，不改脚本业务逻辑、参数与输出文案。
