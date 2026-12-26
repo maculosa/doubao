@@ -1,1 +1,63 @@
-__CHANGELOG_BODY__
+## 2026-12-26 五个命令行工具 README 依赖模块补齐
+
+- 本轮思考：核对 `tools/amount-splitter.py`、`tools/choice_picker.py`、`tools/word_frequency.py`、`tools/table_row_filter.py` 与 `tools/timestamp_converter.py` 的导入后确认，分账脚本使用 `argparse`、`sys` 与 `decimal`（Decimal、ROUND_HALF_UP），随机选择脚本使用 `argparse`、`pathlib`、`random` 与 `sys`，词频脚本使用 `argparse`、`collections.Counter`、`pathlib`、`re` 与 `sys`，表格行筛选脚本使用 `argparse`、`csv`、`io`、`decimal`（Decimal、InvalidOperation）、`pathlib` 与 `sys`，时间戳脚本使用 `argparse`、`datetime` 与 `sys`；既有 README 对应依赖行前者仅写“Python 标准库，不需要安装第三方包”，其余四处漏列 `sys` 或未写明 decimal 符号导入，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 账单分摊小节依赖说明补充 `argparse`、`sys` 和 `decimal`；随机选择、词频统计小节补充 `sys`；表格行筛选小节补明 `decimal` 的 Decimal、InvalidOperation 符号导入；时间戳转换小节补充 `sys`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/amount-splitter.py --total 128.60 --people 4`；`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 百分比计算工具 README 依赖模块补齐
+
+- 本轮思考：核对 `tools/percent_calculator.py` 的导入后确认，脚本使用 `argparse`、`sys` 与 `decimal`（Decimal、InvalidOperation、ROUND_HALF_UP），既有 README 依赖行仅写“Python 标准库和 Decimal”，未列明模块名称，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 百分比计算小节依赖说明补充 `argparse`、`sys` 和 `decimal`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/percent_calculator.py of --number 240 --percent 15`；`python3 tools/percent_calculator.py change --old 80 --new 100`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 日期计算工具 README 依赖模块补齐
+
+- 本轮思考：核对 `tools/date_calculator.py` 的导入后确认，脚本使用 `argparse`、`calendar`、`datetime` 与 `sys`，既有 README 依赖行漏列 `sys`，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 日期计算小节依赖说明补充 `sys`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 摘要计算工具 README 依赖模块补齐
+
+- 本轮思考：核对 `tools/hash_digest.py` 的导入后确认，脚本使用 `argparse`、`hashlib`、`pathlib` 与 `sys`，既有 README 依赖行漏列 `sys`，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 摘要计算小节依赖说明补充 `sys`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/hash_digest.py text "Hello doubao"`；`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 文本统计工具 README 依赖说明补齐
+
+- 本轮思考：按 AST 解析核对 `tools/text_stats.py` 的导入后确认，脚本使用 `argparse`、`pathlib` 与 `sys`，既有 README 依赖行仅写“Python 标准库”，未列明模块名称，与其余命令行小节的依赖说明口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 文本统计小节依赖说明补充 `argparse`、`pathlib` 和 `sys`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/text_stats.py "Hello doubao"`；`python3 tools/text_stats.py --file tools/README.md`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 字符信息工具空字符串输入 README 口径补充
+
+- 本轮思考：复核 `tools/char_inspector.py` 的 `read_text` 与 `inspect_characters` 路径后确认，`--text ""` 空字符串进入 `inspect_characters` 后字符列表为空，`"\n".join([])` 得到空串，标准输出无字符行、进程退出码 0；未提供 `--text` 与 `--file` 时才以退出码 1 报错。既有 README 只写明缺失输入与文件读取失败的退出表现，未补齐空字符串零输出口径，与行去重、排序等小节的空输入说明不一致。本轮仅补充文档措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` Unicode 字符信息小节补充空字符串输入不输出字符行、退出码仍为 0 的说明；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/char_inspector.py --text ""`（无字符行输出，退出码 0）；`python3 tools/char_inspector.py`（缺少输入，退出码 1）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 进制转换大整数位数边界 README 口径补充
+
+- 本轮思考：复核 `tools/number_base_converter.py` 的解析路径后确认，位置参数经 `int(args.number, source_base)` 解析，Python `int` 不设位数上限，可处理超出 Number 安全整数范围的大整数；既有 README 只说明了基数别名、字符匹配与退出码来源，未写明 CLI 一侧的整数位数边界，与 `docs/usage-boundaries.md` 中桌面端 BigInt 说明缺少 CLI 对照。本轮仅补充文档措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 进制转换小节补充 CLI 使用 Python `int`、不设位数上限、可处理超安全整数范围大整数的说明；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/number_base_converter.py 999999999999999999999999999999 --from decimal --to hexadecimal`（大整数正常转换，退出码 0）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-26 账单分摊 Decimal 解析失败退出表现 README 口径校正
+
+- 本轮思考：复核 `tools/amount-splitter.py` 的参数定义与实测退出状态后确认，`--total`、`--tip` 为 `type=Decimal`；输入无法解析为十进制数字时，`decimal.InvalidOperation` 在 argparse 类型转换阶段抛出，脚本 `main` 未单独捕获该异常，进程以未处理异常结束、退出码 1，标准错误附带 Python 回溯；既有 README 将其描述为「运行时错误」退出码 1，未说明异常未被捕获与回溯输出。负数总额、负数小费、人数不足、姓名数量不符仍由 `parser.error` 以退出码 2 结束，与源码一致。本轮仅校正文档措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 账单分摊小节补充 Decimal 转换异常未单独捕获、退出码 1 且附带 Python 回溯的说明；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/amount-splitter.py --total 100 --people 4 --tip 12.5x`（Decimal 解析失败，退出码 1，标准错误输出回溯）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
