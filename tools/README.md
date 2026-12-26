@@ -45,7 +45,7 @@
 - 计算变化率：`python3 tools/percent_calculator.py change --old 80 --new 100`
 - 计算占比：`python3 tools/percent_calculator.py ratio --part 12 --whole 48`
 - 边界说明：输入须为可解析的十进制数字；计算变化率时旧值不能为 0，计算占比时整体数值不能为 0；无效数字、旧值为 0、整体为 0 均经 `argparse.ArgumentTypeError` 后由 `parser.error` 以退出码 2 结束；展示的数值与结果均按 ROUND_HALF_UP 四舍五入保留两位小数。
-- 依赖说明：仅使用 Python 标准库和 Decimal 做精确小数处理，不需要安装第三方包。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`sys` 和 `decimal`（Decimal、InvalidOperation、ROUND_HALF_UP）做精确小数处理，不需要安装第三方包。
 
 ## 整数分析命令行工具
 
@@ -137,7 +137,7 @@
 - 编码文本：`python3 tools/base64_codec.py encode "Hello doubao"`
 - 解码文本：`python3 tools/base64_codec.py decode SGVsbG8gZG91YmFv`
 - 文件输入：`python3 tools/base64_codec.py encode --file tools/README.md`；解码文件：`python3 tools/base64_codec.py decode --file encoded.b64`
-- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 原始字节为准，命令行文本被忽略；文件不存在或不可读时同样报错；解码按标准字母表与末尾 `=` 填充严格校验，输入中的空格、换行等空白字符会被拒绝；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供位置参数文本也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 原始字节为准，命令行文本被忽略；文件不存在或不可读时同样报错退出；解码按标准字母表与末尾 `=` 填充严格校验，输入中的空格、换行等空白字符会被拒绝；输入不是标准 Base64，或解码结果不是合法 UTF-8 文本时同样输出错误，并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`base64`、`binascii`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 颜色转换命令行工具
