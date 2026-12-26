@@ -159,7 +159,7 @@
 - 大小写互换：`python3 tools/text_case.py swap --text "Hello Doubao"`
 - 文件输入：`python3 tools/text_case.py upper --file tools/README.md`
 - 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地 UTF-8 文件输入，不发起网络请求。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 大小写转换命令行工具（子命令形式）
 
