@@ -17,24 +17,40 @@
 cd desktop
 nsh check                 # TypeScript 类型检查
 nsh build                 # 打包检查
-nsh test App.test.tsx     # 桌面端组件测试
+nsh test App.test.tsx
+nsh test CommandPalette.test.tsx
+nsh test src/core/logic.test.ts
+nsh test src/core/command-search.test.ts
+nsh test src/core/fuzzy-match.test.ts
+nsh test src/tools/all-tools.test.ts
+nsh run --target macos    # 运行 macOS 开发宿主
 ```
 
-## Web 页面
+其他桌面目标使用 `nsh run --target linux` 或 `nsh run --target windows`。打包当前平台的 macOS 应用：
 
-- `web/index.html`：首页与工具导航。
-- `web/checklist.html`：可勾选清单示例页面。
-- `web/app.js`：共享页面脚本与离线交互逻辑。
+```sh
+nsh package --target macos --icon icons/app-icon.png
+```
 
-## 命令行工具
+产物位于 `desktop/.nsh/out/豆包工具箱.app`（该目录不提交）。真实 macOS 视觉与 Python 集成巡测可单独运行：
 
-`tools/` 目录下的 Python 脚本直接使用标准库运行，无需安装第三方依赖。各脚本的参数、示例与边界说明见 `tools/README.md`。
+```sh
+nsh test e2e/visual-check.test.tsx --target macos
+nsh test e2e/repo-macos.test.tsx --target macos
+```
 
-## 文档目录
+桌面版默认完全在本地计算，不需要网络。文件通过系统文件选择器读入内存；收藏和最近使用只保存工具 id。`工具一致性检查`、`清理报告`、`开发记录汇总` 会调用本机 `python3` 和原有只读脚本，需要在表单中填写仓库绝对路径；其余工具不依赖 Python。
 
-- `docs/roadmap.md`：迭代路线图与阶段完成情况。
-- `docs/changelog.md`：每轮改动、校验与提交说明记录。
-- `docs/usage-boundaries.md`：命令行与桌面端参数、退出码及行为边界对照。
+原有 `tools/*.py`、两个离线 HTML 和 `web/` 页面暂时保留，便于命令行使用和逐项对照。
+
+## 目录
+
+- `desktop/`：NSH 桌面应用、纯函数逻辑、组件与测试。
+- `web/`：前端页面与交互原型。
+- `tools/`：可离线运行的浏览器小工具与 Python 命令行脚本。
+- `docs/roadmap.md`：自主推进路线与待办顺序。
+- `docs/changelog.md`：每轮提交记录。
+- `docs/usage-boundaries.md`：工具离线范围、数据边界和扩展约束。
 - `docs/design-notes.md`：项目判断、动机与本轮选择记录。
 - `docs/round-2026-12-10.md`：2026-12-10 勾选示例页面与共享脚本的早期记录。
 - `docs/offline-check-notes.md`：离线检查器覆盖范围与不在范围内事项说明。
