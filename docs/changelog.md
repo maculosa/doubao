@@ -1,3 +1,11 @@
+## 2026-12-27 整数分析与数值汇总 README 依赖模块口径对齐
+
+- 本轮思考：核对 number_inspector.py 与 number_stats.py 的导入后确认，整数分析脚本使用 argparse 与 math，数值汇总脚本使用 argparse、json、sys、decimal（Decimal、InvalidOperation）与 pathlib；既有 README 整数分析小节依赖行未写明只读本地输入口径，数值汇总小节未列明 sys 与 decimal 符号导入，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：tools/README.md 整数分析小节依赖说明补充只读本地输入、不发起网络请求的口径；数值汇总小节依赖说明补明 sys 与 decimal（Decimal、InvalidOperation）符号导入；脚本源码、桌面逻辑、测试、web/ 页面与其他文档未改动。
+- 运行方式：python3 tools/number_inspector.py inspect 24；python3 tools/number_stats.py --text 1,2,3,4,5。
+- 校验：python3 tools/check_tools.py 报告 39 个工具引用、48 个 HTML 本地链接可解析，python3 tools/cleanup_report.py 检查 42 个候选文件、失效链接 0；git diff --check 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 五个命令行工具 README 依赖模块补齐
 
 - 本轮思考：核对 `tools/amount-splitter.py`、`tools/choice_picker.py`、`tools/word_frequency.py`、`tools/table_row_filter.py` 与 `tools/timestamp_converter.py` 的导入后确认，分账脚本使用 `argparse`、`sys` 与 `decimal`（Decimal、ROUND_HALF_UP），随机选择脚本使用 `argparse`、`pathlib`、`random` 与 `sys`，词频脚本使用 `argparse`、`collections.Counter`、`pathlib`、`re` 与 `sys`，表格行筛选脚本使用 `argparse`、`csv`、`io`、`decimal`（Decimal、InvalidOperation）、`pathlib` 与 `sys`，时间戳脚本使用 `argparse`、`datetime` 与 `sys`；既有 README 对应依赖行前者仅写“Python 标准库，不需要安装第三方包”，其余四处漏列 `sys` 或未写明 decimal 符号导入，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
