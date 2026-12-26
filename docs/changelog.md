@@ -1,3 +1,11 @@
+## 2026-12-26 日期计算工具 README 依赖模块补齐
+
+- 本轮思考：核对 `tools/date_calculator.py` 的导入后确认，脚本使用 `argparse`、`calendar`、`datetime` 与 `sys`，既有 README 依赖行漏列 `sys`，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 日期计算小节依赖说明补充 `sys`；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；`python3 tools/date_calculator.py age 2024-02-29 --today 2026-12-10`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 摘要计算工具 README 依赖模块补齐
 
 - 本轮思考：核对 `tools/hash_digest.py` 的导入后确认，脚本使用 `argparse`、`hashlib`、`pathlib` 与 `sys`，既有 README 依赖行漏列 `sys`，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
