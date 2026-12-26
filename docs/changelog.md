@@ -1,3 +1,11 @@
+## 2026-12-27 日期、随机选择、UUID、颜色、大小写与时间戳工具 README 只读本地输入口径对齐
+
+- 本轮思考：复核 `tools/README.md` 各命令行小节依赖说明后确认，日期计算、随机选择、UUID 生成、颜色转换、文本大小写转换与时间戳转换六处依赖行未写明“只读本地输入”口径，其中大小写转换小节写作“支持本地 UTF-8 文件输入”，与其余小节“只读本地输入，不发起网络请求”的表述不一致；本轮仅统一措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 日期计算、随机选择、UUID 生成、颜色转换、`text_case.py` 大小写转换与时间戳转换六处依赖说明补齐或对齐只读本地输入口径；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；`python3 tools/choice_picker.py pick --items 早饭,午饭,晚饭 --seed 42`；`python3 tools/uuid_generator.py --count 3`；`python3 tools/color_converter.py hex "#7c3aed"`；`python3 tools/text_case.py upper --text "Hello Doubao"`；`python3 tools/timestamp_converter.py to-time 2026-12-11 --utc`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 进制转换与 UUID 生成 README 依赖模块补齐
 
 - 本轮思考：核对 number_base_converter.py 与 uuid_generator.py 的导入后确认，进制转换脚本使用 argparse 与 sys，UUID 生成脚本使用 argparse、sys 与 uuid；既有 README 进制转换小节依赖行仅写“Python 标准库，不需要安装第三方包”，UUID 小节漏列 sys，与其余命令行小节列明标准库模块名称的口径不一致。本轮仅补齐文档模块清单，不改脚本业务逻辑、参数与输出文案。
