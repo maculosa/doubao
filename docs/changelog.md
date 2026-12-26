@@ -1,3 +1,11 @@
+## 2026-12-27 text_case.py README 只读本地输入措辞与其余小节对齐
+
+- 本轮思考：复核 `tools/text_case.py` 与 `tools/text_case_convert.py` 的 `read_text` 路径后确认，两者均支持 `--text` 直接取值与 `--file` 读取本地 UTF-8 文件，缺少输入时以退出码 1 报错；既有 README `text_case.py` 小节依赖行写作“只读本地 UTF-8 文件输入”，而同仓库 `text_case_convert.py` 及其余命令行小节统一为“只读本地输入，不发起网络请求”，措辞口径不一致。本轮仅统一该依赖行措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` `text_case.py` 小节依赖说明将“只读本地 UTF-8 文件输入”对齐为“只读本地输入，不发起网络请求”；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/text_case.py upper --text "Hello Doubao"`；`python3 tools/text_case.py upper --file tools/README.md`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 日期、随机选择、UUID、颜色、大小写与时间戳工具 README 只读本地输入口径对齐
 
 - 本轮思考：复核 `tools/README.md` 各命令行小节依赖说明后确认，日期计算、随机选择、UUID 生成、颜色转换、文本大小写转换与时间戳转换六处依赖行未写明“只读本地输入”口径，其中大小写转换小节写作“支持本地 UTF-8 文件输入”，与其余小节“只读本地输入，不发起网络请求”的表述不一致；本轮仅统一措辞，不改脚本业务逻辑、参数与输出文案。
