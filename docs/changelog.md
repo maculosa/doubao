@@ -1,3 +1,11 @@
+## 2026-12-27 百分比、工具检查与摘要计算 README 只读离线口径对齐
+
+- 本轮思考：复核 `tools/README.md` 全部命令行小节依赖说明后确认，百分比计算、`check_tools.py` 工具一致性检查、`hash_digest.py` 摘要计算三处依赖行未写明“只读本地输入，不发起网络请求”口径：百分比小节以“不需要安装第三方包”收尾，检查工具小节以“不执行脚本业务逻辑”收尾，摘要小节以“不作为密码存储方案”收尾，与其余小节列明离线口径的表述不一致。本轮仅统一该依赖行措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 百分比计算、工具一致性检查、摘要计算三处依赖说明补齐只读本地输入、不发起网络请求口径；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/percent_calculator.py of --number 240 --percent 15`；`python3 tools/check_tools.py`；`python3 tools/hash_digest.py text "Hello doubao"`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 line_sort.py README decimal 导入符号补齐
 
 - 本轮思考：核对 `tools/line_sort.py` 的导入后确认，脚本从 `decimal` 导入 `Decimal` 与 `InvalidOperation`；既有 README 文本行排序小节依赖行仅写 `decimal`，未列明符号名称，与账单分摊、百分比计算、表格行筛选、数值汇总等其余 decimal 小节“decimal（Decimal、InvalidOperation）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
