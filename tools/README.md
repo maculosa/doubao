@@ -54,7 +54,7 @@
 - 计算最大公约数：`python3 tools/number_inspector.py gcd 12 18`
 - 计算最小公倍数：`python3 tools/number_inspector.py lcm 12 18`
 - 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；`inspect`、`gcd`、`lcm` 的位置参数均须为大于 0 的整数；非整数（无法解析为整数）与非正数（小于或等于 0）都经 `argparse.ArgumentTypeError` 由 argparse 报错，以退出码 2 结束。
-- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`，输入必须为大于 0 的整数。
+- 依赖说明：仅使用 Python 标准库 `argparse` 与 `math`；输入必须为大于 0 的整数，只读本地输入，不发起网络请求。
 
 ## 工具一致性检查命令行工具
 
@@ -323,7 +323,7 @@
 - 统计内容：数量、总和、平均值、中位数、最小值和最大值。
 - 选项：`--delimiter` 选择逗号 `comma`、换行 `newline`、空白 `space`、分号 `semicolon` 或制表符 `tab`（默认逗号）；`space` 按任意连续空白（空格、制表符、换行等）切分，连续空白只计为一个分隔符；`--skip-invalid` 跳过无法解析的非数值内容；`--json` 输出 JSON 统计结果。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错；`--delimiter` 取值不在允许枚举内时由 argparse 报错并以退出码 2 结束；数值条目先去除首尾空白，末尾百分号（`%`）去除后再解析为 Decimal；未开启 `--skip-invalid` 时，存在无法解析的非数值条目会报错退出；开启 `--skip-invalid` 后无效条目被跳过、不计入统计，输入为空或无法解析出任何数值时输出错误并以退出码 1 结束；可解析数值先按精确十进制升序排序，中位数在数值个数为奇数时取中间项、为偶数时取中间两项的平均值；总和、中位数、最小值与最大值按 Decimal 精确计算，平均值除法按 Decimal 默认 28 位有效数字精度保留；输出数值去除小数末尾多余的零，负零显示为 `0`。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`decimal`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`sys`、`decimal`（Decimal、InvalidOperation）和 `pathlib`；只读本地输入，不发起网络请求。
 
 ## Unicode 字符信息命令行工具
 
