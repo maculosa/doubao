@@ -1,3 +1,11 @@
+## 2026-12-26 互斥选项退出码与 CLI/桌面分摊规则边界文档补充
+
+- 本轮思考：逐一复核 33 个 CLI 脚本与 `tools/README.md` 边界说明后确认，`line_filter.py` 的 `--starts-with` 与 `--ends-with` 挂在 argparse 互斥组上，同时指定时报错退出码 2，既有 README 选项段未标注退出码；另经实测，CLI `amount-splitter.py` 的 `--people` 无桌面端 1–1000 上限，`--names` 按空格拆分、逗号不拆分，该两侧差异在 `docs/usage-boundaries.md` 缺少专门对照。本轮仅完善文档说明，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 行过滤小节补充互斥匹配模式同时指定时退出码 2；`docs/usage-boundaries.md` 新增命令行账单分摊与桌面端的人数上限、姓名拆分规则对照；脚本源码、桌面逻辑、测试、web/ 页面与其他文档未改动。
+- 运行方式：`python3 tools/line_filter.py --file tools/README.md --find "##" --starts-with`；`python3 tools/amount-splitter.py --total 128.60 --people 4 --names 张三 李四`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行与边界文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-26 进制与颜色工具参数类型及退出码 README 口径细化
 
 - 本轮思考：复核 `tools/number_base_converter.py` 与 `tools/color_converter.py` 的 argparse 参数定义后确认，前者 `--from`、`--to` 为普通字符串参数（非 `choices=` 枚举），非法基数由脚本运行时报错退出码 1；后者 RGB/HSL 通道为 `type=float`，非浮点值由 argparse 类型校验报错退出码 2，越界与 HEX 格式非法为运行时错误退出码 1。既有 README 未区分这两类参数类型与退出码来源，本轮在不改动脚本业务逻辑、参数与输出文案的前提下细化说明。
