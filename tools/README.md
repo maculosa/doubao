@@ -26,7 +26,7 @@
 - 运行方式：`python3 tools/number_base_converter.py 255 --from decimal --to hexadecimal`
 - 支持基数：二进制、八进制、十进制、十六进制；`--from` 缺省为十进制 `decimal`，`--to` 缺省为二进制 `binary`。
 - 示例：`python3 tools/number_base_converter.py 1010 --from binary --to decimal` 输出十进制 `10`。
-- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；`--from` 与 `--to` 仅接受二进制、八进制、十进制、十六进制及其别名（`bin`、`oct`、`dec`、`hex`）；数字字符须与源基数匹配，位置参数可带前导正负号；非法基数或非法字符时输出错误信息并以退出码 1 结束。
+- 边界说明：缺少必需选项或位置参数由 argparse 报错并以退出码 2 结束；`--from` 与 `--to` 为普通字符串参数（非 argparse `choices=` 枚举），仅接受二进制、八进制、十进制、十六进制及其别名（`bin`、`oct`、`dec`、`hex`）；数字字符须与源基数匹配，位置参数可带前导正负号；非法基数或非法字符时由脚本运行时输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库，不需要安装第三方包。
 
 ## 文本统计命令行工具
@@ -144,7 +144,7 @@
 - HEX 转 RGB/HSL：`python3 tools/color_converter.py hex "#7c3aed"`
 - RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
 - HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
-- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；RGB 通道须在 0–255、HSL 的 H 须在 0–360、S 与 L 须在 0–100；HEX 须为六位 `#RRGGBB` 或 `RRGGBB`；通道值不是数字由 argparse 类型校验报错，以退出码 2 结束；通道越界或 HEX 格式非法等运行时错误输出错误信息并以退出码 1 结束。
+- 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；RGB 通道须在 0–255、HSL 的 H 须在 0–360、S 与 L 须在 0–100；HEX 须为六位 `#RRGGBB` 或 `RRGGBB`；RGB/HSL 通道为 `type=float`，非数字或非浮点值由 argparse 类型校验报错并以退出码 2 结束；通道越界、HEX 格式非法等运行时错误由脚本输出错误信息并以退出码 1 结束。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re` 和 `sys`；校验颜色通道范围，不发起网络请求。
 
 ## 文本大小写转换命令行工具
