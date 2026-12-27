@@ -1,3 +1,11 @@
+## 2026-12-27 README 文本变换类工具空字符串输入退出码口径补齐
+
+- 本轮思考：逐探针复核接受文本输入的命令行工具在空字符串输入下的实际行为后确认，文本统计、文本反转、文本重复、大小写转换（两种形式）、Base64 编解码、URL 百分号编解码、HTML 实体转义、Unicode 字符信息、文本行合并、文本拆分、文本字面量替换、行去重、行过滤、空白规范化、行换行、行编号等小节既有边界说明未写明空字符串输入的输出与退出码口径；实测这些工具在空字符串输入下退出码均为 0，输出为空或零值统计行，与既有行级工具“空输入退出码 0”的口径一致。本轮仅补齐文档边界说明，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 上述各小节边界说明追加空字符串输入的输出表现与退出码 0 口径；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/text_stats.py ""`；`python3 tools/text_reverse.py characters --text ""`；`python3 tools/base64_codec.py encode ""`；`python3 tools/url_codec.py encode ""`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 date_calculator.py README datetime 导入符号补齐
 
 - 本轮思考：核对 `tools/date_calculator.py` 的导入后确认，脚本从 `datetime` 导入 `date` 与 `timedelta`；既有 README 日期计算小节依赖行仅写 `datetime`，未列明符号名称，与时间戳转换小节“datetime（datetime、timezone）”以及账单分摊、百分比计算、表格行筛选、数值汇总、文本行排序等其余标准库符号小节“模块（符号清单）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
