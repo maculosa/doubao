@@ -60,7 +60,7 @@
 
 - 文件：`check_tools.py`
 - 运行方式：`python3 tools/check_tools.py`
-- 检查内容：README 引用文件是否存在、首页与勾选页面的工具入口、本地链接和脚本引用是否可解析、HTML 根元素是否声明 `lang`、页面是否存在且仅存在一个 `<main>` 主地标、页面是否声明非空 `charset` 字符编码、`description`、`viewport`、`color-scheme` 与 `theme-color` 元信息、页面是否声明非空 `<title>` 标题、标题层级是否非空、仅有一个一级标题且不跳级、按钮是否显式声明 `type="button"`、按钮是否具有可读文本或无障碍名称、链接是否具有可读文本或无障碍名称、输入与选择控件是否有关联标签或无障碍名称、图片是否声明 `alt` 属性（装饰图片可使用空 `alt`）、`<label>` 是否具有可读文本或无障碍名称、`<label>` 的 `for` 是否指向存在的输入控件、`aria-labelledby` 引用的元素 id 是否存在、`aria-describedby` 引用的元素 id 是否存在、`aria-label` 属性是否非空、`aria-pressed` 取值是否为 `true` 或 `false`、`aria-live` 取值是否为 `off`、`polite` 或 `assertive`、`aria-hidden` 取值是否为 `true` 或 `false`、`aria-expanded` 取值是否为 `true`、`false` 或 `undefined`、`aria-checked` 取值是否为 `true`、`false`、`mixed` 或 `undefined`、`aria-orientation` 取值是否为 `horizontal`、`vertical` 或 `undefined`、`aria-current` 取值是否为 `page`、`step`、`location`、`date`、`time`、`true` 或 `false`、`aria-invalid` 取值是否为 `true`、`false`、`grammar`、`spelling` 或 `undefined`、`aria-disabled` 取值是否为 `true`、`false` 或 `undefined`、`aria-required` 取值是否为 `true`、`false` 或 `undefined`、`aria-busy` 取值是否为 `true`、`false` 或 `undefined`、`aria-readonly` 取值是否为 `true` 或 `false`、`role` 是否使用标准 WAI-ARIA 角色名、内部 `#anchor` 链接是否指向存在的元素 id、页面内元素 id 是否唯一、离线页面是否通过脚本、样式、图片、内嵌框架、音频、视频、嵌入对象或轨道引用外部网络资源，并检查标签属性中的 `data`、`poster`、`srcset` 以及内联样式块和样式属性中的 `url()`、`@import` 资源地址、Python 脚本是否包含 shebang、Python 源码是否可解析。
+- 检查内容：README 引用文件是否存在、首页与勾选页面的工具入口、本地链接和脚本引用是否可解析、HTML 根元素是否声明 `lang`、页面是否存在且仅存在一个 `<main>` 主地标、页面是否声明非空 `charset` 字符编码、`description`、`viewport`、`color-scheme` 与 `theme-color` 元信息、页面是否声明非空 `<title>` 标题、标题层级是否非空、仅有一个一级标题且不跳级、按钮是否显式声明 `type="button"`、按钮是否具有可读文本或无障碍名称、链接是否具有可读文本或无障碍名称、输入与选择控件是否有关联标签或无障碍名称、图片是否声明 `alt` 属性（装饰图片可使用空 `alt`）、`<label>` 是否具有可读文本或无障碍名称、`<label>` 的 `for` 是否指向存在的输入控件、`aria-labelledby` 引用的元素 id 是否存在、`aria-describedby` 引用的元素 id 是否存在、`aria-label` 属性是否非空、`aria-pressed` 取值是否为 `true` 或 `false`、`aria-live` 取值是否为 `off`、`polite` 或 `assertive`、`aria-hidden` 取值是否为 `true` 或 `false`、`aria-expanded` 取值是否为 `true`、`false` 或 `undefined`、`aria-checked` 取值是否为 `true`、`false`、`mixed` 或 `undefined`、`aria-orientation` 取值是否为 `horizontal`、`vertical` 或 `undefined`、`aria-current` 取值是否为 `page`、`step`、`location`、`date`、`time`、`true` 或 `false`、`aria-invalid` 取值是否为 `true`、`false`、`grammar`、`spelling` 或 `undefined`、`aria-disabled` 取值是否为 `true`、`false` 或 `undefined`、`aria-required` 取值是否为 `true`、`false` 或 `undefined`、`aria-busy` 取值是否为 `true` 或 `false`、`aria-readonly` 取值是否为 `true` 或 `false`、`role` 是否使用标准 WAI-ARIA 角色名、内部 `#anchor` 链接是否指向存在的元素 id、页面内元素 id 是否唯一、离线页面是否通过脚本、样式、图片、内嵌框架、音频、视频、嵌入对象或轨道引用外部网络资源，并检查标签属性中的 `data`、`poster`、`srcset` 以及内联样式块和样式属性中的 `url()`、`@import` 资源地址、Python 脚本是否包含 shebang、Python 源码是否可解析。
 - 可选参数：`--root` 指定其他仓库根目录；默认按脚本位置推断。
 - 边界说明：全部检查通过时退出码 0；存在引用缺失、链接不可解析、HTML 或脚本校验错误时，错误信息输出到标准错误并以退出码 1 结束；无法识别的选项或 `--root` 参数缺失由 argparse 报错并以退出码 2 结束；脚本只读检查，不修改任何文件。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`ast`、`html`、`pathlib`、`re` 和 `sys`；只读本地输入，不发起网络请求，不执行脚本业务逻辑。
@@ -365,6 +365,12 @@
 - 输出内容：三行 `total=`、`non_empty=`、`empty=` 键值，分别对应总行数、非空行数与空行数。
 - 边界说明：未提供 `--text` 也未提供 `--file` 时输出错误信息并以退出码 1 结束；同时提供两者时以 `--file` 内容为准，`--text` 被忽略；文件不存在或不可读时同样报错退出；无法识别的选项或选项参数缺失由 argparse 报错并以退出码 2 结束；空字符串输入仍输出 `total=`、`non_empty=`、`empty=` 三项零值统计，退出码为 0。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，文件不存在或不可读时以退出码 1 报错，不发起网络请求。
+
+## 路线勾选示例（Web 页面）
+
+- 文件：Web 目录下的 checklist 页面与其共享脚本 app.js；页面按钮的 aria-pressed 状态由脚本读取，切换完成样式并更新“已完成 N / 总数”计数。
+- 运行方式：用浏览器直接打开 Web 目录下的勾选示例页面，无需安装依赖、无需构建；勾选状态仅保存在当前页面会话，刷新后恢复初始状态。
+- 说明：该页面与 tools 目录下命令行工具相互独立，共享脚本不发起网络请求，也不读写本地持久存储；页面入口在 Web 首页。
 
 ## 示例输入数据
 
