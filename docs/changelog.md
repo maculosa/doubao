@@ -1,3 +1,19 @@
+## 2026-12-27 检查与清理报告脚本 README argparse 退出码 2 口径补齐
+
+- 本轮思考：探针实测 `tools/check_tools.py` 与 `tools/cleanup_report.py` 在无法识别选项或 `--root` 参数缺失时由 argparse 报错并以退出码 2 结束；既有 README 两个小节的边界说明只写了检查失败退出码 1 与通过退出码 0，未写明 argparse 参数校验失败的退出码 2 口径，与其余命令行小节“参数类型、枚举或缺失选项由 argparse 报错并以退出码 2 结束”的既有约定不一致。本轮仅补齐文档边界说明，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 工具一致性检查、清理报告两个小节边界说明追加 argparse 参数错误退出码 2 口径；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/check_tools.py`；`python3 tools/cleanup_report.py`；`python3 tools/check_tools.py --bogus-option`（退出码 2）；`python3 tools/cleanup_report.py --bogus-option`（退出码 2）。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
+## 2026-12-27 date_calculator.py README datetime 导入符号补齐
+
+- 本轮思考：核对 `tools/date_calculator.py` 的导入后确认，脚本从 `datetime` 导入 `date` 与 `timedelta`；既有 README 日期计算小节依赖行仅写 `datetime`，未列明符号名称，与时间戳转换小节“datetime（datetime、timezone）”以及账单分摊、百分比计算、表格行筛选、数值汇总、文本行排序等其余标准库符号小节“模块（符号清单）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 日期计算小节依赖说明将 `datetime` 补注为 `datetime`（date、timedelta）；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；`python3 tools/date_calculator.py add 2026-12-10 14`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 行级文本工具 README argparse 参数错误退出码口径补齐
 
 - 本轮思考：复核 `tools/line_dedupe.py`、`tools/line_sort.py`、`tools/text_normalize.py`、`tools/char_inspector.py`、`tools/text_count.py` 五个脚本的 argparse 行为后确认，未识别选项或选项参数缺失时由 argparse 报错并以退出码 2 结束；既有 README 这五个小节的边界说明只写了缺少输入（退出码 1）与空字符串输入（退出码 0），未写明 argparse 参数校验失败的退出码 2 口径，与其余命令行小节“参数类型、枚举或缺失选项由 argparse 报错并以退出码 2 结束”的既有约定不一致。本轮仅补齐文档边界说明，不改脚本业务逻辑、参数与输出文案。
