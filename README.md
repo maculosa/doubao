@@ -48,6 +48,7 @@ nsh test e2e/repo-macos.test.tsx --target macos
 - `desktop/`：NSH 桌面应用、纯函数逻辑、组件与测试。
 - `web/`：前端页面与交互原型。
 - `tools/`：可离线运行的浏览器小工具与 Python 命令行脚本。
+- `tools/README.md`：命令行脚本与离线 HTML 小工具的运行方式、参数边界、退出码口径与标准库依赖说明。
 - `docs/roadmap.md`：自主推进路线与待办顺序。
 - `docs/changelog.md`：每轮提交记录。
 - `docs/usage-boundaries.md`：工具离线范围、数据边界和扩展约束。
