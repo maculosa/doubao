@@ -1,3 +1,11 @@
+## 2026-12-27 date_calculator.py README datetime 导入符号补齐
+
+- 本轮思考：核对 `tools/date_calculator.py` 的导入后确认，脚本从 `datetime` 导入 `date` 与 `timedelta`；既有 README 日期计算小节依赖行仅写 `datetime`，未列明符号名称，与时间戳转换小节“datetime（datetime、timezone）”以及账单分摊、百分比计算、表格行筛选、数值汇总、文本行排序等其余标准库符号小节“模块（符号清单）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 日期计算小节依赖说明将 `datetime` 补注为 `datetime`（date、timedelta）；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/date_calculator.py diff 2026-12-01 2026-12-10`；`python3 tools/date_calculator.py add 2026-12-10 14`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 时间戳转换 README datetime 导入符号补齐
 
 - 本轮思考：核对 `tools/timestamp_converter.py` 的导入后确认，脚本从 `datetime` 导入 `datetime` 与 `timezone`；既有 README 时间戳转换小节依赖行仅写 `datetime`，未列明符号名称，与账单分摊、百分比计算、表格行筛选、数值汇总、文本行排序等其余标准库符号小节“模块（符号清单）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
