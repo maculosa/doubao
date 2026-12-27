@@ -81,7 +81,7 @@
 - 报告内容：统计 `tools/` 与 `web/` 下的脚本和页面文件，并展示 `docs/changelog.md` 中最近几条变更记录。
 - 可选参数：`--limit` 调整记录条数（缺省 `3`）；`--json` 输出结构化结果；`--root` 指定其他仓库根目录。
 - 边界说明：`--limit` 须为大于 0 的整数；`--limit` 非整数由 argparse 报错并以退出码 2 结束，取值小于 1 为运行时错误并以退出码 1 结束；仓库根目录、`tools/`、`web/` 或 changelog 文件不存在时脚本仅跳过对应统计，不报错退出；只读取文件和变更记录，不修改文档、不删除文件。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib`、`re`、`sys` 和 `typing`；只读本地输入，不发起网络请求。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`json`、`pathlib`、`re`、`sys` 和 `typing`（Dict、List、Optional）；只读本地输入，不发起网络请求。
 
 ## 日期计算命令行工具
 
@@ -147,7 +147,7 @@
 - RGB 转 HEX/HSL：`python3 tools/color_converter.py rgb --r 124 --g 58 --b 237`
 - HSL 转 RGB/HEX：`python3 tools/color_converter.py hsl --h 261 --s 70 --l 58`
 - 边界说明：缺少子命令由 argparse 报错并以退出码 2 结束；RGB 通道须在 0–255、HSL 的 H 须在 0–360、S 与 L 须在 0–100；HEX 须为六位 `#RRGGBB` 或 `RRGGBB`；RGB/HSL 通道为 `type=float`，非数字或非浮点值由 argparse 类型校验报错并以退出码 2 结束；通道越界、HEX 格式非法等运行时错误由脚本输出错误信息并以退出码 1 结束。
-- 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re`、`sys` 和 `typing`；只读本地输入，校验颜色通道范围，不发起网络请求。
+- 依赖说明：仅使用 Python 标准库 `argparse`、`colorsys`、`re`、`sys` 和 `typing`（Sequence）；只读本地输入，校验颜色通道范围，不发起网络请求。
 
 ## 文本大小写转换命令行工具
 
