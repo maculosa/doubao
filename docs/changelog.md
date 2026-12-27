@@ -1,3 +1,11 @@
+## 2026-12-27 Web 勾选示例页面 README 小节补充
+
+- 本轮思考：复核 `web/` 目录文件与文档覆盖后确认，`checklist.html` 与共享脚本 `app.js` 已在 `web/index.html` 入口和清理报告候选清单中出现，但 `tools/README.md` 的工具说明只登记了 `tools/` 下的两个离线 HTML，未描述该勾选示例页面的用途、运行方式与离线状态；此前各轮文档对齐集中在命令行脚本的依赖清单、退出码与空输入口径，Web 页面说明存在一处缺口。本轮仅补充 README 说明小节，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`tools/README.md` 在示例输入数据小节前新增“路线勾选示例（Web 页面）”小节，说明页面与 app.js 的职责、浏览器直开运行方式、会话内状态保持与离线无网络请求口径；Web 首页入口由既有 `web/index.html` 链接保留，未新增页面或脚本引用。
+- 运行方式：浏览器打开 `web/checklist.html`；勾选按钮的完成样式与“已完成 N / 总数”计数由 `web/app.js` 本地维护，不发起网络请求，不写入本地持久存储。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅补充命令行与页面工具文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 颜色转换与开发记录汇总 README typing 导入符号补齐
 
 - 本轮思考：核对 `tools/color_converter.py` 与 `tools/dev_summary.py` 的导入后确认，颜色转换脚本从 `typing` 导入 `Sequence`，开发记录汇总脚本从 `typing` 导入 `Dict`、`List`、`Optional`；既有 README 这两处依赖行仅写 `typing`，未列明符号名称，与其余标准库符号小节“模块（符号清单）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
