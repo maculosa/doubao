@@ -1,3 +1,11 @@
+## 2026-12-27 颜色转换与开发记录汇总 README typing 导入符号补齐
+
+- 本轮思考：核对 `tools/color_converter.py` 与 `tools/dev_summary.py` 的导入后确认，颜色转换脚本从 `typing` 导入 `Sequence`，开发记录汇总脚本从 `typing` 导入 `Dict`、`List`、`Optional`；既有 README 这两处依赖行仅写 `typing`，未列明符号名称，与其余标准库符号小节“模块（符号清单）”的口径不一致。本轮仅补齐文档符号清单，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 颜色转换小节依赖说明补注 `typing`（Sequence），开发记录汇总小节补注 `typing`（Dict、List、Optional）；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/color_converter.py hex "#7c3aed"`；`python3 tools/dev_summary.py`。
+- 校验：`python3 tools/check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析，`python3 tools/cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-27 行级与编解码类工具 README argparse 退出码 2 口径补齐
 
 - 本轮思考：探针复核 `tools/line_wrap.py`、`tools/line_number.py`、`tools/table_columns.py`、`tools/table_row_filter.py`、`tools/number_stats.py`、`tools/char_inspector.py`、`tools/text_join.py`、`tools/text_split.py`、`tools/base64_codec.py`、`tools/url_codec.py`、`tools/html_escape.py`、`tools/text_case.py`、`tools/text_case_convert.py`、`tools/text_reverse.py` 在无法识别选项或选项参数缺失时均由 argparse 报错并以退出码 2 结束；既有 README 这些小节的边界说明只写了缺少输入（退出码 1）、类型/枚举校验失败或空字符串输入（退出码 0），未写明 argparse 参数错误的退出码 2 口径，与其余命令行小节“参数类型、枚举或缺失选项由 argparse 报错并以退出码 2 结束”的既有约定不一致。本轮仅补齐文档边界说明，不改脚本业务逻辑、参数与输出文案。
