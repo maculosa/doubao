@@ -1,3 +1,11 @@
+## 2026-12-28 随机选择 CLI 与桌面端候选项拆分规则差异文档补齐
+
+- 本轮思考：核对 `tools/choice_picker.py` 与 `desktop/src/tools/time.ts` 后确认，CLI `--items` 仅按英文逗号拆分候选项，候选项字符串内的换行符不按行拆分；桌面端候选项输入含换行或回车时先按行拆分、否则按逗号拆分；CLI `--file` 始终按本地文件逐行读取。`docs/usage-boundaries.md` 已有账单分摊、开发记录汇总、整数分析三处 CLI-桌面差异 bullet，随机选择缺少对应的拆分规则对照条目。本轮仅补齐该文档对照条目，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 在整数分析差异 bullet 后新增随机选择 CLI-桌面差异 bullet，说明候选项拆分规则、`--file` 逐行读取口径，以及种子非整数、抽样数量非整数等 argparse 校验失败以退出码 2 结束；其余边界规则正文保持原样。
+- 运行方式：`python3 tools/check_tools.py` 复核工具引用与本地链接；`python3 tools/cleanup_report.py` 复核候选文件与失效链接；本轮未新增命令、参数或页面入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善文档边界对照，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-28 Base64 解码文件示例占位文件名 README 口径校正
 
 - 本轮思考：复核 `tools/base64_codec.py decode --file` 示例后确认，仓库内未检入 `encoded.b64` 文件；既有 README 解码文件示例直接写该占位文件名，按示例运行会以退出码 1 报文件不存在，与其余小节文件输入示例引用仓库内真实文件的口径不一致。本轮仅校正示例占位措辞并补充前置步骤，不改脚本业务逻辑、参数与输出文案。
