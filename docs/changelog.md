@@ -1,3 +1,11 @@
+## 2026-12-28 离线工具页面补齐跳转主内容链接与 main 地标标识
+
+- 本轮思考：核对 `web/index.html`、`web/checklist.html` 与 `tools/stopwatch.html`、`tools/unit-converter.html` 的无障碍地标实现后确认，两个 Web 页面均提供 `.skip-link` 跳转链接与 `<main id="main-content" tabindex="-1">` 主地标，而两个离线 HTML 的 `<main>` 缺少 id、tabindex 与跳转链接；其余无障碍要素（语言、字符编码、视口、描述、配色、主题色、标题、按钮类型与可读文本、表单标签关联、aria-live 与 aria-label、id 唯一性与锚点目标）已齐备。本轮仅对齐这两处地标口径，不改脚本业务逻辑、参数、桌面逻辑、测试与 `web/` 页面。
+- 改动：`tools/stopwatch.html` 与 `tools/unit-converter.html` 在 `<body>` 开头加入指向 `#main-content` 的跳转链接，`<main>` 补入 `id="main-content"` 与 `tabindex="-1"`，并补充 `main:focus` 轮廓清除与 `.skip-link` 聚焦样式；页面计时、换算逻辑与既有本地链接保持原样。
+- 运行方式：浏览器直接打开两个离线 HTML；跳转链接与主地标仅服务键盘与辅助技术导航，页面仍离线运行、不发起网络请求。
+- 校验：`check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善离线页面无障碍地标，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-28 整数分析 CLI 与桌面端数值上限差异文档补齐
 
 - 本轮思考：核对 `tools/number_inspector.py` 与 `desktop/src/tools/number.ts` 后确认，CLI 的 `inspect`、`gcd`、`lcm` 位置参数仅经 `positive_int` 校验为大于 0 的整数，源码无任何数值上限常量；桌面端整数 A 上限为 10¹²，GCD/LCM 的整数 B 限于 JavaScript 安全整数上限。`docs/usage-boundaries.md` 第 25 条已记录桌面端这两个上限，账单分摊人数与开发记录汇总条数两处 CLI-桌面差异也已有独立 bullet，但整数分析缺少对应的 CLI 差异说明。本轮仅补齐该文档对照条目，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
