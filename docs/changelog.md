@@ -1,3 +1,11 @@
+## 2026-12-28 首页导航补齐离线检查说明与命令面板规格文档入口
+
+- 本轮思考：核对 `web/index.html` 导航清单与 `docs/` 已跟踪文档后确认，`docs/usage-boundaries.md`、`docs/design-notes.md`、`docs/round-2026-12-10.md` 已有首页链接，而 `docs/offline-check-notes.md`（离线检查器覆盖范围与不在范围内事项说明）与 `docs/superpowers/specs/2026-12-12-command-palette-design.md`（命令面板设计规格留档）只在根 `README.md` 目录清单中登记，首页工具/文档列表缺少对应入口；检查器只强制校验 `tools/README.md` 中的 `.py`/`.html` 引用与首页脚本入口，Markdown 文档链接缺口不影响既有基线退出码。本轮仅补齐首页两条文档导航，不改脚本源码、桌面逻辑、测试与其他文档。
+- 改动：`web/index.html` 在 2026-12-10 记录链接后补入 `docs/offline-check-notes.md` 与命令面板规格链接，链接文案与既有 `tool-link` 样式一致；其余页面结构、脚本与样式保持原样。
+- 运行方式：浏览器打开 `web/index.html`；本轮未新增命令、参数或脚本入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析（较基线 48 增加两条新增文档链接，均指向仓库内已跟踪文件）；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅补齐首页文档导航入口，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-28 随机选择 CLI 与桌面端候选项拆分规则差异文档补齐
 
 - 本轮思考：核对 `tools/choice_picker.py` 与 `desktop/src/tools/time.ts` 后确认，CLI `--items` 仅按英文逗号拆分候选项，候选项字符串内的换行符不按行拆分；桌面端候选项输入含换行或回车时先按行拆分、否则按逗号拆分；CLI `--file` 始终按本地文件逐行读取。`docs/usage-boundaries.md` 已有账单分摊、开发记录汇总、整数分析三处 CLI-桌面差异 bullet，随机选择缺少对应的拆分规则对照条目。本轮仅补齐该文档对照条目，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
