@@ -1,3 +1,11 @@
+## 2026-12-29 词频统计 README collections 依赖模块命名口径对齐
+
+- 本轮思考：AST 解析 `tools/word_frequency.py` 实际导入为 `from collections import Counter`；既有 README 依赖行写作 `collections.Counter`（模块与符号以点号连写），而仓库其余标准库符号小节统一采用“模块（符号清单）”写法（如 `decimal`（Decimal、InvalidOperation）、`typing`（Sequence）、`datetime`（date、timedelta）），模块名 `collections` 未单独列出。本轮仅对齐该依赖行措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 词频统计小节依赖说明将 `collections.Counter` 改为 `collections`（Counter）；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/word_frequency.py "apple banana apple" --top 3`；本轮未新增命令、参数或页面入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅完善命令行文档依赖清单措辞，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 五个 CLI-only 文本与编码脚本的桌面覆盖缺口文档补齐
 
 - 本轮思考：逐脚本核对 CLI argparse 定义与桌面注册表工具 id（`text.ts`、`number.ts`、`convert.ts`、`time.ts`、`repo.ts`）后确认，除既有记录的 `text_count.py`、`text_split.py` 外，`char_inspector.py`、`html_escape.py`、`text_join.py`、`text_repeat.py`、`text_reverse.py` 在桌面注册表中均无对应工具，仅提供命令行使用；既有 `docs/usage-boundaries.md` 的覆盖差异条目只说明大小写双脚本合属单一工具与 `text_count.py`/`text-stats` 口径区别，未记录这五个脚本的覆盖关系。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
