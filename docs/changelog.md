@@ -1,3 +1,11 @@
+## 2026-12-28 usage-boundaries 文档补齐一级标题
+
+- 本轮思考：核对 `docs/` 各文档标题层级后确认，`design-notes.md`、`offline-check-notes.md`、`roadmap.md`、`round-2026-12-10.md` 均以一级标题 `# ` 开头，唯独 `usage-boundaries.md` 首行是项目符号 `- 使用边界`，缺少一级标题，Markdown 渲染时标题层级与其余文档不一致。本轮仅补齐标题层级，不改边界规则正文、脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 首行由 `- 使用边界` 改为一级标题 `# 使用边界`；适用范围、数据与凭证边界、输入与输出限制、扩展约束各小节文字保持原样。
+- 运行方式：`python3 tools/check_tools.py` 复核工具引用与本地链接；`python3 tools/cleanup_report.py` 复核候选文件与失效链接；本轮未新增命令、参数或页面入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善文档标题结构，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-28 恢复 README 与 changelog 完整正文并补记 text_replace 必需选项
 
 - 本轮思考：远端 `tools/README.md` 与 `docs/changelog.md` 此前被写通道截断为短文本；本轮先从父提交 `3ab5378` 的完整快照恢复两份文档正文，再复核 `text_replace.py` 的 argparse 定义，确认 `--find` 为必需选项但 README 选项说明行未登记，与其余命令行小节“必需选项在选项说明行列明”的口径不一致。本轮仅补齐文档选项条目，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
