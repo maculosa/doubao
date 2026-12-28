@@ -35,7 +35,7 @@
 - 运行方式：`python3 tools/text_stats.py "Hello doubao"`
 - 文件模式：`python3 tools/text_stats.py --file tools/README.md`
 - 统计内容：行数、单词数、字符数、非空白字符数和 UTF-8 字节数。行数按 `splitlines()` 切分；单词按任意连续空白（空格、制表符等）切分，连续空白只计为一个分隔符，空文本单词数为 0；字符数按 Unicode 码点计数，UTF-8 字节数按编码后字节长度统计。
-- 边界说明：未提供位置参数文本也未提供 `--file`，或两者同时提供时由 argparse 报错并以退出码 2 结束；文件不存在或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：未提供位置参数文本也未提供 `--file`，或两者同时提供时由 argparse 报错并以退出码 2 结束；文件不存在或不可读时输出错误信息，并以退出码 1 结束；空字符串输入输出五项零值统计，退出码仍为 0。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求。
 
 ## 百分比计算命令行工具
@@ -110,7 +110,7 @@
 - 计算文本摘要：`python3 tools/hash_digest.py text "Hello doubao"`
 - 计算文件摘要：`python3 tools/hash_digest.py file tools/README.md --algorithm sha256`
 - 支持算法：`sha256`、`sha1`、`md5`；默认使用 `sha256`。
-- 边界说明：缺少子命令或位置参数由 argparse 报错并以退出码 2 结束；`--algorithm` 取值不在 `sha256`、`sha1`、`md5` 枚举内时同样由 argparse 报错并以退出码 2 结束；文件不存在、不是普通文件或不可读时输出错误信息，并以退出码 1 结束。
+- 边界说明：缺少子命令或位置参数由 argparse 报错并以退出码 2 结束；`--algorithm` 取值不在 `sha256`、`sha1`、`md5` 枚举内时同样由 argparse 报错并以退出码 2 结束；文件不存在、不是普通文件或不可读时输出错误信息，并以退出码 1 结束；`text` 子命令传入空字符串时输出空串摘要，退出码仍为 0。
 - 依赖说明：仅使用 Python 标准库 `argparse`、`hashlib`、`pathlib` 和 `sys`；只读本地输入，不发起网络请求；摘要用于完整性核对，不作为密码存储方案。
 
 ## UUID 生成命令行工具
