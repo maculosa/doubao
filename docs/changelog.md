@@ -1,3 +1,11 @@
+## 2026-12-29 五个 CLI-only 文本与编码脚本的桌面覆盖缺口文档补齐
+
+- 本轮思考：逐脚本核对 CLI argparse 定义与桌面注册表工具 id（`text.ts`、`number.ts`、`convert.ts`、`time.ts`、`repo.ts`）后确认，除既有记录的 `text_count.py`、`text_split.py` 外，`char_inspector.py`、`html_escape.py`、`text_join.py`、`text_repeat.py`、`text_reverse.py` 在桌面注册表中均无对应工具，仅提供命令行使用；既有 `docs/usage-boundaries.md` 的覆盖差异条目只说明大小写双脚本合属单一工具与 `text_count.py`/`text-stats` 口径区别，未记录这五个脚本的覆盖关系。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 在覆盖差异条目后新增一条 bullet，列出上述五个 CLI-only 脚本及其用途，说明桌面端不提供表单入口、命令行输出与桌面工具口径不互相替代；其余边界规则正文保持原样。
+- 运行方式：本轮未新增命令、参数或脚本入口；浏览器打开 `web/index.html` 即可查看既有离线页面。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅补充边界文档覆盖关系说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 行换行默认宽度、表格表头默认与 JSON 输出等 CLI-桌面差异文档补齐
 
 - 本轮思考：逐脚本复核 CLI argparse 定义与桌面注册表字段后，确认既有 `docs/usage-boundaries.md` 只覆盖人数、汇总条数、整数分析、候选项拆分与大小写/行数统计覆盖关系，仍有五处可核实的 CLI-桌面口径差异未记录：`line_wrap.py --width` 默认 80 而桌面行宽默认 30；两个表格 CLI 的 `--header` 默认关闭而桌面表头开关默认开启；`number_stats.py` 与 `text_split.py` 的 `--json` 结构化输出在桌面端无对应字段；`line_filter.py` 的互斥前缀/后缀标志与桌面单选匹配字段形式不同；`number_base_converter.py` 接受基数字符串别名而桌面为数字下拉选择。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
