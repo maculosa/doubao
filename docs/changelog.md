@@ -1,3 +1,11 @@
+## 2026-12-29 日期偏移范围校验 CLI-桌面差异文档补齐
+
+- 本轮思考：复核 `tools/date_calculator.py` 的 `add_days`、`calculate_age` 与 `desktop/src/tools/time.ts` 的 `addDays`、`calculateAge` 后确认，CLI `add` 子命令依赖 Python `datetime` 可表示范围，越界抛出未捕获的 `OverflowError`、标准错误附带回溯并以退出码 1 结束；桌面 `date-calculator` 先按日期序号校验结果落在 0001-01-01 至 9999-12-31，越界给出中文错误提示；生日晚于参考日期两边均报错，CLI 以退出码 1 结束，桌面端返回中文提示。既有 `docs/usage-boundaries.md` 只在桌面边界小节描述公历日期范围，未记录 CLI-桌面在校验时机与错误呈现上的对照。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 随机选择差异条目后新增日期计算范围校验差异 bullet；其余边界规则正文保持原样。
+- 运行方式：本轮未新增命令、参数或脚本入口；浏览器打开 `web/index.html` 即可查看既有离线页面。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅完善文档边界对照，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 表格分隔符默认值与进制默认基数 CLI-桌面差异文档补齐
 
 - 本轮思考：复核 `tools/table_columns.py`、`tools/table_row_filter.py` 的 `--delimiter` 默认值与 `desktop/src/tools/text.ts` 两个表格工具字段后确认，CLI 分隔符缺省逗号 `comma`，桌面 `table-columns`、`table-row-filter` 下拉缺省管道 `|`；复核 `tools/number_base_converter.py --from/--to` 默认值与 `desktop/src/tools/number.ts` 的 `number-base` 字段后确认，CLI 源进制缺省十进制 `decimal`、目标进制缺省二进制 `binary`，桌面源进制缺省 `10`、目标进制缺省 `16`。既有 `docs/usage-boundaries.md` 只记录了表头默认状态与基数参数形式差异，未记录这两处默认值口径。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
