@@ -1,3 +1,11 @@
+## 2026-12-28 示例数据 README 用途说明补齐 sample.csv 表格与选择工具覆盖
+
+- 本轮思考：核对 `tools/sample.csv` 在命令行示例中的实际引用后确认，该文件除被表格列提取、表格行筛选与数值汇总小节作为 `--file` 输入外，也被随机选择小节的候选项文件示例使用；既有 README 示例数据小节只描述 `sample.json` 供 JSON 格式化工具使用，未写明 `sample.csv` 的上述工具用途，与各小节已列出的文件输入示例口径不一致。本轮仅补齐文档用途说明，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` 示例输入数据小节将 `sample.csv` 的用途补充为表格列提取、表格行筛选、数值汇总与随机选择工具的本地文件输入示例；`sample.json` 的 JSON 格式化用途与两份示例数据的纯文本说明保持原样。
+- 运行方式：`python3 tools/table_columns.py --file tools/sample.csv --header --columns name,city`；`python3 tools/choice_picker.py pick --file tools/sample.csv --seed 42`；本轮未新增命令、参数或页面入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善命令行文档说明，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-28 文本统计与摘要计算 README 空字符串输入退出码口径补齐
 
 - 本轮思考：探针复核 `tools/text_stats.py ""` 与 `tools/hash_digest.py text ""` 后确认，前者输出行数、单词数、字符数、非空白字符数、UTF-8 字节数五项零值统计并以退出码 0 结束，后者输出空串的 SHA-256 摘要（`e3b0c442…`）并以退出码 0 结束；既有 README 这两处小节的边界说明只写了缺少输入（退出码 2）与文件不可读（退出码 1），未写明空字符串输入的输出表现与退出码 0 口径，与其余文本类小节“空输入退出码 0”的既有约定不一致。本轮仅补齐文档边界说明，不改脚本业务逻辑、参数与输出文案。
