@@ -1,3 +1,11 @@
+## 2026-12-28 整数分析 CLI 与桌面端数值上限差异文档补齐
+
+- 本轮思考：核对 `tools/number_inspector.py` 与 `desktop/src/tools/number.ts` 后确认，CLI 的 `inspect`、`gcd`、`lcm` 位置参数仅经 `positive_int` 校验为大于 0 的整数，源码无任何数值上限常量；桌面端整数 A 上限为 10¹²，GCD/LCM 的整数 B 限于 JavaScript 安全整数上限。`docs/usage-boundaries.md` 第 25 条已记录桌面端这两个上限，账单分摊人数与开发记录汇总条数两处 CLI-桌面差异也已有独立 bullet，但整数分析缺少对应的 CLI 差异说明。本轮仅补齐该文档对照条目，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 在开发记录汇总差异 bullet 后新增整数分析 CLI-桌面差异 bullet，说明 CLI 无桌面端整数 A 的 10¹² 上限与 GCD/LCM 整数 B 的安全整数上限，非整数或非正数由 argparse 报错并以退出码 2 结束；其余边界规则正文保持原样。
+- 运行方式：`python3 tools/check_tools.py` 复核工具引用与本地链接；`python3 tools/cleanup_report.py` 复核候选文件与失效链接；本轮未新增命令、参数或页面入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、48 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过。
+- 提交说明：仅完善文档边界对照，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证。
+
 ## 2026-12-28 usage-boundaries 文档补齐一级标题
 
 - 本轮思考：核对 `docs/` 各文档标题层级后确认，`design-notes.md`、`offline-check-notes.md`、`roadmap.md`、`round-2026-12-10.md` 均以一级标题 `# ` 开头，唯独 `usage-boundaries.md` 首行是项目符号 `- 使用边界`，缺少一级标题，Markdown 渲染时标题层级与其余文档不一致。本轮仅补齐标题层级，不改边界规则正文、脚本源码、桌面逻辑、测试与 `web/` 页面。
