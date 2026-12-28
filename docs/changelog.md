@@ -1,3 +1,11 @@
+## 2026-12-29 随机选择抽样数量默认值 CLI-桌面差异文档补齐
+
+- 本轮思考：复核 `tools/choice_picker.py` 的 `sample` 子命令与 `desktop/src/tools/time.ts` 的 `choice-picker` 字段后确认，CLI `--count` 为 `required=True`、无默认值；桌面切换到 `sample`（抽样）方式时数量字段 `defaultValue: "2"`。既有 `docs/usage-boundaries.md` 随机选择条目只记录候选项拆分规则与种子、数量校验退出码，未记录这一抽样数量默认值口径差异。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 随机选择差异 bullet 内补入抽样数量默认值两边不同的说明；其余边界规则正文保持原样。
+- 运行方式：本轮未新增命令、参数或脚本入口；浏览器打开 `web/index.html` 即可查看既有离线页面。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅完善文档边界对照，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 日期偏移范围校验 CLI-桌面差异文档补齐
 
 - 本轮思考：复核 `tools/date_calculator.py` 的 `add_days`、`calculate_age` 与 `desktop/src/tools/time.ts` 的 `addDays`、`calculateAge` 后确认，CLI `add` 子命令依赖 Python `datetime` 可表示范围，越界抛出未捕获的 `OverflowError`、标准错误附带回溯并以退出码 1 结束；桌面 `date-calculator` 先按日期序号校验结果落在 0001-01-01 至 9999-12-31，越界给出中文错误提示；生日晚于参考日期两边均报错，CLI 以退出码 1 结束，桌面端返回中文提示。既有 `docs/usage-boundaries.md` 只在桌面边界小节描述公历日期范围，未记录 CLI-桌面在校验时机与错误呈现上的对照。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
