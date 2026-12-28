@@ -1,3 +1,11 @@
+## 2026-12-29 表格分隔符默认值与进制默认基数 CLI-桌面差异文档补齐
+
+- 本轮思考：复核 `tools/table_columns.py`、`tools/table_row_filter.py` 的 `--delimiter` 默认值与 `desktop/src/tools/text.ts` 两个表格工具字段后确认，CLI 分隔符缺省逗号 `comma`，桌面 `table-columns`、`table-row-filter` 下拉缺省管道 `|`；复核 `tools/number_base_converter.py --from/--to` 默认值与 `desktop/src/tools/number.ts` 的 `number-base` 字段后确认，CLI 源进制缺省十进制 `decimal`、目标进制缺省二进制 `binary`，桌面源进制缺省 `10`、目标进制缺省 `16`。既有 `docs/usage-boundaries.md` 只记录了表头默认状态与基数参数形式差异，未记录这两处默认值口径。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 表格表头默认差异条目后新增分隔符默认差异 bullet；进制转换参数形式差异条目末尾补注两边默认基数；其余边界规则正文保持原样。
+- 运行方式：本轮未新增命令、参数或脚本入口；浏览器打开 `web/index.html` 即可查看既有离线页面。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅完善文档边界对照，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 词频统计 README collections 依赖模块命名口径对齐
 
 - 本轮思考：AST 解析 `tools/word_frequency.py` 实际导入为 `from collections import Counter`；既有 README 依赖行写作 `collections.Counter`（模块与符号以点号连写），而仓库其余标准库符号小节统一采用“模块（符号清单）”写法（如 `decimal`（Decimal、InvalidOperation）、`typing`（Sequence）、`datetime`（date、timedelta）），模块名 `collections` 未单独列出。本轮仅对齐该依赖行措辞，不改脚本业务逻辑、参数与输出文案。
