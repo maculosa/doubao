@@ -1,3 +1,11 @@
+## 2026-12-29 URL 编解码 README urllib.parse 导入符号清单补齐
+
+- 本轮思考：AST 解析 `tools/url_codec.py` 实际导入为 `from urllib.parse import quote, unquote`；既有 README URL 小节依赖行只写 `urllib.parse`，未列明导入符号，与其余标准库小节“模块（符号清单）”写法（如 `decimal`（Decimal、InvalidOperation）、`typing`（Sequence）、`datetime`（date、timedelta））不一致。本轮仅对齐该依赖行措辞，不改脚本业务逻辑、参数与输出文案。
+- 改动：`tools/README.md` URL 百分号编解码小节依赖说明将 `urllib.parse` 补注为 `urllib.parse`（quote、unquote）；脚本源码、桌面逻辑、测试、`web/` 页面与其他文档未改动。
+- 运行方式：`python3 tools/url_codec.py encode "中文 空格"`；本轮未新增命令、参数或页面入口。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅完善命令行文档依赖清单措辞，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 随机选择抽样数量默认值 CLI-桌面差异文档补齐
 
 - 本轮思考：复核 `tools/choice_picker.py` 的 `sample` 子命令与 `desktop/src/tools/time.ts` 的 `choice-picker` 字段后确认，CLI `--count` 为 `required=True`、无默认值；桌面切换到 `sample`（抽样）方式时数量字段 `defaultValue: "2"`。既有 `docs/usage-boundaries.md` 随机选择条目只记录候选项拆分规则与种子、数量校验退出码，未记录这一抽样数量默认值口径差异。本轮仅补充边界对照文档，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
