@@ -1,3 +1,11 @@
+## 2026-12-29 CLI-only 文本拆分脚本桌面覆盖清单补齐
+
+- 本轮思考：复核桌面注册表工具 id（`text.ts`、`number.ts`、`convert.ts`、`time.ts`、`repo.ts`）后确认，`text_split.py` 与 `text_join.py` 一样在桌面端无对应表单工具；既有 `docs/usage-boundaries.md` 覆盖差异 bullet 只列出 `char_inspector.py`、`html_escape.py`、`text_join.py`、`text_repeat.py`、`text_reverse.py`，遗漏 `text_split.py`，而 JSON 输出 bullet 又单独引用了该脚本，覆盖清单前后不一致。本轮仅把 `text_split.py` 补入覆盖清单，不改脚本源码、桌面逻辑、测试与 `web/` 页面。
+- 改动：`docs/usage-boundaries.md` 覆盖差异 bullet 在 `text_join.py` 后补入 `text_split.py`（多行文本按命名或字面量分隔符拆分条目）；其余边界规则正文保持原样。
+- 运行方式：本轮未新增命令、参数或页面入口；浏览器打开 `web/index.html` 即可查看既有离线页面。
+- 校验：`check_tools.py` 报告 39 个工具引用、50 个 HTML 本地链接可解析；`cleanup_report.py` 检查 42 个候选文件、失效链接 0；`git diff --check` 通过；Python 脚本语法检查通过。
+- 提交说明：仅完善文档边界对照，不删除文件，不强制推送，不发起网络请求，不写入密钥或凭证；roadmap 中 text_case 重复脚本合并仍属人工确认项，本轮未触碰。
+
 ## 2026-12-29 URL 编解码 README urllib.parse 导入符号清单补齐
 
 - 本轮思考：AST 解析 `tools/url_codec.py` 实际导入为 `from urllib.parse import quote, unquote`；既有 README URL 小节依赖行只写 `urllib.parse`，未列明导入符号，与其余标准库小节“模块（符号清单）”写法（如 `decimal`（Decimal、InvalidOperation）、`typing`（Sequence）、`datetime`（date、timedelta））不一致。本轮仅对齐该依赖行措辞，不改脚本业务逻辑、参数与输出文案。
