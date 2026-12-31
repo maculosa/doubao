@@ -13,6 +13,14 @@
 
 `desktop/` 是使用 Native Shell（NSH）重写的统一桌面入口，将 `tools/` 中的文本与表格、数值计算、编码与转换、日期与随机、仓库维护工具和离线秒表集中到一个原生窗口；其中单位换算归入编码与转换分类，开发记录汇总、工具一致性检查和清理报告归入仓库维护分类。
 
+以下命令要求本机已安装 NSH CLI，并确保 `nsh` 可在 `PATH` 中调用。当前仓库的 `desktop/` 只包含 NSH 应用源码与 `nsh.json`，没有 `package.json` 或额外依赖安装步骤；首次使用请先按 [NSH 安装文档](https://nsh.dev/docs/installation) 完成安装。macOS/Linux 可使用官方安装脚本：
+
+```sh
+curl -fsSL https://nsh.dev/install.sh | sh
+```
+
+安装后新开终端并执行 `nsh --version` 验证；Windows 与其他平台以官方安装文档为准。
+
 ```sh
 cd desktop
 nsh check                 # TypeScript 类型检查
